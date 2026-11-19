@@ -133,6 +133,8 @@
         if (!catalog.template || !catalog.runtime) return '';
         var blocks = blocksFor(data, values);
         return fillTemplate(catalog.template, {
+            // Start in the viewer's theme so the frame's first paint is not a light page on a dark site.
+            '{{theme}}': currentTheme(),
             '{{stage_w}}': String(catalog.stage.width),
             '{{stage_h}}': String(catalog.stage.height),
             '{{title}}': data.title || '',
@@ -165,6 +167,8 @@
         iframe.setAttribute('title', (data && data.label) || preview.label);
         iframe.setAttribute('loading', 'lazy');
         iframe.tabIndex = -1;
+        // Show the frame only once its document has painted (see .motion-preview__iframe): until then the browser's blank, white frame would flash on a dark page.
+        iframe.addEventListener('load', function () { preview.el.classList.add('is-ready'); });
         iframe.srcdoc = doc;
         preview.frame.appendChild(iframe);
         preview.iframe = iframe;
@@ -263,6 +267,7 @@
             var preview = previews[i];
             if (preview.iframe && preview.iframe.contentWindow === event.source) {
                 preview.ready = true;
+                preview.el.classList.add('is-ready');
                 preview.playing = !!data.playing;
                 send(preview, { type: 'omx:theme', theme: currentTheme() });
                 if (preview.params) sendParams(preview);
