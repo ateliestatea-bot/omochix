@@ -166,7 +166,11 @@
         iframe.setAttribute('sandbox', 'allow-scripts');
         iframe.setAttribute('title', (data && data.label) || preview.label);
         iframe.setAttribute('loading', 'lazy');
-        iframe.tabIndex = -1;
+        // A sample that answers real input (data-motion-interactive, detail page and expanded view only)
+        // takes pointer, touch and keyboard input; everywhere else the frame is a picture inside a link.
+        var interactive = !!(data && data.interactive) && preview.el.hasAttribute('data-motion-interactive');
+        iframe.tabIndex = interactive ? 0 : -1;
+        preview.el.classList.toggle('is-interactive', interactive);
         // Show the frame only once its document has painted (see .motion-preview__iframe): until then the browser's blank, white frame would flash on a dark page.
         iframe.addEventListener('load', function () { preview.el.classList.add('is-ready'); });
         iframe.srcdoc = doc;
@@ -262,7 +266,19 @@
 
     window.addEventListener('message', function (event) {
         var data = event.data;
-        if (!data || typeof data !== 'object' || data.type !== 'omx:ready') return;
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'omx:escape') {
+            // Strict: exactly {type:'omx:escape'}, sent by the preview frame inside the open expanded view.
+            if (Object.keys(data).length !== 1 || !expand || !expand.open) return;
+            for (var j = 0; j < previews.length; j++) {
+                if (previews[j].iframe && previews[j].iframe.contentWindow === event.source && expandStage.contains(previews[j].el)) {
+                    expand.close();
+                    return;
+                }
+            }
+            return;
+        }
+        if (data.type !== 'omx:ready') return;
         for (var i = 0; i < previews.length; i++) {
             var preview = previews[i];
             if (preview.iframe && preview.iframe.contentWindow === event.source) {

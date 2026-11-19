@@ -188,6 +188,9 @@ function omochix_learn_gallery_validate_catalog($data) {
         if (isset($item['featured']) && !is_bool($item['featured'])) {
             $errors[] = "$where: featured must be boolean";
         }
+        if (isset($item['interactive']) && !is_bool($item['interactive'])) {
+            $errors[] = "$where: interactive must be boolean";
+        }
         $preview = $item['preview'] ?? null;
         if (!is_array($preview) || !is_string($preview['html'] ?? null) || '' === $preview['html']) {
             $errors[] = "$where: preview.html is required";
@@ -628,6 +631,7 @@ function omochix_learn_gallery_normalize_catalog(array $data) {
             'tech'        => array_values($item['tech']),
             'tags'        => array_values($item['tags'] ?? []),
             'featured'    => !empty($item['featured']),
+            'interactive' => !empty($item['interactive']),
             'preview'     => [
                 'html' => $preview['html'],
                 'css'  => (string) ($preview['css'] ?? ''),
@@ -1160,6 +1164,7 @@ function omochix_learn_gallery_client_json(array $items) {
             'css'    => $item['preview']['css'],
             'js'     => $item['preview']['js'],
             'params' => $item['params'],
+            'interactive' => !empty($item['interactive']),
         ];
     }
     return (string) wp_json_encode($out, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

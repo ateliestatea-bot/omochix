@@ -3846,6 +3846,698 @@
         ]
       },
       "video": null
+    },
+    {
+      "id": "054",
+      "slug": "morph-island",
+      "category": "ui",
+      "name": {
+        "ja": "変形するアイランド",
+        "en": "Morph island"
+      },
+      "summary": "画面上部の小さなカプセルが、状態に合わせて形を変える",
+      "description": "画面上部のカプセルが、待機・通話・タイマーの3つの形へなめらかに伸び縮みし、中身が切り替わります。「送信ボタンの変形」が1つのボタンの変化なのに対し、こちらは通知領域そのものが状況を伝える入れ物になります。",
+      "level": "advanced",
+      "tech": [
+        "css"
+      ],
+      "tags": [
+        "UI",
+        "カプセル",
+        "通知",
+        "変形",
+        "状態"
+      ],
+      "preview": {
+        "html": "<div class=\"mi\"><div class=\"mi__pill\"><span class=\"mi__dot\"></span><span class=\"mi__txt mi__txt--a\">待機中</span><span class=\"mi__txt mi__txt--b\">通話 02:14</span><span class=\"mi__txt mi__txt--c\">タイマー 04:59</span></div></div>",
+        "css": ".mi{position:relative;width:320px;height:180px}\n.mi__pill{position:absolute;left:50%;top:26px;height:34px;width:96px;margin-left:-48px;border-radius:var(--p-round,17px);background:#111;color:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 6px 16px rgba(0,0,0,.2);animation:mi-size var(--p-cycle,6s) cubic-bezier(.34,1.3,.5,1) infinite}\n.mi__dot{position:absolute;left:12px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--p-color,var(--primary))}\n.mi__txt{position:absolute;left:30px;top:0;font:600 12px/34px system-ui,sans-serif;white-space:nowrap;opacity:0}\n.mi__txt--a{animation:mi-a var(--p-cycle,6s) infinite}\n.mi__txt--b{animation:mi-b var(--p-cycle,6s) infinite}\n.mi__txt--c{animation:mi-c var(--p-cycle,6s) infinite}\n@keyframes mi-size{0%,28%{width:96px;margin-left:-48px;height:34px}36%,62%{width:200px;margin-left:-100px;height:34px}70%,92%{width:var(--p-wide,240px);margin-left:calc(var(--p-wide,240px) / -2);height:62px}100%{width:96px;margin-left:-48px;height:34px}}\n@keyframes mi-a{0%,26%{opacity:1}30%,94%{opacity:0}98%,100%{opacity:1}}\n@keyframes mi-b{0%,32%{opacity:0}40%,58%{opacity:1}64%,100%{opacity:0}}\n@keyframes mi-c{0%,68%{opacity:0}76%,88%{opacity:1}94%,100%{opacity:0}}\n@media (prefers-reduced-motion: reduce){:root:not([data-omx-playing]) .mi__pill{animation:none;width:200px;margin-left:-100px}:root:not([data-omx-playing]) .mi__txt{animation:none;opacity:0}:root:not([data-omx-playing]) .mi__txt--b{opacity:1}}",
+        "js": ""
+      },
+      "prompt": {
+        "ask": "画面上部に、状態に合わせて幅と高さが変わる黒いカプセル（アイランド）を作って。待機・通話・タイマーで中身が切り替わるようにして。",
+        "spec": [
+          "カプセルは position:absolute で上部中央に置き、width・height・margin-left を transition（約0.5秒、cubic-bezier(.34,1.3,.5,1)）で変える",
+          "状態は data-state 属性（idle / call / timer）で持ち、CSS の属性セレクタで寸法と中身を切り替える",
+          "中身は状態ごとに重ね、非表示側は opacity:0 と aria-hidden を付ける。切り替えは opacity の遷移で行う",
+          "状態の更新は role=\"status\"（aria-live=polite）の領域へ文章でも伝え、視覚の変形だけに頼らない",
+          "prefers-reduced-motion では寸法の遷移を切り、状態の切り替えだけを即時にする"
+        ],
+        "use": "進行中の通話・タイマー・音楽再生などの状態を、画面上部の小さな領域へまとめたいとき。"
+      },
+      "related": {
+        "prompts": [],
+        "tools": [
+          "cursor"
+        ],
+        "learn": [
+          "learn/development"
+        ]
+      },
+      "playground": {
+        "params": [
+          {
+            "key": "cycle",
+            "label": "1回の長さ",
+            "type": "range",
+            "min": 3,
+            "max": 12,
+            "step": 0.5,
+            "default": 6,
+            "unit": "s",
+            "css_var": "--p-cycle",
+            "prompt": "状態が一巡するまで{value}"
+          },
+          {
+            "key": "wide",
+            "label": "広がったときの幅",
+            "type": "range",
+            "min": 160,
+            "max": 260,
+            "step": 10,
+            "default": 240,
+            "unit": "px",
+            "css_var": "--p-wide",
+            "prompt": "最大の幅は{value}"
+          },
+          {
+            "key": "round",
+            "label": "角の丸さ",
+            "type": "range",
+            "min": 8,
+            "max": 24,
+            "step": 1,
+            "default": 17,
+            "unit": "px",
+            "css_var": "--p-round",
+            "prompt": "角丸は{value}"
+          },
+          {
+            "key": "color",
+            "label": "ドットの色",
+            "type": "color",
+            "default": "#6e4bff",
+            "css_var": "--p-color"
+          }
+        ]
+      },
+      "video": null
+    },
+    {
+      "id": "055",
+      "slug": "gooey-menu",
+      "category": "cta",
+      "name": {
+        "ja": "ぷるんと分かれるメニュー",
+        "en": "Gooey menu"
+      },
+      "summary": "丸いボタンから雫のようにメニューが分かれて出る",
+      "description": "丸いボタンから3つの小さな丸が、水滴が分かれるように上へ伸びて離れ、戻るときは元のボタンへ溶け込みます。SVGのぼかしとコントラストで、丸同士がつながって見える効果を作ります。「展開する FAB」が弧を描いて出るのに対し、こちらは粘性のある一体感が特徴です。",
+      "level": "advanced",
+      "tech": [
+        "css"
+      ],
+      "tags": [
+        "CTA",
+        "メニュー",
+        "SVGフィルター",
+        "粘性",
+        "展開"
+      ],
+      "preview": {
+        "html": "<div class=\"gm\"><svg width=\"0\" height=\"0\" aria-hidden=\"true\" focusable=\"false\"><filter id=\"gm-goo\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"6\" result=\"b\"/><feColorMatrix in=\"b\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9\"/></filter></svg><div class=\"gm__goo\"><i class=\"gm__b gm__b--1\"></i><i class=\"gm__b gm__b--2\"></i><i class=\"gm__b gm__b--3\"></i><i class=\"gm__b gm__b--main\"></i></div><span class=\"gm__i gm__i--1\">✎</span><span class=\"gm__i gm__i--2\">☆</span><span class=\"gm__i gm__i--3\">⤴</span><span class=\"gm__i gm__i--main\">＋</span></div>",
+        "css": ".gm{position:relative;width:320px;height:180px}\n.gm__goo{position:absolute;inset:0;filter:url(#gm-goo)}\n.gm__b{position:absolute;left:50%;top:64%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--p-color,var(--primary))}\n.gm__b--main{width:54px;height:54px;margin:-27px 0 0 -27px;animation:gm-main var(--p-cycle,4s) ease-in-out infinite}\n.gm__b--1,.gm__i--1{--a:-150deg}.gm__b--2,.gm__i--2{--a:-90deg}.gm__b--3,.gm__i--3{--a:-30deg}\n.gm__b--1,.gm__b--2,.gm__b--3{animation:gm-out var(--p-cycle,4s) cubic-bezier(.34,1.3,.5,1) infinite}\n.gm__b--2{animation-delay:calc(var(--p-gap,.06s) * 1)}.gm__b--3{animation-delay:calc(var(--p-gap,.06s) * 2)}\n.gm__i{position:absolute;left:50%;top:64%;width:46px;height:46px;margin:-23px 0 0 -23px;color:#fff;text-align:center;font:700 18px/46px system-ui,sans-serif;pointer-events:none;animation:gm-out var(--p-cycle,4s) cubic-bezier(.34,1.3,.5,1) infinite;opacity:0}\n.gm__i--2{animation-delay:calc(var(--p-gap,.06s) * 1)}.gm__i--3{animation-delay:calc(var(--p-gap,.06s) * 2)}\n.gm__i--main{--a:0deg;animation:gm-main var(--p-cycle,4s) ease-in-out infinite;opacity:1;width:54px;height:54px;margin:-27px 0 0 -27px;line-height:54px;font-size:26px}\n@keyframes gm-main{0%,12%{transform:rotate(0)}24%,74%{transform:rotate(135deg)}86%,100%{transform:rotate(0)}}\n@keyframes gm-out{0%,12%{transform:translate(0,0) scale(.6);opacity:0}24%,72%{transform:translate(calc(cos(var(--a)) * var(--p-dist,80px)),calc(sin(var(--a)) * var(--p-dist,80px))) scale(1);opacity:1}86%,100%{transform:translate(0,0) scale(.6);opacity:0}}\n@media (prefers-reduced-motion: reduce){:root:not([data-omx-playing]) .gm__b--1,:root:not([data-omx-playing]) .gm__b--2,:root:not([data-omx-playing]) .gm__b--3,:root:not([data-omx-playing]) .gm__i{animation:none;opacity:1;transform:translate(calc(cos(var(--a)) * var(--p-dist,80px)),calc(sin(var(--a)) * var(--p-dist,80px)))}:root:not([data-omx-playing]) .gm__b--main,:root:not([data-omx-playing]) .gm__i--main{animation:none;transform:rotate(135deg)}}",
+        "js": ""
+      },
+      "prompt": {
+        "ask": "丸いボタンを押すと、水滴が分かれるように3つのメニューが上へ出て、戻るときに溶け込む「ぷるんと分かれるメニュー」を作って。",
+        "spec": [
+          "丸い要素（背景色は同じ）を重ね、親要素に filter:url(#goo) を指定する。#goo は feGaussianBlur（stdDeviation 約6）と feColorMatrix（アルファを 20 倍して -9 を引く）で作る",
+          "文字やアイコンはフィルターの外の別レイヤーに置く（ぼけて読めなくなるため）",
+          "開くと各丸を translate で角度ごと（-150°/-90°/-30°）へ約80px動かし、約60ms ずつずらす。戻りは同じ軌道を逆に",
+          "開閉はボタンのクリックで行い、aria-expanded を更新する。各項目は本物の button にしてフォーカス順を保つ",
+          "prefers-reduced-motion ではフィルターと移動の遷移を切り、表示/非表示だけにする。SVGフィルターが重い端末では通常の丸メニューに切り替える"
+        ],
+        "use": "スマホの画面端に、新規作成・共有・保存などの操作を数個だけまとめたいとき。"
+      },
+      "related": {
+        "prompts": [],
+        "tools": [
+          "cursor"
+        ],
+        "learn": [
+          "learn/development"
+        ]
+      },
+      "playground": {
+        "params": [
+          {
+            "key": "cycle",
+            "label": "1回の長さ",
+            "type": "range",
+            "min": 2.5,
+            "max": 8,
+            "step": 0.5,
+            "default": 4,
+            "unit": "s",
+            "css_var": "--p-cycle",
+            "prompt": "開いて閉じるまで{value}"
+          },
+          {
+            "key": "dist",
+            "label": "広がる距離",
+            "type": "range",
+            "min": 50,
+            "max": 100,
+            "step": 10,
+            "default": 80,
+            "unit": "px",
+            "css_var": "--p-dist",
+            "prompt": "丸は{value}まで離れる"
+          },
+          {
+            "key": "gap",
+            "label": "出る時間差",
+            "type": "range",
+            "min": 0,
+            "max": 0.15,
+            "step": 0.01,
+            "default": 0.06,
+            "unit": "s",
+            "css_var": "--p-gap",
+            "prompt": "丸は{value}ずつ遅らせて出す"
+          },
+          {
+            "key": "color",
+            "label": "メニューの色",
+            "type": "color",
+            "default": "#6e4bff",
+            "css_var": "--p-color"
+          }
+        ]
+      },
+      "video": null
+    },
+    {
+      "id": "056",
+      "slug": "swipe-deck",
+      "category": "ui",
+      "name": {
+        "ja": "スワイプで進むカード",
+        "en": "Swipe deck"
+      },
+      "summary": "重なったカードをドラッグ・スワイプ・キーで左右へ払って仕分ける",
+      "description": "3枚重ねのカードの一番手前を、マウスのドラッグ、指のスワイプ、←→キー、ボタンのどれでも左右へ払えます。しきい値を超えると傾きながら飛んでいき、奥のカードが繰り上がります。触らない間は見本として自動で払い続けます。",
+      "level": "advanced",
+      "tech": [
+        "css",
+        "js"
+      ],
+      "tags": [
+        "UI",
+        "カード",
+        "スワイプ",
+        "ドラッグ",
+        "キーボード",
+        "JavaScript"
+      ],
+      "interactive": true,
+      "preview": {
+        "html": "<div class=\"swd\" role=\"group\" aria-label=\"行きたい場所を仕分けるカード\"><div class=\"swd__stack\"><article class=\"swd__card\" data-name=\"カフェ巡り\"><b>カフェ巡り</b><span>街の喫茶店を3軒</span></article><article class=\"swd__card\" data-name=\"美術館\"><b>美術館</b><span>企画展を見に行く</span></article><article class=\"swd__card\" data-name=\"ハイキング\"><b>ハイキング</b><span>近くの山へ半日</span></article><article class=\"swd__card\" data-name=\"銭湯\"><b>銭湯</b><span>昔ながらの番台</span></article></div><div class=\"swd__btns\"><button type=\"button\" class=\"swd__btn\" data-dir=\"-1\" aria-label=\"スキップ\">✕</button><button type=\"button\" class=\"swd__btn swd__btn--like\" data-dir=\"1\" aria-label=\"気になる\">♥</button></div><p class=\"swd__live\" aria-live=\"polite\"></p></div>",
+        "css": ".swd{position:relative;width:320px;height:180px;font-family:system-ui,sans-serif}\n.swd__stack{position:absolute;left:34px;top:16px;width:170px;height:108px}\n.swd__card{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.14);color:var(--text);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}\n.swd__card b{font-size:16px}\n.swd__card span{font-size:11px;color:var(--muted)}\n.swd__card.is-drag{transition:none;cursor:grabbing}\n.swd__card:focus-visible,.swd__btn:focus-visible{outline:2px solid var(--p-color,var(--primary));outline-offset:3px}\n.swd__btns{position:absolute;right:40px;top:30px;display:grid;gap:12px}\n.swd__btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:700 18px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}\n.swd__btn--like{background:var(--p-color,var(--primary));border-color:transparent;color:#fff}\n.swd__live{position:absolute;left:34px;top:140px;width:252px;margin:0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n@media (prefers-reduced-motion: reduce){:root:not([data-omx-playing]) .swd__card{transition:none}}",
+        "js": "var R=omx.root;var stack=omx.root.querySelector('.swd__stack');var live=omx.root.querySelector('.swd__live');var cards=[].slice.call(omx.root.querySelectorAll('.swd__card'));var busy=false;var user=false;var drag=null;var lastDemo=0;function tilt(){return Number(omx.param('tilt',12));}function layout(){cards.forEach(function(c,i){c.style.zIndex=String(cards.length-i);c.style.opacity=i<3?'1':'0';c.style.transform='translateY('+(i*9)+'px) scale('+(1-i*0.05).toFixed(2)+')';c.tabIndex=i===0?0:-1;c.setAttribute('aria-hidden',i===0?'false':'true');if(i===0)c.setAttribute('aria-label',c.getAttribute('data-name')+'（←キーでスキップ、→キーで気になる）');else c.removeAttribute('aria-label');});}function quick(c){var d=window.getComputedStyle(c).transitionDuration;return !d||/^0s(,|$)/.test(d);}function fling(dir,who){if(busy)return;busy=true;var c=cards[0];var focused=c.ownerDocument.activeElement===c;c.classList.remove('is-drag');c.style.transform='translateX('+(dir*230)+'px) translateY(-6px) rotate('+(dir*tilt())+'deg)';c.style.opacity='0';if(who==='user')live.textContent='「'+c.getAttribute('data-name')+'」を'+(dir>0?'気になるに追加':'スキップ')+'しました';setTimeout(function(){cards.push(cards.shift());layout();busy=false;if(focused)cards[0].focus();},quick(c)?0:320);}function stopDemo(){user=true;}R.addEventListener('focusin',stopDemo);function scale(){var w=stack.getBoundingClientRect().width;return w>0?w/170:1;}stack.addEventListener('pointerdown',function(e){var c=cards[0];if(busy||!c.contains(e.target)||e.button>0)return;stopDemo();drag={id:e.pointerId,x:e.clientX,dx:0};try{c.setPointerCapture(e.pointerId);}catch(err){}c.classList.add('is-drag');});stack.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;drag.dx=(e.clientX-drag.x)/scale();cards[0].style.transform='translateX('+drag.dx.toFixed(1)+'px) rotate('+(drag.dx/150*tilt()).toFixed(2)+'deg)';});function end(e){if(!drag||e.pointerId!==drag.id)return;var dx=drag.dx;drag=null;cards[0].classList.remove('is-drag');if(Math.abs(dx)<4&&cards[0].ownerDocument.activeElement!==cards[0])cards[0].focus();if(Math.abs(dx)>=Number(omx.param('threshold',80)))fling(dx>0?1:-1,'user');else layout();}stack.addEventListener('pointerup',end);stack.addEventListener('pointercancel',end);R.addEventListener('keydown',function(e){if(e.target!==cards[0])return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stopDemo();fling(e.key==='ArrowRight'?1:-1,'user');}});[].forEach.call(omx.root.querySelectorAll('.swd__btn'),function(b){b.addEventListener('click',function(){stopDemo();fling(Number(b.getAttribute('data-dir')),'user');});});layout();omx.animate(function(t){if(user||drag||busy||(omx.reduced&&t===0))return;var k=Math.floor(t/Number(omx.param('cycle',2.6)));if(k>lastDemo){lastDemo=k;fling(k%2?1:-1,'demo');}});"
+      },
+      "prompt": {
+        "ask": "カードを重ねて、一番上のカードをマウスのドラッグ・指のスワイプ・←→キー・ボタンで左右へ払えるようにして。払うと傾きながら飛び、次のカードが繰り上がるようにして。",
+        "spec": [
+          "カードは position:absolute で重ね、奥ほど translateY(約9px) と scale(約.95) をずらす。手前だけ tabindex=0 にし、奥は aria-hidden にする",
+          "pointerdown で手前のカードに setPointerCapture し、pointermove の移動量で translateX と rotate（移動150pxで約12deg）を付ける。pointerup で約80px を超えていたら払い、足りなければ元へ戻す",
+          "払うときは transition（約0.32秒）で画面外へ出し、終わったらカードを配列の最後へ回して並べ直す。フォーカスは次の手前のカードへ移す",
+          "手前のカードにフォーカスがあるときは ← でスキップ、→ で気になる。同じ操作を本物の button でも用意し、結果を aria-live の文で伝える",
+          "カードに touch-action: pan-y を指定して縦スクロールを妨げない。prefers-reduced-motion では transition を無くし、即座に入れ替える"
+        ],
+        "use": "気になる/スキップの仕分け、レコメンドの確認、オンボーディングのカード送りに。"
+      },
+      "related": {
+        "prompts": [],
+        "tools": [
+          "cursor"
+        ],
+        "learn": [
+          "learn/development"
+        ]
+      },
+      "playground": {
+        "params": [
+          {
+            "key": "cycle",
+            "label": "見本の払う間隔",
+            "type": "range",
+            "min": 1.6,
+            "max": 5,
+            "step": 0.2,
+            "default": 2.6,
+            "unit": "s",
+            "target": "js",
+            "prompt": "見本は{value}ごとに1枚払う"
+          },
+          {
+            "key": "threshold",
+            "label": "払うしきい値",
+            "type": "range",
+            "min": 40,
+            "max": 140,
+            "step": 10,
+            "default": 80,
+            "unit": "px",
+            "target": "js",
+            "prompt": "{value}以上動かしたら払う"
+          },
+          {
+            "key": "tilt",
+            "label": "払うときの傾き",
+            "type": "range",
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "default": 12,
+            "unit": "deg",
+            "target": "js",
+            "prompt": "払うときの傾きは{value}"
+          },
+          {
+            "key": "color",
+            "label": "気になるボタンの色",
+            "type": "color",
+            "default": "#6e4bff",
+            "css_var": "--p-color"
+          }
+        ]
+      },
+      "video": null
+    },
+    {
+      "id": "057",
+      "slug": "springy-input",
+      "category": "ui",
+      "name": {
+        "ja": "弾む入力欄",
+        "en": "Springy input"
+      },
+      "summary": "フォーカスするとラベルが弾んで浮き、下線がばねのように広がる入力欄",
+      "description": "本物の入力欄です。フォーカスすると、ラベルが少し行き過ぎてから戻るように上へ浮き、下線がばねのように広がります。入力値があればラベルは浮いたままです。触らない間は、見本としてフォーカスと入力を自動で繰り返します。",
+      "level": "intermediate",
+      "tech": [
+        "css",
+        "js"
+      ],
+      "tags": [
+        "フォーム",
+        "入力",
+        "ラベル",
+        "ばね",
+        "フォーカス"
+      ],
+      "interactive": true,
+      "preview": {
+        "html": "<div class=\"spi\"><label class=\"spi__f\"><input class=\"spi__in\" type=\"email\" name=\"omx-demo-field\" placeholder=\" \" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\"><span class=\"spi__l\">メールアドレス</span><i class=\"spi__u\" aria-hidden=\"true\"></i></label><p class=\"spi__hint\">クリックやタップで入力できます</p></div>",
+        "css": ".spi{display:grid;place-items:center;align-content:center;gap:10px;width:320px;height:180px;font-family:system-ui,sans-serif}\n.spi__f{position:relative;display:block;width:230px;height:54px;border-radius:10px 10px 0 0;background:var(--surface);box-shadow:inset 0 -2px 0 var(--line);cursor:text}\n.spi__f:focus-within{outline:2px solid var(--p-color,var(--primary));outline-offset:3px}\n.spi__in{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;padding:22px 12px 6px;border:0;border-radius:inherit;background:transparent;color:var(--text);font:15px/1.4 system-ui,sans-serif;outline:none}\n.spi__l{position:absolute;left:12px;top:17px;font-size:15px;line-height:1.2;color:var(--muted);transform-origin:0 0;pointer-events:none;transition:transform var(--p-dur,.45s) cubic-bezier(.3,var(--p-bounce,1.7),.5,1),color .2s}\n.spi__u{position:absolute;left:0;right:0;bottom:0;height:var(--p-thick,3px);background:var(--p-color,var(--primary));transform:scaleX(0);transition:transform var(--p-dur,.45s) cubic-bezier(.3,var(--p-bounce,1.7),.5,1)}\n.spi__in:focus~.spi__l,.spi__in:not(:placeholder-shown)~.spi__l,.spi.is-demo .spi__l{transform:translateY(-12px) scale(.75)}\n.spi__in:focus~.spi__l,.spi.is-demo .spi__l{color:var(--p-color,var(--primary))}\n.spi__in:focus~.spi__u,.spi.is-demo .spi__u{transform:scaleX(1)}\n.spi__hint{margin:0;font-size:11px;color:var(--muted)}\n@media (prefers-reduced-motion: reduce){:root:not([data-omx-playing]) .spi__l,:root:not([data-omx-playing]) .spi__u{transition:none}}",
+        "js": "var R=omx.root;var box=omx.root.querySelector('.spi');var inp=omx.root.querySelector('.spi__in');var text='hello@example.jp';var user=false;var shown='';function stopDemo(){if(user)return;user=true;box.classList.remove('is-demo');if(inp.value===shown)inp.value='';}inp.addEventListener('focus',stopDemo);inp.addEventListener('pointerdown',stopDemo);inp.addEventListener('pointerup',function(){if(inp.ownerDocument.activeElement!==inp)inp.focus();});function show(v,on){box.classList.toggle('is-demo',on);if(inp.value!==v){inp.value=v;shown=v;}}function draw(t){if(user)return;var cyc=Number(omx.param('cycle',4.5));var u=t%cyc;var on=u>0.4&&u<cyc-0.7;var n=on?Math.max(0,Math.min(text.length,Math.floor((u-0.8)*10))):0;show(text.slice(0,n),on);}if(omx.reduced)show(text,false);else draw(0);omx.animate(function(t){if(omx.reduced&&t===0)return;draw(t);});"
+      },
+      "prompt": {
+        "ask": "入力欄をフォーカスすると、ラベルが少し行き過ぎてから戻るように浮き、下線がばねのように広がるフォームにして。入力値があるときはラベルを浮かせたままにして。",
+        "spec": [
+          "label の中に input と文字のラベルを入れて関連付ける（for/id でもよい）。input に placeholder=\" \" を指定し、:focus と :not(:placeholder-shown) のときにラベルを translateY(-12px) scale(.75) へ動かす",
+          "ラベルと下線の transition は約0.45秒、cubic-bezier(.3,1.7,.5,1) で行き過ぎてから戻す。下線は scaleX(0→1)",
+          "フォーカスは :focus-within の outline でも示し、動きだけに頼らない。ラベルの文字色は背景に対して 4.5:1 以上を保つ",
+          "入力を妨げないよう、ラベルには pointer-events:none を指定する。ブラウザの自動入力でもラベルが重ならないようにする",
+          "prefers-reduced-motion では transition を無くし、ラベルは位置だけ切り替える"
+        ],
+        "use": "ログイン・会員登録・問い合わせなど、入力の手応えを出したいフォーム。"
+      },
+      "related": {
+        "prompts": [],
+        "tools": [
+          "cursor"
+        ],
+        "learn": [
+          "learn/development"
+        ]
+      },
+      "playground": {
+        "params": [
+          {
+            "key": "bounce",
+            "label": "弾みの強さ",
+            "type": "range",
+            "min": 1,
+            "max": 2.4,
+            "step": 0.1,
+            "default": 1.7,
+            "unit": "",
+            "css_var": "--p-bounce",
+            "prompt": "弾みは cubic-bezier の第2値 {value}"
+          },
+          {
+            "key": "dur",
+            "label": "動きの長さ",
+            "type": "range",
+            "min": 0.2,
+            "max": 0.8,
+            "step": 0.05,
+            "default": 0.45,
+            "unit": "s",
+            "css_var": "--p-dur",
+            "prompt": "ラベルと下線は{value}で動く"
+          },
+          {
+            "key": "thick",
+            "label": "下線の太さ",
+            "type": "range",
+            "min": 2,
+            "max": 6,
+            "step": 1,
+            "default": 3,
+            "unit": "px",
+            "css_var": "--p-thick",
+            "prompt": "下線の太さは{value}"
+          },
+          {
+            "key": "cycle",
+            "label": "見本の繰り返し",
+            "type": "range",
+            "min": 3,
+            "max": 8,
+            "step": 0.5,
+            "default": 4.5,
+            "unit": "s",
+            "target": "js",
+            "prompt": "見本は{value}ごとに入力を繰り返す"
+          },
+          {
+            "key": "color",
+            "label": "下線とラベルの色",
+            "type": "color",
+            "default": "#6e4bff",
+            "css_var": "--p-color"
+          }
+        ]
+      },
+      "video": null
+    },
+    {
+      "id": "058",
+      "slug": "glass-lens",
+      "category": "ui",
+      "name": {
+        "ja": "ガラスの拡大レンズ",
+        "en": "Glass lens"
+      },
+      "summary": "丸いレンズがポインタや指に付いてきて、通った所だけ拡大する",
+      "description": "ガラス風の丸いレンズが、マウスのポインタや指の位置に付いてきて、その部分の文章を拡大して見せます。レンズの中に同じ文章の拡大コピーを入れ、位置を計算して重ねる仕組みです。触らない間は見本として文章の上をゆっくり往復します。",
+      "level": "advanced",
+      "tech": [
+        "css",
+        "js"
+      ],
+      "tags": [
+        "UI",
+        "レンズ",
+        "拡大",
+        "ポインタ",
+        "追従",
+        "JavaScript"
+      ],
+      "interactive": true,
+      "preview": {
+        "html": "<div class=\"gls\"><p class=\"gls__t\">小さな文字も、レンズを通せば読みやすい</p><div class=\"gls__lens\" aria-hidden=\"true\"><div class=\"gls__z\"><p class=\"gls__t\">小さな文字も、レンズを通せば読みやすい</p></div></div><p class=\"gls__hint\">なぞるとレンズが付いてきます</p></div>",
+        "css": ".gls{position:relative;width:320px;height:180px;overflow:hidden;touch-action:pan-y;cursor:crosshair;font-family:system-ui,sans-serif}\n.gls__t{position:absolute;left:20px;top:78px;margin:0;font:600 14px/24px system-ui,sans-serif;color:var(--text);white-space:nowrap}\n.gls__lens{position:absolute;left:0;top:0;width:80px;height:80px;box-sizing:border-box;border-radius:50%;overflow:hidden;border:3px solid var(--p-color,var(--primary));background:var(--surface);box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 0 0 2px rgba(255,255,255,.35);pointer-events:none;will-change:transform}\n.gls__z{position:absolute;left:-3px;top:-3px;width:320px;height:180px;transform-origin:0 0}\n.gls__hint{position:absolute;left:20px;bottom:14px;margin:0;font-size:11px;color:var(--muted)}",
+        "js": "var R=omx.root;var box=omx.root.querySelector('.gls');var lens=omx.root.querySelector('.gls__lens');var zoom=omx.root.querySelector('.gls__z');var real=null;var lastReal=-9;var now=0;var down=false;function place(cx,cy){var r=Number(omx.param('size',40));var s=Number(omx.param('zoom',1.7));cx=Math.max(r*0.4,Math.min(320-r*0.4,cx));cy=Math.max(r*0.4,Math.min(180-r*0.4,cy));lens.style.width=lens.style.height=(2*r)+'px';lens.style.transform='translate('+(cx-r).toFixed(1)+'px,'+(cy-r).toFixed(1)+'px)';zoom.style.transform='translate('+((1-s)*cx-(cx-r)).toFixed(1)+'px,'+((1-s)*cy-(cy-r)).toFixed(1)+'px) scale('+s+')';}function at(e){var b=box.getBoundingClientRect();return{x:(e.clientX-b.left)*320/(b.width||320),y:(e.clientY-b.top)*180/(b.height||180)};}function follow(e){real=at(e);lastReal=now;place(real.x,real.y);}box.addEventListener('pointermove',function(e){if(e.pointerType==='touch'&&!down)return;follow(e);});box.addEventListener('pointerdown',function(e){down=true;follow(e);});['pointerup','pointercancel'].forEach(function(n){box.addEventListener(n,function(){down=false;});});box.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')real=null;});function demo(t){var a=t/Number(omx.param('cycle',6))*Math.PI*2;place(160+Math.cos(a)*112,90+Math.sin(a*2)*14);}place(128,90);omx.animate(function(t){now=t;if(omx.reduced&&t===0)return;if(down||(real&&t-lastReal<2.5))return;demo(t);});"
+      },
+      "prompt": {
+        "ask": "文章の上で、マウスや指の位置に付いてくる丸いガラス風レンズを作って。レンズの内側だけ文章が拡大して見えるようにして。",
+        "spec": [
+          "レンズ（border-radius:50%・overflow:hidden）の中に、元の文章と同じ位置・同じ大きさの拡大コピーを置き、transform-origin:0 0 で scale(1.7) する",
+          "レンズの中心を (cx, cy)、半径を r とすると、レンズは translate(cx−r, cy−r)、中のコピーは translate((1−拡大率)·cx−(cx−r), (1−拡大率)·cy−(cy−r)) scale(拡大率) で、拡大した中身が文章と同じ位置を指す",
+          "pointermove の座標を要素の getBoundingClientRect() で割り戻して (cx, cy) を求め、transform だけを更新する。タッチは pointerdown から指を離すまで追従し、touch-action: pan-y で縦スクロールは残す",
+          "拡大コピーは aria-hidden=\"true\" にして、読み上げは元の文章だけにする。重要な内容はレンズなしでも読めるようにする",
+          "prefers-reduced-motion では自動の往復をせず、操作したときだけレンズを動かす"
+        ],
+        "use": "商品写真・地図・価格表などの詳細確認、ガラス風UIでの注目の演出。"
+      },
+      "related": {
+        "prompts": [],
+        "tools": [
+          "cursor"
+        ],
+        "learn": [
+          "learn/development"
+        ]
+      },
+      "playground": {
+        "params": [
+          {
+            "key": "zoom",
+            "label": "拡大率（倍）",
+            "type": "range",
+            "min": 1.2,
+            "max": 2.4,
+            "step": 0.1,
+            "default": 1.7,
+            "unit": "",
+            "target": "js",
+            "prompt": "拡大率は{value}倍"
+          },
+          {
+            "key": "size",
+            "label": "レンズの半径",
+            "type": "range",
+            "min": 28,
+            "max": 56,
+            "step": 4,
+            "default": 40,
+            "unit": "px",
+            "target": "js",
+            "prompt": "レンズの半径は{value}"
+          },
+          {
+            "key": "cycle",
+            "label": "見本の往復の長さ",
+            "type": "range",
+            "min": 3,
+            "max": 10,
+            "step": 0.5,
+            "default": 6,
+            "unit": "s",
+            "target": "js",
+            "prompt": "見本のレンズは{value}で1往復する"
+          },
+          {
+            "key": "color",
+            "label": "レンズの縁の色",
+            "type": "color",
+            "default": "#6e4bff",
+            "css_var": "--p-color"
+          }
+        ]
+      },
+      "video": null
+    },
+    {
+      "id": "059",
+      "slug": "ai-streaming-reply",
+      "category": "text",
+      "name": {
+        "ja": "AIの返答が流れ出る",
+        "en": "AI streaming reply"
+      },
+      "summary": "考え中のあと、返答がかたまりごとに流れて表示される",
+      "description": "吹き出しが「考え中」の点滅のあと、返答を数文字ずつのかたまりで表示し、末尾にカーソルが付きます。完了するとカーソルが消え、しばらくして最初に戻ります。「文字が1つずつ現れる」タイプライターより、AI の返答らしい緩急（かたまり単位・待ち時間）を再現します。",
+      "level": "intermediate",
+      "tech": [
+        "css",
+        "js"
+      ],
+      "tags": [
+        "AI",
+        "チャット",
+        "ストリーミング",
+        "テキスト",
+        "JavaScript"
+      ],
+      "preview": {
+        "html": "<div class=\"ai\"><div class=\"ai__q\">料金プランを教えて</div><div class=\"ai__a\"><span class=\"ai__dots\"><i></i><i></i><i></i></span><span class=\"ai__txt\"></span><span class=\"ai__cur\"></span></div></div>",
+        "css": ".ai{position:relative;width:320px;height:180px;font-family:system-ui,sans-serif}\n.ai__q{position:absolute;right:20px;top:18px;max-width:200px;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--p-color,var(--primary));color:#fff;font-size:12px;font-weight:600}\n.ai__a{position:absolute;left:20px;right:20px;top:62px;min-height:70px;padding:10px 12px;border-radius:14px 14px 14px 4px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:12.5px;line-height:1.7}\n.ai__dots{display:inline-flex;gap:4px}\n.ai__dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:ai-b 1s ease-in-out infinite}\n.ai__dots i:nth-child(2){animation-delay:.15s}.ai__dots i:nth-child(3){animation-delay:.3s}\n.ai__cur{display:none;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--p-color,var(--primary));animation:ai-c .8s steps(1) infinite}\n@keyframes ai-b{0%,60%,100%{opacity:.25}30%{opacity:1}}\n@keyframes ai-c{50%{opacity:0}}\n@media (prefers-reduced-motion: reduce){:root:not([data-omx-playing]) .ai__dots i,:root:not([data-omx-playing]) .ai__cur{animation:none}}",
+        "js": "var txt=omx.root.querySelector('.ai__txt');var dots=omx.root.querySelector('.ai__dots');var cur=omx.root.querySelector('.ai__cur');var full='Starter は月額0円、Pro は月額1,200円で、チーム利用なら Business をご案内します。';function draw(t){var speed=Number(omx.param('speed',24));var chunk=Math.max(1,Math.round(Number(omx.param('chunk',3))));var hold=Number(omx.param('hold',2.5));var think=1;var total=full.length/speed;var span=think+total+hold;var u=t%span;if(u<think){dots.style.display='';cur.style.display='none';txt.textContent='';return;}dots.style.display='none';var n=Math.min(full.length,Math.floor((u-think)*speed/chunk)*chunk);txt.textContent=full.slice(0,n);cur.style.display=n<full.length?'inline-block':'none';}function finished(){dots.style.display='none';txt.textContent=full;cur.style.display='none';}if(omx.reduced)finished();else draw(0);omx.animate(function(t){if(omx.reduced&&t===0)return;draw(t);});"
+      },
+      "prompt": {
+        "ask": "AIチャットの返答を、数文字ずつのかたまりで流れるように表示し、末尾に点滅カーソルを付けて。最初は「考え中」の点を出して。",
+        "spec": [
+          "返答の本文を受け取りながら、状態（thinking / streaming / done）を持つ。thinking の間は3つの点を順に点滅させる",
+          "streaming では受信したかたまりをそのまま末尾へ追記する。1文字ずつの擬似タイプではなく、実際の受信単位に合わせる",
+          "追記は textContent か createTextNode で行い、innerHTML に返答を入れない（HTML・スクリプト混入を防ぐ）",
+          "本文の領域は aria-live=\"polite\" にして、完了時にまとめて読み上げる（途中の差分は読み上げない aria-busy=\"true\" を使う）",
+          "画面の表示を押さえつけないよう、最小の高さを確保してレイアウトのずれを防ぐ。prefers-reduced-motion ではカーソルの点滅を止め、完了した本文だけを出す"
+        ],
+        "use": "AIチャット、生成結果のプレビュー、要約やコード補完など、返答が時間をかけて届くUI。"
+      },
+      "related": {
+        "prompts": [],
+        "tools": [
+          "claude-code",
+          "claude",
+          "cursor"
+        ],
+        "learn": [
+          "learn/development"
+        ]
+      },
+      "playground": {
+        "params": [
+          {
+            "key": "speed",
+            "label": "流れる速さ（文字/秒）",
+            "type": "range",
+            "min": 8,
+            "max": 60,
+            "step": 1,
+            "default": 24,
+            "unit": "",
+            "target": "js",
+            "prompt": "返答は毎秒{value}文字ずつ流れる"
+          },
+          {
+            "key": "chunk",
+            "label": "1回に出す文字数",
+            "type": "range",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "default": 3,
+            "unit": "",
+            "target": "js",
+            "prompt": "一度に{value}文字ずつ追記する"
+          },
+          {
+            "key": "hold",
+            "label": "完了後の待ち時間",
+            "type": "range",
+            "min": 1,
+            "max": 6,
+            "step": 0.5,
+            "default": 2.5,
+            "unit": "s",
+            "target": "js",
+            "prompt": "完了後は{value}待って最初に戻る"
+          },
+          {
+            "key": "color",
+            "label": "カーソルと質問の色",
+            "type": "color",
+            "default": "#6e4bff",
+            "css_var": "--p-color"
+          }
+        ]
+      },
+      "video": null
+    },
+    {
+      "id": "061",
+      "slug": "command-palette",
+      "category": "ui",
+      "name": {
+        "ja": "コマンドパレット",
+        "en": "Command palette"
+      },
+      "summary": "文字を打つと候補が絞られ、↑↓・Enter・Esc で操作できる検索窓",
+      "description": "本物の検索欄です。文字を入力すると候補が絞り込まれ、↑↓キーで選択を移し、Enter かクリックで実行、Esc で閉じます。閉じたあとは Ctrl+K（⌘K）かボタンで開き直せます。触らない間は見本として検索語を自動で入力します。",
+      "level": "advanced",
+      "tech": [
+        "css",
+        "js"
+      ],
+      "tags": [
+        "UI",
+        "検索",
+        "コマンド",
+        "キーボード",
+        "ARIA",
+        "JavaScript"
+      ],
+      "interactive": true,
+      "preview": {
+        "html": "<div class=\"cpl\"><button type=\"button\" class=\"cpl__open\" aria-expanded=\"true\" hidden>コマンドを開く <kbd>Ctrl</kbd>+<kbd>K</kbd></button><div class=\"cpl__box\" role=\"dialog\" aria-label=\"コマンドパレット\"><input class=\"cpl__in\" type=\"text\" role=\"combobox\" aria-expanded=\"true\" aria-autocomplete=\"list\" aria-label=\"コマンドを検索\" placeholder=\"コマンドを検索…\" autocomplete=\"off\" spellcheck=\"false\"><ul class=\"cpl__list\" role=\"listbox\" aria-label=\"コマンドの候補\"></ul></div><p class=\"cpl__done\" aria-live=\"polite\"></p></div>",
+        "css": ".cpl{position:relative;width:320px;height:180px;font-family:system-ui,sans-serif}\n.cpl__box{position:absolute;left:30px;top:12px;width:260px;border-radius:var(--p-round,12px);background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.2);overflow:hidden}\n.cpl__box:focus-within{outline:2px solid var(--p-color,var(--primary));outline-offset:2px}\n.cpl__in{display:block;width:100%;height:36px;box-sizing:border-box;padding:0 12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:13px system-ui,sans-serif;outline:none}\n.cpl__in::placeholder{color:var(--muted)}\n.cpl__list{list-style:none;margin:0;padding:4px;max-height:92px;overflow:auto}\n.cpl__list li{height:28px;line-height:28px;padding:0 10px;border-radius:7px;font-size:12.5px;color:var(--text);cursor:pointer;white-space:nowrap}\n.cpl__list li[aria-selected=\"true\"]{background:var(--p-color,var(--primary));color:#fff}\n.cpl__list li.cpl__empty{color:var(--muted);cursor:default}\n.cpl__open{position:absolute;left:50%;top:70px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 13px system-ui,sans-serif;cursor:pointer}\n.cpl__open:focus-visible{outline:2px solid var(--p-color,var(--primary));outline-offset:2px}\n.cpl__open kbd{font:11px ui-monospace,monospace;padding:1px 5px;border:1px solid var(--line);border-radius:4px}\n.cpl__done{position:absolute;left:30px;bottom:6px;margin:0;font-size:11.5px;color:var(--muted)}",
+        "js": "(function(){var R=omx.root;var doc=R.ownerDocument||R;function part(el,s){var x=el.querySelector(s);return x&&x.closest('.cpl')===el?x:null;}var NEED=['.cpl__box','.cpl__in','.cpl__list','.cpl__open','.cpl__done'];var all=omx.root.querySelectorAll('.cpl');var C=null;for(var ci=0;ci<all.length&&!C;ci++)if(!all[ci].omxCpl&&NEED.every(function(s){return part(all[ci],s);}))C=all[ci];if(!C)return;C.omxCpl=true;var box=part(C,'.cpl__box');var inp=part(C,'.cpl__in');var ul=part(C,'.cpl__list');var opener=part(C,'.cpl__open');var done=part(C,'.cpl__done');var composing=false;var uid='cpl'+Math.random().toString(36).slice(2,8);ul.id=uid+'-list';inp.setAttribute('aria-controls',ul.id);var CMDS=[['新規ページを作成','しんき new page'],['設定を開く','せってい settings'],['テーマを切り替える','てーま theme dark'],['共有リンクをコピー','きょうゆう share link'],['ヘルプを見る','へるぷ help'],['ログアウト','ろぐあうと logout']];var list=[];var active=0;var user=false;var isOpen=true;var demoWords=['せ','てーま','きょう'];var demoV='';function match(q){q=q.trim().toLowerCase();return CMDS.filter(function(c){return !q||c[0].toLowerCase().indexOf(q)!==-1||c[1].indexOf(q)!==-1;});}function mark(){var items=ul.querySelectorAll('[role=option]');for(var i=0;i<items.length;i++)items[i].setAttribute('aria-selected',i===active?'true':'false');var on=items[active];if(!on){inp.removeAttribute('aria-activedescendant');return;}inp.setAttribute('aria-activedescendant',on.id);var ur=ul.getBoundingClientRect(),orr=on.getBoundingClientRect(),k=ul.offsetHeight?ur.height/ul.offsetHeight:1;if(orr.top<ur.top)ul.scrollTop+=(orr.top-ur.top)/k;else if(orr.bottom>ur.bottom)ul.scrollTop+=(orr.bottom-ur.bottom)/k;}function render(){list=match(inp.value);if(active>=list.length)active=0;while(ul.firstChild)ul.removeChild(ul.firstChild);if(!list.length){var e=doc.createElement('li');e.className='cpl__empty';e.setAttribute('role','presentation');e.textContent='一致するコマンドはありません';ul.appendChild(e);}list.forEach(function(c,i){var li=doc.createElement('li');li.id=uid+'-o'+i;li.setAttribute('role','option');li.textContent=c[0];ul.appendChild(li);});mark();}function stopDemo(){if(user)return;user=true;if(demoV&&inp.value===demoV){inp.value='';active=0;render();}}function show(open){isOpen=open;box.hidden=!open;opener.hidden=open;opener.setAttribute('aria-expanded',String(open));inp.setAttribute('aria-expanded',String(open));}function close(){var inside=box.contains(doc.activeElement);show(false);if(inside)opener.focus();}function open(){composing=false;show(true);inp.value='';active=0;render();inp.focus();}function run(i){var c=list[i];if(!c)return;stopDemo();done.textContent='「'+c[0]+'」を実行しました';close();}inp.addEventListener('input',function(){stopDemo();active=0;render();});inp.addEventListener('compositionstart',function(){composing=true;});inp.addEventListener('compositionend',function(){composing=false;});inp.addEventListener('blur',function(){composing=false;});inp.addEventListener('keydown',function(e){if(composing||e.isComposing||e.keyCode===229)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();stopDemo();if(list.length){active=(active+(e.key==='ArrowDown'?1:-1)+list.length)%list.length;mark();}}else if(e.key==='Enter'){e.preventDefault();run(active);}else if(e.key==='Escape'&&isOpen){e.preventDefault();stopDemo();close();}});ul.addEventListener('pointerdown',function(e){e.preventDefault();});ul.addEventListener('click',function(e){var li=e.target.closest('[role=option]');if(li)run([].indexOf.call(ul.querySelectorAll('[role=option]'),li));});ul.addEventListener('pointermove',function(e){var li=e.target.closest('[role=option]');if(!li)return;var i=[].indexOf.call(ul.querySelectorAll('[role=option]'),li);if(i!==active){active=i;mark();}});inp.addEventListener('focus',stopDemo);inp.addEventListener('pointerup',function(){if(doc.activeElement!==inp)inp.focus();});opener.addEventListener('click',function(){stopDemo();open();});C.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&!e.isComposing&&(e.key==='k'||e.key==='K')){e.preventDefault();stopDemo();if(isOpen)inp.focus();else open();}});show(true);render();omx.animate(function(t){if(user||!isOpen||(omx.reduced&&t===0))return;var speed=Number(omx.param('speed',4));var hold=Number(omx.param('hold',1.4));var spans=demoWords.map(function(w){return w.length/speed+hold;});var total=spans.reduce(function(a,b){return a+b;},0);var u=t%total;var k=0;while(k<spans.length-1&&u>=spans[k]){u-=spans[k];k++;}var w=demoWords[k];var v=w.slice(0,Math.min(w.length,Math.floor(u*speed)));if(inp.value!==v){inp.value=v;demoV=v;active=0;render();}});}());"
+      },
+      "prompt": {
+        "ask": "画面中央に、文字を打つとコマンド候補が絞り込まれ、↑↓キーで選択、Enter で実行、Esc で閉じるコマンドパレットを作って。Cmd/Ctrl+K で開けるようにして。",
+        "spec": [
+          "role=\"dialog\" の中に role=\"combobox\"（aria-expanded・aria-controls・aria-autocomplete=\"list\"）の input と role=\"listbox\" の一覧を置き、候補は role=\"option\" と aria-selected で示す",
+          "選択中の候補は input の aria-activedescendant で伝え、フォーカスは input に置いたままにする。一覧が溢れたら選択中の行が見えるようにスクロールする",
+          "input の入力ごとに候補を絞り込み、↑↓ で選択を移す（端で折り返す）。Enter かクリックで実行し、結果を aria-live の文で伝えて閉じる",
+          "Esc で閉じたらフォーカスを呼び出し元のボタンへ戻す。Ctrl+K / ⌘K で開いて input にフォーカスする。候補の文字は textContent で入れ、innerHTML は使わない",
+          "候補が数百件を超えるなら、入力を約100ms まとめて絞り込む。prefers-reduced-motion では開閉の拡大などの動きを省き、表示/非表示だけにする"
+        ],
+        "use": "管理画面・エディタ・ダッシュボードで、多数の操作へキーボードだけで素早く到達したいとき。"
+      },
+      "related": {
+        "prompts": [],
+        "tools": [
+          "cursor",
+          "claude-code"
+        ],
+        "learn": [
+          "learn/development"
+        ]
+      },
+      "playground": {
+        "params": [
+          {
+            "key": "speed",
+            "label": "見本の入力の速さ（文字/秒）",
+            "type": "range",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "default": 4,
+            "unit": "",
+            "target": "js",
+            "prompt": "見本は毎秒{value}文字で入力する"
+          },
+          {
+            "key": "hold",
+            "label": "見本の検索語ごとの待ち時間",
+            "type": "range",
+            "min": 0.8,
+            "max": 3,
+            "step": 0.2,
+            "default": 1.4,
+            "unit": "s",
+            "target": "js",
+            "prompt": "見本は検索語ごとに{value}止まる"
+          },
+          {
+            "key": "round",
+            "label": "パレットの角丸",
+            "type": "range",
+            "min": 4,
+            "max": 20,
+            "step": 1,
+            "default": 12,
+            "unit": "px",
+            "css_var": "--p-round",
+            "prompt": "角丸は{value}"
+          },
+          {
+            "key": "color",
+            "label": "選択行の色",
+            "type": "color",
+            "default": "#6e4bff",
+            "css_var": "--p-color"
+          }
+        ]
+      },
+      "video": null
     }
   ]
 }

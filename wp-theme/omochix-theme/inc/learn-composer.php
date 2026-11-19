@@ -278,6 +278,183 @@ function omochix_learn_composer_parse_hash($payload) {
  * samples get a per-slot `omx` whose param() reads that slot's values.
  * ---------------------------------------------------------------------- */
 
+/** Offset of the "}" closing the "{" at $open, or -1 (sample CSS has no braces inside strings). */
+function omochix_learn_composer_match_brace($text, $open) {
+    $depth = 0;
+    $len   = strlen($text);
+    for ($k = $open; $k < $len; $k++) {
+        $c = $text[$k];
+        if ('{' === $c) {
+            $depth++;
+        } elseif ('}' === $c && 0 === --$depth) {
+            return $k;
+        }
+    }
+    return -1;
+}
+
+/** A selector list split at the commas outside () and []. */
+function omochix_learn_composer_split_selectors($list) {
+    $parts = [];
+    $depth = 0;
+    $start = 0;
+    $len   = strlen($list);
+    for ($k = 0; $k < $len; $k++) {
+        $c = $list[$k];
+        if ('(' === $c || '[' === $c) {
+            $depth++;
+        } elseif (')' === $c || ']' === $c) {
+            $depth--;
+        } elseif (',' === $c && 0 === $depth) {
+            $parts[] = substr($list, $start, $k - $start);
+            $start   = $k + 1;
+        }
+    }
+    $parts[] = substr($list, $start);
+    return $parts;
+}
+
+/** One selector under the scope; a leading ":root…" compound (theme, play state) stays in front. */
+function omochix_learn_composer_scope_selector($selector, $scope) {
+    if (preg_match('/^:root((?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)/i', $selector, $m)) {
+        $rest = ltrim(substr($selector, strlen($m[0])));
+        return $m[0] . ' ' . $scope . ('' !== $rest ? ' ' . $rest : '');
+    }
+    return $scope . ' ' . $selector;
+}
+
+function omochix_learn_composer_scope_rules($text, $scope, $suffix) {
+    $out = '';
+    $i   = 0;
+    $len = strlen($text);
+    while ($i < $len) {
+        $open  = strpos($text, '{', $i);
+        $close = false === $open ? -1 : omochix_learn_composer_match_brace($text, $open);
+        if (-1 === $close) {
+            $out .= substr($text, $i);
+            break;
+        }
+        $prelude = substr($text, $i, $open - $i);
+        $body    = substr($text, $open + 1, $close - $open - 1);
+        preg_match('/^\s*/', $prelude, $lm);
+        $lead = $lm[0];
+        $head = substr($prelude, strlen($lead));
+        if (preg_match('/^@(media|supports)\b/i', $head)) {
+            $out .= $prelude . '{' . omochix_learn_composer_scope_rules($body, $scope, $suffix) . '}';
+        } elseif (preg_match('/^@keyframes\b/i', $head)) {
+            $out .= $lead . preg_replace_callback('/^(@keyframes\s+)([A-Za-z0-9_-]+)/i', static function ($m) use ($suffix) {
+                return $m[1] . $m[2] . $suffix;
+            }, $head) . '{' . $body . '}';
+        } elseif ('@' === substr($head, 0, 1)) {
+            $out .= $prelude . '{' . $body . '}';
+        } else {
+            preg_match('/\s*$/', $head, $tm);
+            $trail = $tm[0];
+            $list  = substr($head, 0, strlen($head) - strlen($trail));
+            $out  .= $lead . implode(',', array_map(static function ($part) use ($scope) {
+                preg_match('/^\s*/', $part, $wm);
+                return $wm[0] . omochix_learn_composer_scope_selector(substr($part, strlen($wm[0])), $scope);
+            }, omochix_learn_composer_split_selectors($list))) . $trail . '{' . $body . '}';
+        }
+        $i = $close + 1;
+    }
+    return $out;
+}
+
+/**
+ * One sample's CSS confined to its wrapper, so samples shown or pasted
+ * together never style each other (several existing samples share class
+ * names such as .sh / .sp / .fb and the keyframes sp-scroll): every
+ * selector gets the wrapper in front, and each @keyframes name gets the
+ * suffix, also where the sample's animation / animation-name declarations
+ * use it. Mirrored by scopeCss() in learn-composer-core.js.
+ *
+ * @param string $css    Sample CSS.
+ * @param string $scope  Wrapper selector, e.g. .omx-slot[data-slot="1"].
+ * @param string $suffix Keyframes suffix, e.g. -s1.
+ * @return string
+ */
+function omochix_learn_composer_scope_css($css, $scope, $suffix) {
+    $css = (string) $css;
+    preg_match_all('/@keyframes\s+([A-Za-z0-9_-]+)/', $css, $km);
+    $names = array_values(array_unique($km[1]));
+    $out   = omochix_learn_composer_scope_rules($css, $scope, $suffix);
+    if (!$names) {
+        return $out;
+    }
+    return preg_replace_callback('/(^|[^\w-])(animation(?:-name)?\s*:)([^;}]*)/', static function ($m) use ($names, $suffix) {
+        return $m[1] . $m[2] . preg_replace_callback('/[A-Za-z0-9_-]+/', static function ($w) use ($names, $suffix) {
+            return in_array($w[0], $names, true) ? $w[0] . $suffix : $w[0];
+        }, $m[3]);
+    }, $out);
+}
+
+/**
+ * The syntax omochix_learn_composer_scope_css() does not rewrite faithfully, as
+ * sorted codes ([] when none). It never changes the scoped output: the tests
+ * check every sample against it, so an unsupported rule fails there instead of
+ * being passed through unscoped without a word. Mirrors scopeIssues() in
+ * learn-composer-core.js.
+ *
+ * @param string $css Sample CSS.
+ * @return string[]
+ */
+function omochix_learn_composer_scope_issues($css) {
+    $css   = (string) $css;
+    $found = [];
+    if (preg_match('/\/\*/', $css)) {
+        $found[] = 'comment';
+    }
+    // Nesting (&) is not rewritten; Unicode spaces are \s in JS but not in PCRE here.
+    if (false !== strpos($css, '&')) {
+        $found[] = 'nesting';
+    }
+    $spaces = '/[\x{85}\x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}]/u';
+    $space  = preg_match($spaces, $css);
+    if (false === $space) {
+        $found[] = 'invalid-utf8'; // JS strings cannot carry this; never seen in catalog data.
+    } elseif ($space) {
+        $found[] = 'unicode-space';
+        $css     = preg_replace($spaces, ' ', $css); // the remaining checks then see the same text as JS
+    }
+    // Vendor-prefixed at-rules (@-webkit-keyframes ...) are reported too.
+    if (preg_match_all('/@(-?[A-Za-z][\w-]*)/', $css, $am)) {
+        foreach ($am[1] as $name) {
+            if ('media' !== $name && 'supports' !== $name && 'keyframes' !== $name) {
+                $found[] = 'at-rule:' . $name;
+            }
+        }
+    }
+    if (preg_match('/"[^"]*[{}][^"]*"|\'[^\']*[{}][^\']*\'/', $css)) {
+        $found[] = 'brace-in-string';
+    }
+    if (substr_count($css, '{') !== substr_count($css, '}')) {
+        $found[] = 'unbalanced-braces';
+    }
+    if (preg_match('/(^|[{};,>+~\s])(html|body)(?=[\s,{.:\[#>+~]|$)/', $css)) {
+        $found[] = 'document-selector';
+    }
+    if (preg_match('/:root[^\s{,]*\([^)]*\(/', $css)) {
+        $found[] = 'root-nested-parens';
+    }
+    preg_match_all('/@keyframes\s+([A-Za-z0-9_-]+)/', $css, $km);
+    $names = array_values(array_unique($km[1]));
+    if ($names && preg_match_all('/--[\w-]+\s*:[^;}]*/', $css, $dm)) {
+        foreach ($dm[0] as $decl) {
+            if (preg_match_all('/[A-Za-z0-9_-]+/', $decl, $wm, PREG_OFFSET_CAPTURE)) {
+                foreach ($wm[0] as $w) {
+                    if ($w[1] > 0 && in_array($w[0], $names, true)) {
+                        $found[] = 'keyframes-via-variable';
+                    }
+                }
+            }
+        }
+    }
+    $found = array_values(array_unique($found));
+    sort($found, SORT_STRING);
+    return $found;
+}
+
 /** ".omx-slot[data-slot=\"n\"]{--p-a:v;…}" for the slot's non-default CSS params, '' when none. */
 function omochix_learn_composer_scoped_block(array $item, array $values, $slot) {
     $block = omochix_learn_gallery_params_blocks($item, $values);
@@ -462,7 +639,7 @@ function omochix_learn_composer_preview_document(array $slots) {
             $scoped[] = $block;
         }
         if ('' !== $item['preview']['css']) {
-            $css[] = '<style>' . $item['preview']['css'] . '</style>';
+            $css[] = '<style>' . omochix_learn_composer_scope_css($item['preview']['css'], '.omx-slot[data-slot="' . $n . '"]', '-s' . $n) . '</style>';
         }
         $html[] = '<section class="omx-slot" data-slot="' . $n . '"><div class="omx-stage">' . $item['preview']['html'] . '</div></section>';
         if ('' !== $item['preview']['js']) {
@@ -569,7 +746,7 @@ function omochix_learn_composer_brief_code(array $item, array $values, $n, $url 
     $parts  = [];
     $parts[] = sprintf('<!-- %s (%s) | OmochiX Learn 動く見本 #%s%s -->', $item['name']['ja'], $item['name']['en'], $item['id'], $url ? ' | ' . $url : '');
     $scoped = '' !== $block['css'] ? '.omx-motion-' . (int) $n . '{' . substr($block['css'], strlen(':root{')) . "\n" : '';
-    $parts[] = "<style>\n" . omochix_learn_composer_token_comment() . "\n" . omochix_learn_composer_token_block($n) . "\n" . $scoped . $item['preview']['css'] . "\n</style>";
+    $parts[] = "<style>\n" . omochix_learn_composer_token_comment() . "\n" . omochix_learn_composer_token_block($n) . "\n" . $scoped . omochix_learn_composer_scope_css($item['preview']['css'], '.omx-motion-' . (int) $n, '-m' . (int) $n) . "\n</style>";
     $parts[] = '<div class="omx-motion omx-motion-' . (int) $n . '">' . "\n" . omochix_learn_composer_brief_html($item, $values) . "\n" . '</div>';
     if ('' !== $item['preview']['js']) {
         $parts[] = "<script>\n" . omochix_learn_gallery_js_shim() . "\n" . omochix_learn_composer_brief_shim() . "\n"

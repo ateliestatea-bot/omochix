@@ -278,6 +278,9 @@ a.motion-chip--tag:hover { color: var(--color-text); }
    Scoped to .is-mounted so the no-JavaScript <noscript> frame is never hidden. */
 .motion-preview.is-mounted:not(.is-ready) .motion-preview__iframe { opacity: 0; }
 .motion-preview__controls { position: absolute; right: 8px; bottom: 8px; z-index: 2; display: flex; gap: 6px; }
+/* A sample that answers real input (learn-gallery.js sets .is-interactive on the detail page and in the expanded view only). */
+.motion-preview.is-interactive .motion-preview__iframe { pointer-events: auto; }
+.motion-preview.is-interactive .motion-preview__iframe:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
 .motion-preview__btn {
     display: grid;
     place-items: center;
