@@ -97,7 +97,7 @@ $GLOBALS['ih_catalog'] = $catalog;
 $known = omochix_core_filter_known_motion_slugs(get_term_meta($re, 'industry_motion_slugs', true));
 check('motion: only slugs present in catalog.json are used; unknown ones dropped', in_array('pop-in', $known, true) && !in_array('no-such-motion', $known, true));
 $all = array_column($catalog['items'], 'slug');
-check('motion: every one of the 53 catalog slugs survives the industry slug sanitizer unchanged', 53 === count($all) && $all === array_merge(...array_map(static fn($c) => omochix_core_sanitize_industry_meta_value($c, 'industry_motion_slugs'), array_chunk($all, 6))));
+check('motion: every one of the 60 catalog slugs survives the industry slug sanitizer unchanged', 60 === count($all) && $all === array_merge(...array_map(static fn($c) => omochix_core_sanitize_industry_meta_value($c, 'industry_motion_slugs'), array_chunk($all, 6))));
 ob_start(); omochix_core_industry_edit_fields(get_term($re, 'omx_industry')); $form = ob_get_clean();
 check('motion: the editor is warned about slugs missing from catalog.json', false !== strpos($form, 'no-such-motion') && false !== strpos($form, 'catalog.json に無いslug'));
 delete_term_meta($re, 'industry_motion_slugs');
