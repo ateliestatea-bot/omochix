@@ -13,6 +13,7 @@ run() { local name=$1; shift; perl -e 'alarm shift; exec @ARGV' "$LIMIT" "$@" > 
 run catalog   node tests/design-library/catalog-check.js
 run unit      php tests/design-library/run.php
 run http      php tests/design-library/http-check.php
+run cache     php tests/design-library/cache-control-check.php   # 1.33.3 B+1 (changes the design page status and restores it)
 run isolation node tests/design-library/browser/isolation.js
 run firefox   node tests/design-library/browser/firefox.js
 run ui        node tests/design-library/browser/ui.js

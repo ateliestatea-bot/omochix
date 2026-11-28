@@ -99,14 +99,15 @@ if {l[66:]: l[:64] for l in ROLLMAN.decode().splitlines() if l} != {p: man2[p] f
 CHANGES = bfile(CNAME)
 LABEL = ('release commit %s' % plan['commit'][:7]).encode()
 
-def put(rel, data, mode=0o644):
+def put(rel, data, mode=0o644, label=True):
     p = os.path.join(K, rel)
     if os.path.exists(p):
         sys.exit('STOP: %s exists' % p)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     if isinstance(data, str):
         data = data.encode()
-    data = data.replace(b'@LABEL@', LABEL)
+    if label:   # only the generated text files carry the label; the copied bundle files are written byte for byte (review A2 A-1)
+        data = data.replace(b'@LABEL@', LABEL)
     with open(p, 'xb') as fh:
         fh.write(data)
     os.chmod(p, mode)
@@ -117,11 +118,11 @@ PSHA, ZSHA, MSHA = A.plan_sha256, sha(ZIP), sha(MAN3)
 bundle = {'deploy.py': DEPLOY, CNAME: CHANGES, MNAME: MAN3, RNAME: ROLLMAN, ZNAME: ZIP, ZNAME + '.sha256': bfile(ZNAME + '.sha256'),
           'release-plan.json': PLAN, 'release-plan.json.sha256': bfile('release-plan.json.sha256')}
 for n, b in bundle.items():
-    put('bundle/' + n, b)
+    put('bundle/' + n, b, label=False)
 SUMS = ''.join('%s  %s\n' % (sha(b), n) for n, b in sorted(bundle.items())).encode()
-SUMS_SHA = put('bundle/SHA256SUMS', SUMS)
+SUMS_SHA = put('bundle/SHA256SUMS', SUMS, label=False)
 BUNDLE_LIST = sorted(bundle)
-put('operator/postapply-browser-qa-1333.js', QA_JS)
+put('operator/postapply-browser-qa-1333.js', QA_JS, label=False)
 
 # ------------------------------------------------------------------ reused reviewed blocks
 CORE_BLOCK = DREM2[DREM2.index("CORE_EXPECTED='"):DREM2.index("DP() {")]

@@ -426,7 +426,7 @@ class ReleaseGate(unittest.TestCase):
         self.assertFails(self.gate(self.tree(expected(PREV)['commit']), PREV), 'theme:assets/design/demos/.htaccess after every add and before every replace')
 
     def test_a_rollback_in_the_wrong_order_fails(self):
-        # Rollback A restores style.css (the version) first and catalog.schema.json last.
+        # The 1.33.3 rollback restores style.css (the version) first and catalog.json last.
         self.edit_config(lambda c: c['rollback_order'].reverse())
         self.assertFails(self.gate(self.tree('HEAD')), 'rollback: the expected file first and last')
 
