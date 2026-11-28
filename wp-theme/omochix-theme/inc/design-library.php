@@ -1297,6 +1297,39 @@ function omochix_design_send_page_headers() {
         }
         header($name . ': ' . $value, false);
     }
+    omochix_design_send_cache_control();
+}
+
+/**
+ * G14 B+1 (1.33.3): the Design Library HTML (top / list / detail, status 200) is not kept by a
+ * shared cache, so that unpublishing the "design" page (C1) is not undone by a stored copy. The
+ * host's accelerator skips responses that carry "Cache-Control: no-cache"; no-store (RFC 9111)
+ * also asks browsers and other caches not to store the page at all. Exactly the value of
+ * WordPress's wp_get_nocache_headers(), which the site's 404s already send. Copies stored before
+ * this header was sent are not affected by it.
+ */
+const OMOCHIX_DESIGN_PAGE_CACHE_CONTROL = 'no-cache, must-revalidate, max-age=0, no-store, private';
+
+/**
+ * A Cache-Control someone else already set is never replaced. If it already forbids reuse
+ * (no-cache or no-store) it is left as it is; otherwise the stricter directives are added as a
+ * second field, which caches read together with it (RFC 9110 5.3; no-store takes precedence).
+ */
+function omochix_design_send_cache_control() {
+    if (headers_sent()) {
+        return;
+    }
+    $existing = [];
+    foreach (headers_list() as $line) {
+        if ('cache-control' === strtolower(trim((string) strstr($line, ':', true)))) {
+            $existing[] = trim(substr($line, strpos($line, ':') + 1));
+        }
+    }
+    if (!$existing) {
+        header('Cache-Control: ' . OMOCHIX_DESIGN_PAGE_CACHE_CONTROL);
+    } elseif (!preg_match('/(^|[\s,])no-(cache|store)\b/i', implode(', ', $existing))) {
+        header('Cache-Control: ' . OMOCHIX_DESIGN_PAGE_CACHE_CONTROL, false);
+    }
 }
 
 /* -------------------------------------------------------------------------

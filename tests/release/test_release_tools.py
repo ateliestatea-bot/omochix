@@ -144,6 +144,30 @@ class ReleaseExpectations(unittest.TestCase):
                     self.assertEqual(['replace'], sorted({s['action'] for s in plan['steps']}), '1.32.1 adds no file')
                     self.assertEqual(['themes/omochix-theme/style.css'], [s['target'] for s in plan['steps'] if s['n'] == len(plan['steps'])])
                 if 'release.json' == name:
+                    # 1.33.3: D-9 option B (catalog wording) and B+1 (Cache-Control on the Design Library HTML); 3 replaced files, nothing added.
+                    self.assertTrue(any('101 URLs' in n for n in plan['after_rollback']), 'rollback checks the existing URLs')
+                    self.assertFalse(any('Permalinks' in n for n in plan['after_rollback']), '1.33.3 adds no rewrite rule')
+                    notes = plan['after_rollback']
+                    self.assertFalse(any(n.startswith('ROLLBACK A') or n.startswith('ROLLBACK B') for n in notes), '1.33.3 adds no file: one rollback form only')
+                    self.assertFalse(any('--remove-added' in n for n in notes), '1.33.3 has no added file to remove')
+                    pre = [n for n in notes if n.startswith('ROLLBACK PRECONDITION')]
+                    self.assertEqual(1, len(pre), 'one precondition note')
+                    self.assertEqual(0, notes.index(pre[0]), 'the precondition comes first')
+                    for needle in ('gate is open', 'keeps the prompt and code hidden', 'no-cache header', 'draft first'):
+                        self.assertIn(needle, pre[0], 'the rollback precondition says ' + needle)
+                    self.assertTrue(any('K-aware audit for 1.33.2' in n for n in notes), 'after the rollback the 1.33.2 K-aware audit runs')
+                    self.assertEqual([['theme', 'style.css'], ['theme', 'inc/design-library.php'], ['theme', 'assets/data/design/catalog.json']],
+                                     [list(s) for s in plan['rollback_order']])
+                    check = plan['gates']['B']['check']
+                    for needle in ('catalog.json', 'catalog.schema.json', '403 or 404', 'cache-busting', 'second request', '/design/', 'design-sitemap.xml',
+                                   '/design-library-terms/ answers 404', 'style.css?ver=1.33.3', 'rendered HTML', 'demo.css, demo.js and demo.php answers 403 or 404',
+                                   'GA4 stays off', 'P0P1+K', 'K flag OFF', 'Cache-Control no-cache'):
+                        self.assertIn(needle, check, 'gate B checks ' + needle)
+                    self.assertEqual({'add': 0, 'replace': 3}, {a: sum(1 for s in plan['steps'] if s['action'] == a) for a in ('add', 'replace')})
+                    self.assertEqual(['themes/omochix-theme/assets/data/design/catalog.json', 'themes/omochix-theme/inc/design-library.php', 'themes/omochix-theme/style.css'],
+                                     [s['target'] for s in sorted(plan['steps'], key=lambda s: s['n'])])
+                    self.assertTrue(any('OPcache' in n for n in plan['after_apply']), 'after the apply: no OPcache reset or cache purge without approval')
+                if 'theme-1.33.2.json' == name:
                     self.assertTrue(any('101 URLs' in n for n in plan['after_rollback']), 'rollback checks the existing URLs')
                     self.assertFalse(any('Permalinks' in n for n in plan['after_rollback']), '1.33.2 adds no rewrite rule')
                     notes = plan['after_rollback']
@@ -249,9 +273,9 @@ class ReleaseExpectations(unittest.TestCase):
     def test_plan_refuses_a_step_missing_from_the_order_and_a_step_that_does_not_change(self):
         with release_config('release.json'):
             cfg = rl.load_config()
-        dropped = dict(cfg, order=[s for s in cfg['order'] if s != ['theme', 'template-parts/design-library/detail.php']])
+        dropped = dict(cfg, order=[s for s in cfg['order'] if s != ['theme', 'inc/design-library.php']])
         extra = dict(cfg, order=[['theme', '404.php']] + cfg['order'])
-        for bad, needle in ((dropped, 'template-parts/design-library/detail.php differs from production but is not in the approved order'),
+        for bad, needle in ((dropped, 'inc/design-library.php differs from production but is not in the approved order'),
                             (extra, '404.php is in the order but does not change')):
             with self.subTest(needle=needle):
                 orig = rl.load_config

@@ -85,7 +85,7 @@
           "license": "system-font"
         },
         {
-          "name": "CSS・SVG・JavaScript（自作）",
+          "name": "CSS・SVG・JavaScript",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -263,7 +263,7 @@
           "license": "system-font"
         },
         {
-          "name": "CSS・SVG・JavaScript（自作）",
+          "name": "CSS・SVG・JavaScript",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -442,7 +442,7 @@
           "license": "system-font"
         },
         {
-          "name": "WebGL のシェーダーと頂点データ（自作）",
+          "name": "WebGL のシェーダーと頂点データ",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -619,7 +619,7 @@
           "license": "system-font"
         },
         {
-          "name": "CSS・SVG・JavaScript（自作）",
+          "name": "CSS・SVG・JavaScript",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -803,13 +803,13 @@
           "license": "system-font"
         },
         {
-          "name": "建築の図版（インライン SVG・自作）",
+          "name": "建築の図版（インライン SVG）",
           "type": "image",
           "source": "original",
           "license": "original"
         },
         {
-          "name": "CSS・JavaScript（自作）",
+          "name": "CSS・JavaScript",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -999,13 +999,13 @@
           "license": "system-font"
         },
         {
-          "name": "オーロラの描画（Canvas 2D・自作）",
+          "name": "オーロラの描画（Canvas 2D）",
           "type": "code",
           "source": "original",
           "license": "original"
         },
         {
-          "name": "CSS・JavaScript（自作）",
+          "name": "CSS・JavaScript",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -1190,13 +1190,13 @@
           "license": "system-font"
         },
         {
-          "name": "アイコン（SVG・自作）",
+          "name": "アイコン（SVG）",
           "type": "image",
           "source": "original",
           "license": "original"
         },
         {
-          "name": "CSS・JavaScript（自作）",
+          "name": "CSS・JavaScript",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -1386,13 +1386,13 @@
           "license": "system-font"
         },
         {
-          "name": "アイコン（SVG・自作）",
+          "name": "アイコン（SVG）",
           "type": "image",
           "source": "original",
           "license": "original"
         },
         {
-          "name": "CSS・JavaScript（自作）",
+          "name": "CSS・JavaScript",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -1498,7 +1498,7 @@
       "title": "Interactive Storytelling",
       "fictionalBrand": "楮雪舎（KOZOYUKI）",
       "summary": "架空の手漉き和紙の工房の一年を、スクロールに合わせて挿絵が描き変わる物語で。職人の目と紙の目、2 つの語りを途中で切り替えられる。",
-      "description": "4 章 13 場面の読み物。段落が画面の中ほどに来ると、横（スマホでは上）に固定した挿絵がその場面に変わる。語り手を職人と紙で切り替えても、読んでいる位置は保たれる。WebGL・画像は使わず、挿絵はすべて SVG で自作した。",
+      "description": "4 章 13 場面の読み物。段落が画面の中ほどに来ると、横（スマホでは上）に固定した挿絵がその場面に変わる。語り手を職人と紙で切り替えても、読んでいる位置は保たれる。WebGL・画像は使わず、挿絵はすべて SVG で制作した。",
       "use_cases": [
         "brand-intro",
         "media",
@@ -1575,19 +1575,19 @@
           "license": "system-font"
         },
         {
-          "name": "挿絵 13 場面（SVG・自作）",
+          "name": "挿絵 13 場面（SVG）",
           "type": "image",
           "source": "original",
           "license": "original"
         },
         {
-          "name": "物語の文章（自作）",
+          "name": "物語の文章",
           "type": "data",
           "source": "original",
           "license": "original"
         },
         {
-          "name": "CSS・JavaScript（自作）",
+          "name": "CSS・JavaScript",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -1767,7 +1767,7 @@
       },
       "materials": [
         {
-          "name": "HTML・CSS・SVG の構成（自作）",
+          "name": "HTML・CSS・SVG の構成",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -1918,7 +1918,7 @@
       },
       "materials": [
         {
-          "name": "HTML・CSS・SVG の構成（自作）",
+          "name": "HTML・CSS・SVG の構成",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -2000,7 +2000,7 @@
       "title": "Brand Typography Motion",
       "fictionalBrand": "HONYOI",
       "summary": "正方形 10 秒、文字だけで語るブランド動画。紙・明るい緑・黄色の面が切り替わり、和文の縦組みと欧文、直線と円弧で作ったワードマークで締める。",
-      "description": "架空の書店兼カフェ「HONYOI（本宵）」の、ロゴを使わず文字だけで組んだ 1:1 の SNS 向け動画。4 つの場面で地の色と組み方を変え、最後はフォントを使わず直線と円弧で自作したワードマークで締める。HTML と CSS で組み、フレームごとに書き出した。",
+      "description": "架空の書店兼カフェ「HONYOI（本宵）」の、ロゴを使わず文字だけで組んだ 1:1 の SNS 向け動画。4 つの場面で地の色と組み方を変え、最後はフォントを使わず直線と円弧で描いたワードマークで締める。HTML と CSS で組み、フレームごとに書き出した。",
       "use_cases": [
         "sns-short",
         "brand-intro"
@@ -2070,13 +2070,13 @@
       },
       "materials": [
         {
-          "name": "ワードマーク HONYOI の線画（自作）",
+          "name": "ワードマーク HONYOI の線画",
           "type": "image",
           "source": "original",
           "license": "original"
         },
         {
-          "name": "HTML・CSS・SVG の構成（自作）",
+          "name": "HTML・CSS・SVG の構成",
           "type": "code",
           "source": "original",
           "license": "original"
@@ -2125,7 +2125,7 @@
         "author": "OmochiX",
         "source": "original",
         "license": "original",
-        "notes": "ブランド名・営業時間は架空。音声・写真は使っていない。ワードマークは線で自作。和文は Noto Serif JP / Noto Sans JP（SIL Open Font License 1.1）で書き出した"
+        "notes": "ブランド名・営業時間は架空。音声・写真は使っていない。ワードマークは線で描いた。和文は Noto Serif JP / Noto Sans JP（SIL Open Font License 1.1）で書き出した"
       },
       "verification": {
         "state": "verified-local",
