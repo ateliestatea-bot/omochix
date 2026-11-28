@@ -386,8 +386,8 @@ class ReleaseGate(unittest.TestCase):
         def late(c):
             c['order'].remove(['theme', 'inc/shell.php'])
             c['order'].append(['theme', 'inc/shell.php'])
-        self.edit_config(late, PREV)
-        self.assertFails(self.gate(self.tree(expected(PREV)['commit']), PREV), 'theme:inc/shell.php after every add and before every replace', 'switch file theme:style.css comes after every new file')
+        self.edit_config(late, V1331)
+        self.assertFails(self.gate(self.tree(expected(V1331)['commit']), V1331), 'theme:inc/shell.php after every add and before every replace', 'switch file theme:style.css comes after every new file')
 
     def test_the_access_helpers_after_the_detail_template_fails(self):
         # 1.33.2: detail.php calls omochix_design_can_show_sources(); with the old inc/design-library.php still in place
