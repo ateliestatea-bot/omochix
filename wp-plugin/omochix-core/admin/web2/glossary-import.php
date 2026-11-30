@@ -438,6 +438,8 @@ function omochix_core_glossary_import_plan( $bytes ) {
 				} else {
 					$row['changes'] = omochix_core_glossary_import_changes( $p, $row['values'] );
 					$row['action']  = $row['changes'] ? 'update' : 'unchanged';
+					// What the dry-run saw: checked again right before this row is written.
+					$row['state'] = omochix_core_glossary_import_post_state( (int) $p->ID );
 				}
 			} else {
 				$row['action'] = 'create';
@@ -684,12 +686,70 @@ function omochix_core_glossary_import_backup( array $rows ) {
 	}
 	return array(
 		'schema'  => OMOCHIX_CORE_GLOSSARY_IMPORT_BACKUP_SCHEMA,
+		'id'      => bin2hex( random_bytes( 8 ) ), // One backup per run: a later import never replaces it.
 		'site'    => hash( 'sha256', (string) home_url( '/' ) ),
 		'made'    => gmdate( 'Y-m-d H:i:s', omochix_core_glossary_clock() ),
 		'user'    => (int) get_current_user_id(),
+		'status'  => 'started',
 		'updated' => $items,
 		'created' => array(),
+		'stopped' => array(),
 	);
+}
+
+/**
+ * Keep a backup on the site for its owner: under its own ID, at most 30 days. A transient is a
+ * cache with a maximum lifetime, not a guaranteed store (an object cache or a cleanup may drop it
+ * sooner); the operator saves the JSON file. Only the user who ran the import, while still allowed
+ * to use the importer, can read it back (omochix_core_glossary_import_backup_get()).
+ *
+ * @param array $backup Backup (signed here).
+ * @return array The signed backup.
+ */
+function omochix_core_glossary_import_backup_store( array $backup ) {
+	$backup['sig'] = omochix_core_glossary_import_sign( $backup );
+	$uid           = (int) get_current_user_id();
+	set_transient( 'omochix_core_glossary_import_bk_' . $backup['id'], array( 'owner' => $uid, 'backup' => $backup ), 30 * DAY_IN_SECONDS );
+	$list = get_transient( 'omochix_core_glossary_import_bks_' . $uid );
+	$list = is_array( $list ) ? $list : array();
+	$list = array_values( array_filter( $list, static function ( $e ) use ( $backup ) {
+		return is_array( $e ) && ( $e['id'] ?? '' ) !== $backup['id'];
+	} ) );
+	array_unshift( $list, array( 'id' => $backup['id'], 'made' => $backup['made'], 'status' => $backup['status'], 'updated' => count( $backup['updated'] ), 'created' => count( $backup['created'] ) ) );
+	set_transient( 'omochix_core_glossary_import_bks_' . $uid, array_slice( $list, 0, 20 ), 30 * DAY_IN_SECONDS );
+	return $backup;
+}
+
+/**
+ * A kept backup, for its owner only (and only while the owner may use the importer).
+ *
+ * @param mixed $id Backup ID.
+ * @return array|null
+ */
+function omochix_core_glossary_import_backup_get( $id ) {
+	if ( ! is_string( $id ) || ! preg_match( '/^[0-9a-f]{16}$/D', $id ) || ! omochix_core_glossary_import_can() ) {
+		return null;
+	}
+	$got = get_transient( 'omochix_core_glossary_import_bk_' . $id );
+	if ( ! is_array( $got ) || (int) ( $got['owner'] ?? 0 ) !== (int) get_current_user_id() || ! is_array( $got['backup'] ?? null ) ) {
+		return null;
+	}
+	return $got['backup'];
+}
+
+/**
+ * The backups the current user may read back (newest first; expired ones left out).
+ *
+ * @return array
+ */
+function omochix_core_glossary_import_backup_list() {
+	if ( ! omochix_core_glossary_import_can() ) {
+		return array();
+	}
+	$list = get_transient( 'omochix_core_glossary_import_bks_' . (int) get_current_user_id() );
+	return array_values( array_filter( is_array( $list ) ? $list : array(), static function ( $e ) {
+		return is_array( $e ) && null !== omochix_core_glossary_import_backup_get( $e['id'] ?? '' );
+	} ) );
 }
 
 /**
@@ -701,6 +761,29 @@ function omochix_core_glossary_import_backup( array $rows ) {
 function omochix_core_glossary_import_sign( array $backup ) {
 	unset( $backup['sig'] );
 	return function_exists( 'wp_hash' ) ? wp_hash( wp_json_encode( $backup ), 'auth' ) : '';
+}
+
+/**
+ * Whether the target of one plan row is still what the dry-run saw, checked right before the row
+ * is written (an editor may have saved it while the import ran). An update: the same post (ID,
+ * type, status, slug, title, content, glossary meta, category; compared as one state). A creation:
+ * still no glossary row with this slug.
+ *
+ * @param array $r Plan row.
+ * @return string Empty when the row may be written, else why not.
+ */
+function omochix_core_glossary_import_row_clash( array $r ) {
+	if ( 'update' === $r['action'] ) {
+		$now = omochix_core_glossary_import_post_state( (int) $r['id'] );
+		if ( ! hash_equals( (string) ( $r['state'] ?? '' ), $now ) ) {
+			return 'この下書きが、dry-run のあとで別の編集によって変わりました。上書きせずに止めました';
+		}
+		return '';
+	}
+	if ( 'create' === $r['action'] && array() !== omochix_core_glossary_import_existing( (string) $r['slug'] ) ) {
+		return 'この slug の用語が、取り込みの途中で別に作られました。作らずに止めました';
+	}
+	return '';
 }
 
 /**
@@ -732,12 +815,21 @@ function omochix_core_glossary_import_apply( $bytes, $token ) {
 			$res['message'] = 'dry-run のあとで、用語・カテゴリ・関連先のどれかが変わりました。適用していません。dry-run からやり直してください';
 			return $res;
 		}
-		$backup = omochix_core_glossary_import_backup( $plan['rows'] );
-		$ids    = array();
+		// The backup is kept before anything is written, then again with what happened.
+		$backup        = omochix_core_glossary_import_backup_store( omochix_core_glossary_import_backup( $plan['rows'] ) );
+		$res['backup'] = $backup;
+		$ids           = array();
+		$after_write   = array();
 		foreach ( $plan['rows'] as $r ) {
 			if ( 'unchanged' === $r['action'] ) {
 				$ids[ $r['slug'] ] = (int) $r['id'];
 				continue;
+			}
+			// Right before this row: is its target still what the dry-run saw?
+			$clash = omochix_core_glossary_import_row_clash( $r );
+			if ( '' !== $clash ) {
+				$res['failed'] = array( 'slug' => $r['slug'], 'id' => (int) $r['id'], 'reason' => $clash, 'conflict' => true );
+				break;
 			}
 			$w = omochix_core_glossary_import_write( 'update' === $r['action'] ? (int) $r['id'] : 0, $r['slug'], $r['values'] );
 			if ( '' !== $w['error'] ) {
@@ -747,10 +839,16 @@ function omochix_core_glossary_import_apply( $bytes, $token ) {
 				}
 				break;
 			}
-			$ids[ $r['slug'] ] = $w['id'];
-			$res['done'][]     = array( 'slug' => $r['slug'], 'id' => $w['id'], 'action' => $r['action'] );
+			$ids[ $r['slug'] ]         = $w['id'];
+			$after_write[ $r['slug'] ] = omochix_core_glossary_import_post_state( $w['id'] );
+			$res['done'][]             = array( 'slug' => $r['slug'], 'id' => $w['id'], 'action' => $r['action'] );
 			if ( 'create' === $r['action'] ) {
 				$backup['created'][] = array( 'id' => $w['id'], 'slug' => $r['slug'] );
+			}
+			foreach ( $backup['updated'] as $i => $item ) {
+				if ( (int) $item['id'] === (int) $w['id'] ) {
+					$backup['updated'][ $i ]['written'] = true;
+				}
 			}
 		}
 		if ( ! $res['failed'] ) {
@@ -764,6 +862,11 @@ function omochix_core_glossary_import_apply( $bytes, $token ) {
 					$want[] = is_string( $v ) && 0 === strpos( $v, '@' ) ? (int) ( $ids[ substr( $v, 1 ) ] ?? 0 ) : (int) $v;
 				}
 				$want = array_values( array_filter( array_unique( $want ) ) );
+				if ( ! hash_equals( (string) ( $after_write[ $r['slug'] ] ?? '' ), omochix_core_glossary_import_post_state( $ids[ $r['slug'] ] ) ) ) {
+					$res['failed']   = array( 'slug' => $r['slug'], 'id' => $ids[ $r['slug'] ], 'reason' => '関連用語を結ぶ直前に、この用語が別の編集で変わりました。上書きせずに止めました', 'conflict' => true );
+					$res['manual'][] = array( 'slug' => $r['slug'], 'id' => $ids[ $r['slug'] ], 'action' => $r['action'] );
+					break;
+				}
 				update_post_meta( $ids[ $r['slug'] ], 'related_glossary_ids', $want );
 				$vals                                 = $r['values'];
 				$vals['meta']['related_glossary_ids'] = $want;
@@ -776,13 +879,15 @@ function omochix_core_glossary_import_apply( $bytes, $token ) {
 			}
 		}
 		foreach ( $backup['updated'] as $i => $item ) {
-			$backup['updated'][ $i ]['after'] = omochix_core_glossary_import_post_state( $item['id'] );
+			if ( ! empty( $item['written'] ) ) {
+				$backup['updated'][ $i ]['after'] = omochix_core_glossary_import_post_state( $item['id'] );
+			}
 		}
-		$backup['sig']  = omochix_core_glossary_import_sign( $backup );
-		$res['backup']  = $backup;
-		$res['ok']      = ! $res['failed'];
-		$res['message'] = $res['ok'] ? '取り込みました（すべて下書き）' : '途中で止めました。下の「止まった行」と「手で確かめる用語」を見てください。済んだ行はそのままです（データベース全体を元に戻す処理ではありません）';
-		set_transient( 'omochix_core_glossary_import_backup_' . get_current_user_id(), $backup, 30 * DAY_IN_SECONDS );
+		$res['ok']         = ! $res['failed'];
+		$backup['status']  = $res['ok'] ? 'done' : 'stopped';
+		$backup['stopped'] = $res['failed'] ? array( 'slug' => $res['failed']['slug'], 'id' => (int) $res['failed']['id'], 'manual' => $res['manual'] ) : array();
+		$res['backup']     = omochix_core_glossary_import_backup_store( $backup );
+		$res['message']    = $res['ok'] ? '取り込みました（すべて下書き）' : '途中で止めました。下の「止まった行」と「手で確かめる用語」を見てください。済んだ行はそのままです（データベース全体を元に戻す処理ではありません）。復元の情報は下のバックアップにあります';
 		return $res;
 	} finally {
 		omochix_core_glossary_import_lock( false );
@@ -816,6 +921,11 @@ function omochix_core_glossary_import_restore_plan( $bytes ) {
 		$id  = (int) ( $item['id'] ?? 0 );
 		$p   = get_post( $id );
 		$row = array( 'id' => $id, 'slug' => (string) ( $item['slug'] ?? '' ), 'action' => 'restore', 'errors' => array() );
+		if ( empty( $item['written'] ) ) {
+			$row['action'] = 'skip'; // The import stopped before this draft: nothing to undo.
+			$out['rows'][] = $row;
+			continue;
+		}
 		if ( ! $p instanceof WP_Post || 'omx_glossary' !== $p->post_type ) {
 			$row['errors'][] = '用語が見つかりません';
 		} elseif ( 'draft' !== $p->post_status || 'draft' !== ( $item['status'] ?? '' ) ) {
@@ -874,10 +984,18 @@ function omochix_core_glossary_import_restore_apply( $bytes, $token ) {
 			return $res;
 		}
 		foreach ( $plan['backup']['updated'] as $item ) {
+			if ( empty( $item['written'] ) ) {
+				continue;
+			}
 			$id  = (int) $item['id'];
 			$cur = get_post( $id );
 			if ( ! $cur instanceof WP_Post || 'draft' !== $cur->post_status || ! current_user_can( 'edit_post', $id ) ) {
 				$res['failed'] = array( 'slug' => (string) $item['slug'], 'id' => $id, 'reason' => '復元の直前に下書きでなくなったか、権限がなくなりました' );
+				break;
+			}
+			// Right before this draft: still exactly as the import left it?
+			if ( ! hash_equals( (string) ( $item['after'] ?? '' ), omochix_core_glossary_import_post_state( $id ) ) ) {
+				$res['failed'] = array( 'slug' => (string) $item['slug'], 'id' => $id, 'reason' => 'この下書きが、復元の途中で別の編集によって変わりました。上書きせずに止めました', 'conflict' => true );
 				break;
 			}
 			wp_update_post( wp_slash( array( 'ID' => $id, 'post_title' => (string) $item['title'], 'post_content' => (string) $item['content'], 'post_name' => (string) $item['slug'] ) ), true );
@@ -951,12 +1069,17 @@ function omochix_core_glossary_import_handle_post() {
 		return null;
 	}
 	$step = sanitize_key( wp_unslash( $_POST['omochix_glossary_import_step'] ) );
-	if ( ! in_array( $step, array( 'dryrun', 'apply', 'restore_dryrun', 'restore_apply' ), true ) ) {
+	if ( ! in_array( $step, array( 'dryrun', 'apply', 'restore_dryrun', 'restore_apply', 'backup_show' ), true ) ) {
 		return null;
 	}
 	$nonce = isset( $_POST['omochix_glossary_import_nonce'] ) && is_string( $_POST['omochix_glossary_import_nonce'] ) ? sanitize_key( wp_unslash( $_POST['omochix_glossary_import_nonce'] ) ) : '';
 	if ( ! wp_verify_nonce( $nonce, 'omochix_glossary_import_' . $step ) || ! omochix_core_glossary_import_can() ) {
 		return array( 'step' => $step, 'error' => '確認に失敗しました（nonce または権限）。画面を読み込み直してください' );
+	}
+	if ( 'backup_show' === $step ) {
+		$id = isset( $_POST['omochix_glossary_import_backup'] ) && is_string( $_POST['omochix_glossary_import_backup'] ) ? sanitize_key( wp_unslash( $_POST['omochix_glossary_import_backup'] ) ) : '';
+		$b  = omochix_core_glossary_import_backup_get( $id );
+		return $b ? array( 'step' => $step, 'backup_view' => $b ) : array( 'step' => $step, 'error' => 'バックアップが見つからないか、期限が切れたか、ほかの利用者のものです' );
 	}
 	$token = isset( $_POST['omochix_glossary_import_token'] ) && is_string( $_POST['omochix_glossary_import_token'] ) ? sanitize_text_field( wp_unslash( $_POST['omochix_glossary_import_token'] ) ) : '';
 	$bytes = omochix_core_glossary_import_handle_upload( 'omochix_glossary_import_file' );
@@ -994,6 +1117,21 @@ function omochix_core_glossary_import_form( $step, $label, $token = '' ) {
 	}
 	echo '<p><input type="file" name="omochix_glossary_import_file" accept=".json,application/json" required /> ';
 	echo '<button type="submit" class="button button-primary">' . esc_html( $label ) . '</button></p></form>';
+}
+
+/**
+ * Show one backup: a download button (the JSON made in the browser, no other request) and the text.
+ *
+ * @param array $backup Signed backup.
+ * @return void
+ */
+function omochix_core_glossary_import_backup_view( array $backup ) {
+	$json = (string) wp_json_encode( $backup, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+	echo '<h2>' . esc_html__( 'バックアップ', 'omochix-core' ) . '</h2>';
+	echo '<p>' . esc_html( sprintf( 'ID %s（%s UTC、%s。更新した下書き %d 件、作った用語 %d 件）', (string) $backup['id'], (string) $backup['made'], 'done' === $backup['status'] ? '完了' : ( 'stopped' === $backup['status'] ? '途中で停止' : '開始' ), count( $backup['updated'] ), count( $backup['created'] ) ) ) . '</p>';
+	echo '<p><a class="button button-primary" download="' . esc_attr( 'omochix-glossary-backup-' . $backup['id'] . '.json' ) . '" href="' . esc_attr( 'data:application/json;charset=utf-8;base64,' . base64_encode( $json ) ) . '">' . esc_html__( 'バックアップ（.json）をダウンロード', 'omochix-core' ) . '</a></p>';
+	echo '<p>' . esc_html__( '非公開の下書きの内容を含みます。手元の安全な場所に保存し、公開の場所や GitHub には置かないでください。このサイトにも最大30日残しますが、これは保証された保存期間ではありません（キャッシュの掃除などで早く消えることがあります）。', 'omochix-core' ) . '</p>';
+	echo '<textarea readonly rows="6" class="large-text code">' . esc_textarea( $json ) . '</textarea>';
 }
 
 /**
@@ -1060,7 +1198,7 @@ function omochix_core_glossary_import_page() {
 		echo '<h2>' . esc_html__( '復元の dry-run（まだ何も書き込んでいません）', 'omochix-core' ) . '</h2>';
 		omochix_core_glossary_import_list( $rp['errors'] );
 		foreach ( $rp['rows'] as $r ) {
-			echo '<p><code>' . esc_html( $r['slug'] ) . '</code>（ID ' . esc_html( (string) $r['id'] ) . '）：' . esc_html( 'restore' === $r['action'] ? '取り込み前に戻せます' : implode( ' ', $r['errors'] ) ) . '</p>';
+			echo '<p><code>' . esc_html( $r['slug'] ) . '</code>（ID ' . esc_html( (string) $r['id'] ) . '）：' . esc_html( 'restore' === $r['action'] ? '取り込み前に戻せます' : ( 'skip' === $r['action'] ? '取り込みが止まる前に書いていないため、戻すものはありません' : implode( ' ', $r['errors'] ) ) ) . '</p>';
 		}
 		if ( $rp['created'] ) {
 			echo '<p>' . esc_html__( '取り込みで作った用語（復元では削除しません。不要なら手でゴミ箱へ）：', 'omochix-core' ) . '</p>';
@@ -1071,6 +1209,9 @@ function omochix_core_glossary_import_page() {
 		if ( '' !== $got['token'] ) {
 			omochix_core_glossary_import_form( 'restore_apply', __( '同じバックアップで復元する', 'omochix-core' ), $got['token'] );
 		}
+	}
+	if ( is_array( $got ) && isset( $got['backup_view'] ) ) {
+		omochix_core_glossary_import_backup_view( $got['backup_view'] );
 	}
 	if ( is_array( $got ) && isset( $got['result'] ) ) {
 		$res = $got['result'];
@@ -1093,12 +1234,21 @@ function omochix_core_glossary_import_page() {
 			}, $res['manual'] ) );
 		}
 		if ( ! empty( $res['backup'] ) ) {
-			echo '<h2>' . esc_html__( 'バックアップ', 'omochix-core' ) . '</h2><p>' . esc_html__( '更新前の下書きの内容です。.json で手元に保存してください（公開の場所や GitHub には置かないでください）。30日間はこのサイトにも残ります。', 'omochix-core' ) . '</p>';
-			echo '<textarea readonly rows="8" class="large-text code">' . esc_textarea( (string) wp_json_encode( $res['backup'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) . '</textarea>';
+			omochix_core_glossary_import_backup_view( $res['backup'] );
 		}
 	}
 	echo '<h2>' . esc_html__( '1. dry-run', 'omochix-core' ) . '</h2>';
 	omochix_core_glossary_import_form( 'dryrun', __( 'dry-run（書き込まない）', 'omochix-core' ) );
+	$mine = omochix_core_glossary_import_backup_list();
+	if ( $mine ) {
+		echo '<h2>' . esc_html__( 'あなたのバックアップ（このサイトに残っているもの）', 'omochix-core' ) . '</h2><table class="widefat striped"><tbody>';
+		foreach ( $mine as $e ) {
+			echo '<tr><td><code>' . esc_html( (string) $e['id'] ) . '</code></td><td>' . esc_html( sprintf( '%s UTC／%s／更新 %d・作成 %d', (string) $e['made'], (string) $e['status'], (int) $e['updated'], (int) $e['created'] ) ) . '</td><td><form method="post">';
+			wp_nonce_field( 'omochix_glossary_import_backup_show', 'omochix_glossary_import_nonce' );
+			echo '<input type="hidden" name="omochix_glossary_import_step" value="backup_show" /><input type="hidden" name="omochix_glossary_import_backup" value="' . esc_attr( (string) $e['id'] ) . '" /><button type="submit" class="button">' . esc_html__( '表示とダウンロード', 'omochix-core' ) . '</button></form></td></tr>';
+		}
+		echo '</tbody></table>';
+	}
 	echo '<h2>' . esc_html__( 'バックアップから戻す（dry-run）', 'omochix-core' ) . '</h2>';
 	omochix_core_glossary_import_form( 'restore_dryrun', __( '復元の dry-run（書き込まない）', 'omochix-core' ) );
 	echo '</div>';

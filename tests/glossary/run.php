@@ -1628,6 +1628,77 @@ check('KH-B failure in the middle (WordPress changed the slug): stops, the row b
 check('KH-B second run after the failure: the done row is unchanged, the rest are created', $r['ok'] && ['kb-f2', 'kb-f3'] === array_column($r['done'], 'slug') && 1 === $p['counts']['unchanged']);
 check('KH-B the lock is released after an apply (also after a failure)', !isset($GLOBALS['options']['omochix_core_glossary_import_lock']));
 
+$imp_src = (string) file_get_contents("$PLUGIN/admin/web2/glossary-import.php");
+$imp_code = implode('', array_map(static fn($t) => is_array($t) ? (in_array($t[0], [T_COMMENT, T_DOC_COMMENT], true) ? '' : $t[1]) : $t, token_get_all($imp_src)));
+$fn_body = static function ($name) use ($imp_code) { $a = strpos($imp_code, "function $name("); return false === $a ? '' : substr($imp_code, $a, strpos($imp_code, "\n}\n", $a) - $a); };
+// ---- PR #100 review: one backup per run (owner only), and the state checked right before each row
+$GLOBALS['caps'] = ['manage_options' => true, 'edit_others_omx_glossaries' => true, 'edit_post' => true, 'edit_others_posts' => true, 'edit_posts' => true];
+$kb2 = [$kbT('kb-b1'), $kbT('kb-b2'), $kbT('kb-b3')];
+[$p, $tok] = $kbRun($f = $kbFile($kb2)); $r0 = omochix_core_glossary_import_apply($f, $tok);
+$kb2[0]['summary'] = 'これは一回目の取り込みで変えた要約です。連続する取り込みのバックアップが別々に残ることを確かめます。';
+[$p, $tok] = $kbRun($f = $kbFile($kb2)); $ra = omochix_core_glossary_import_apply($f, $tok);
+$kb2[1]['summary'] = 'これは二回目の取り込みで変えた要約です。連続する取り込みのバックアップが別々に残ることを確かめます。';
+[$p, $tok] = $kbRun($f = $kbFile($kb2)); $rb = omochix_core_glossary_import_apply($f, $tok);
+$ga = omochix_core_glossary_import_backup_get($ra['backup']['id']); $gb = omochix_core_glossary_import_backup_get($rb['backup']['id']);
+check('KH-B backup per run: two imports in a row keep two backups with their own IDs (the second does not replace the first)', $r0['ok'] && $ra['ok'] && $rb['ok'] && $ra['backup']['id'] !== $rb['backup']['id'] && is_array($ga) && is_array($gb) && ['kb-b1'] === array_column($ga['updated'], 'slug') && ['kb-b2'] === array_column($gb['updated'], 'slug'));
+$list = array_column(omochix_core_glossary_import_backup_list(), 'id');
+check('KH-B backup list: the user\'s backups, newest first', array_slice($list, 0, 2) === [$rb['backup']['id'], $ra['backup']['id']]);
+$rpA = omochix_core_glossary_import_restore_plan(json_encode($ga, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+check('KH-B the first backup can still restore the first import (kb-b1 untouched by the second run)', $rpA['ok'] && 'restore' === $rpA['rows'][0]['action']);
+$key = 'omochix_core_glossary_import_bk_' . $ra['backup']['id']; $keep = $GLOBALS['transients'][$key];
+$GLOBALS['transients'][$key]['owner'] = 999;
+check('KH-B backup of another user: not readable (not shown, not listed)', null === omochix_core_glossary_import_backup_get($ra['backup']['id']) && !in_array($ra['backup']['id'], array_column(omochix_core_glossary_import_backup_list(), 'id'), true));
+$GLOBALS['transients'][$key] = $keep;
+foreach (['editor without manage_options' => ['edit_others_omx_glossaries' => true], 'demoted (no capability)' => ['edit_posts' => true]] as $who => $caps) {
+    $GLOBALS['caps'] = $caps;
+    check("KH-B backup not readable by the $who, even by its ID", null === omochix_core_glossary_import_backup_get($ra['backup']['id']) && [] === omochix_core_glossary_import_backup_list());
+}
+$GLOBALS['caps'] = ['manage_options' => true, 'edit_others_omx_glossaries' => true, 'edit_post' => true, 'edit_others_posts' => true, 'edit_posts' => true];
+check('KH-B backup IDs: anything but 16 hex characters is refused', null === omochix_core_glossary_import_backup_get('../x') && null === omochix_core_glossary_import_backup_get(strtoupper($ra['backup']['id'])) && null === omochix_core_glossary_import_backup_get([]));
+$_POST = ['omochix_glossary_import_step' => 'backup_show', 'omochix_glossary_import_nonce' => 'nonce-omochix_glossary_import_backup_show', 'omochix_glossary_import_backup' => $rb['backup']['id']];
+$h = omochix_core_glossary_import_handle_post(); $_POST = [];
+ob_start(); omochix_core_glossary_import_backup_view($h['backup_view']); $o = ob_get_clean();
+check('KH-B backup show: by nonce and ID, with a download button holding the same JSON', isset($h['backup_view']) && $rb['backup']['id'] === $h['backup_view']['id'] && 1 === preg_match('#download="omochix-glossary-backup-' . $rb['backup']['id'] . '\.json" href="data:application/json;charset=utf-8;base64,([A-Za-z0-9+/=]+)"#', $o, $mm) && json_decode(base64_decode($mm[1]), true) == $rb['backup']);
+$_POST = ['omochix_glossary_import_step' => 'backup_show', 'omochix_glossary_import_nonce' => 'nonce-x', 'omochix_glossary_import_backup' => $rb['backup']['id']];
+$h = omochix_core_glossary_import_handle_post(); $_POST = [];
+check('KH-B backup show: a wrong nonce shows nothing', isset($h['error']) && !isset($h['backup_view']));
+check('KH-B the backup is kept before anything is written (an apply that dies midway still leaves one)', false !== strpos($fn_body('omochix_core_glossary_import_apply'), 'omochix_core_glossary_import_backup_store( omochix_core_glossary_import_backup( $plan[\'rows\'] ) )') && strpos($fn_body('omochix_core_glossary_import_apply'), 'omochix_core_glossary_import_backup_store(') < strpos($fn_body('omochix_core_glossary_import_apply'), 'omochix_core_glossary_import_write('));
+// ---- another edit while the import runs
+$kc = [$kbT('kb-c1'), $kbT('kb-c2'), $kbT('kb-c3')];
+[$p, $tok] = $kbRun($f = $kbFile($kc)); omochix_core_glossary_import_apply($f, $tok);
+foreach ($kc as $i => $t) { $kc[$i]['summary'] = 'これは途中で別の編集が入る場面を試すための新しい要約で、上書きしないことを確かめます。'; }
+$c3 = $kbFind('kb-c3')->ID; $c1 = $kbFind('kb-c1')->ID;
+$meddle = static function ($pid) use ($c1, $c3) { if ($pid === $c1) { update_post_meta($c3, 'glossary_en', 'Edited By Someone Else'); } };
+add_action('set_object_terms', $meddle, 10, 1);
+[$p, $tok] = $kbRun($f = $kbFile($kc)); $r = omochix_core_glossary_import_apply($f, $tok);
+remove_action('set_object_terms', $meddle, 10);
+check('KH-B an editor saves a draft while the import runs: that row is not overwritten, the import stops there and says so', !$r['ok'] && 'kb-c3' === $r['failed']['slug'] && !empty($r['failed']['conflict']) && false !== strpos($r['failed']['reason'], '別の編集') && 'Edited By Someone Else' === get_post_meta($c3, 'glossary_en', true) && gl_valid()['summary'] === get_post_meta($c3, 'glossary_summary', true) && ['kb-c1', 'kb-c2'] === array_column($r['done'], 'slug'), json_encode($r['failed'], JSON_UNESCAPED_UNICODE));
+$bk = omochix_core_glossary_import_backup_get($r['backup']['id']);
+check('KH-B stopped import: its backup is kept (status stopped, where it stopped), the rows written are restorable, the others are skipped', is_array($bk) && 'stopped' === $bk['status'] && 'kb-c3' === $bk['stopped']['slug'] && [true, true, false] === array_map(static fn($i) => !empty($i['written']), $bk['updated']));
+$rp = omochix_core_glossary_import_restore_plan(json_encode($bk, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+check('KH-B restoring a stopped import: the written drafts go back, the untouched one is skipped (its new edit kept)', $rp['ok'] && ['restore', 'restore', 'skip'] === array_column($rp['rows'], 'action'));
+$rtok = omochix_core_glossary_import_approve('restore', $rp['sha'], $rp['fingerprint'], []);
+$c2 = $kbFind('kb-c2')->ID;
+$meddle2 = static function ($pid) use ($c1, $c2) { if ($pid === $c1) { update_post_meta($c2, 'glossary_en', 'Edited During Restore'); } };
+add_action('set_object_terms', $meddle2, 10, 1);
+$rr = omochix_core_glossary_import_restore_apply(json_encode($bk, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $rtok);
+remove_action('set_object_terms', $meddle2, 10);
+check('KH-B an editor saves a draft while a restore runs: that draft is not overwritten, the restore stops there', !$rr['ok'] && 'kb-c2' === $rr['failed']['slug'] && !empty($rr['failed']['conflict']) && 'Edited During Restore' === get_post_meta($c2, 'glossary_en', true) && ['kb-c1'] === array_column($rr['done'], 'slug'), json_encode($rr, JSON_UNESCAPED_UNICODE));
+$kd = [$kbT('kb-d1'), $kbT('kb-d2')];
+$meddle3 = static function ($pid) { $d1 = null; foreach ($GLOBALS['posts'] as $q) { if ('kb-d1' === $q->post_name) { $d1 = $q; } } if ($d1 && $pid !== $d1->ID && 'omx_glossary' === get_post($pid)->post_type && 'kb-d2' === get_post($pid)->post_name) { ih_add_post(['post_type' => 'omx_glossary', 'post_status' => 'draft', 'post_name' => 'kb-d3', 'post_title' => 'other']); } };
+$kd[] = $kbT('kb-d3');
+add_action('set_object_terms', $meddle3, 10, 1);
+[$p, $tok] = $kbRun($f = $kbFile($kd)); $r = omochix_core_glossary_import_apply($f, $tok);
+remove_action('set_object_terms', $meddle3, 10);
+check('KH-B a term with the same slug created by someone else while the import runs: not created twice, the import stops there', !$r['ok'] && 'kb-d3' === $r['failed']['slug'] && !empty($r['failed']['conflict']) && 1 === count(array_filter($GLOBALS['posts'], static fn($q) => 'kb-d3' === $q->post_name)));
+$ke = [$kbT('kb-e1', ['related' => ['glossary' => ['kb-e2'], 'tools' => [], 'learn_pages' => [], 'practice' => [], 'industries' => []]]), $kbT('kb-e2')];
+$meddle4 = static function ($pid) { $p2 = get_post($pid); if ($p2 && 'kb-e2' === $p2->post_name) { foreach ($GLOBALS['posts'] as $q) { if ('kb-e1' === $q->post_name) { update_post_meta($q->ID, 'glossary_en', 'Edited Before Links'); } } } };
+add_action('set_object_terms', $meddle4, 10, 1);
+[$p, $tok] = $kbRun($f = $kbFile($ke)); $r = omochix_core_glossary_import_apply($f, $tok);
+remove_action('set_object_terms', $meddle4, 10);
+check('KH-B an edit between the first pass and the related links: the edited term is not overwritten, the import stops there', !$r['ok'] && 'kb-e1' === $r['failed']['slug'] && !empty($r['failed']['conflict']) && 'Edited Before Links' === get_post_meta($kbFind('kb-e1')->ID, 'glossary_en', true) && empty(get_post_meta($kbFind('kb-e1')->ID, 'related_glossary_ids', true)));
+check('KH-B the lock is released after the stopped runs', !isset($GLOBALS['options']['omochix_core_glossary_import_lock']));
+
 // ---- who may use it
 $fw = $kbFile([$kbT('kb-w')]);
 foreach (['editor without manage_options' => ['edit_others_omx_glossaries' => true, 'edit_others_posts' => true], 'author' => ['edit_posts' => true, 'publish_posts' => true], 'contributor' => ['edit_posts' => true], 'demoted editor' => ['edit_posts' => true], 'administrator without the glossary capability' => ['manage_options' => true]] as $who => $caps) {
