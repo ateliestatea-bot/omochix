@@ -565,11 +565,15 @@ add_filter('slim_seo_robots_index', 'omochix_glossary_slim_seo_index', 30);
  * @return void
  */
 function omochix_glossary_no_rel_links() {
-    global $wp_filter;
-    if (!omochix_glossary_is_request() || !isset($wp_filter['slim_seo_head']) || !is_object($wp_filter['slim_seo_head'])) {
+    if (!omochix_glossary_is_request()) {
         return;
     }
-    foreach ((array) $wp_filter['slim_seo_head']->callbacks as $priority => $callbacks) {
+    // Read only: the table is never written here; the callback is taken off with remove_action().
+    $hook = $GLOBALS['wp_filter']['slim_seo_head'] ?? null;
+    if (!is_object($hook) || !isset($hook->callbacks) || !is_array($hook->callbacks)) {
+        return;
+    }
+    foreach ($hook->callbacks as $priority => $callbacks) {
         foreach ((array) $callbacks as $cb) {
             $fn = $cb['function'] ?? null;
             if (is_array($fn) && isset($fn[0], $fn[1]) && is_object($fn[0]) && 'output' === $fn[1]
