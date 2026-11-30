@@ -121,8 +121,15 @@ check('C visible terms exclude draft, password, failing; include the stale one (
 check('C sorted by reading', array_search('term-1', $visible, true) < array_search('term-2', $visible, true));
 $out = gl_render('archive-omx_glossary.php');
 check('C archive page lists visible terms and none of the hidden ones', false !== strpos($out, '用語1') && false === strpos($out, '下書きの用語') && false === strpos($out, 'パスワード付き') && false === strpos($out, '出典なし') && false === strpos($out, 'secret-'));
-check('C archive page: filter input (hidden until JS), live status, category links, "all" is current', 1 === preg_match('/<input[^>]+id="glossary-filter"[^>]+hidden>/', $out) && false !== strpos($out, 'aria-live="polite"') && false !== strpos($out, '<label class="glossary-search__label" for="glossary-filter">') && 1 === preg_match('#<a href="https://example.test/glossary/" aria-current="page">#', $out));
+check('C archive page: filter input (hidden until JS), live status, category links, "all" is current', 1 === preg_match('/<input[^>]+id="glossary-filter"[^>]+hidden>/', $out) && false !== strpos($out, 'aria-live="polite"') && false !== strpos($out, '<label class="glossary-search__label" for="glossary-filter" hidden>') && 1 === preg_match('#<a href="https://example.test/glossary/" aria-current="page">#', $out));
 check('C archive page: one h1, category headings as h2, main landmark', 1 === substr_count($out, '<h1') && false !== strpos($out, '<h2 class="glossary-group__title"') && false !== strpos($out, '<main class="glossary glossary--index" id="main-content">'));
+// PRE-1 P1-B: the template is printed above the cards, so the script must look them up once the document is parsed.
+$js = preg_match('#<script>(.*?)</script>#s', $out, $mm) ? $mm[1] : '';
+$start = strpos($js, 'var start = function');
+check('C P1-B filter script: cards looked up inside start(), started on DOMContentLoaded while the document loads', false !== $start && false !== strpos($js, "document.addEventListener('DOMContentLoaded', start)") && false !== strpos($js, "'loading' === document.readyState") && strpos($js, "querySelectorAll('.glossary-card[data-glossary-text]')") > $start && strpos($js, "querySelectorAll('.glossary-group')") > $start);
+check('C P1-B without JavaScript: label and field hidden (CSS keeps them hidden), every card listed, no card hidden', 1 === preg_match('/<label[^>]+for="glossary-filter" hidden>/', $out) && 1 === preg_match('/<input[^>]+id="glossary-filter"[^>]+hidden>/', $out) && 12 === substr_count($out, '<li class="glossary-card"') && false === strpos($out, '<li class="glossary-card" hidden') && 1 === preg_match('/\.glossary-search__label\[hidden\],\s*\.glossary-search__input\[hidden\]\s*\{\s*display:\s*none;/', (string) file_get_contents($GLOBALS['THEME'] . '/assets/css/glossary.css')));
+check('C P1-B filter: Escape during IME composition does not clear; a value restored on back (pageshow) is applied', false !== strpos($js, '!e.isComposing && 229 !== e.keyCode') && false !== strpos($js, "window.addEventListener('pageshow'"));
+check('C P1-B filter: Escape clears, count and live text come from the same number, nothing is sent', false !== strpos($js, "'Escape' === e.key") && false !== strpos($js, "shown + '件の用語が見つかりました'") && false === strpos($js, 'fetch') && false === strpos($js, 'XMLHttpRequest') && false === strpos($js, 'sendBeacon') && false === strpos($js, 'location'));
 check('C the filter script writes no PHP value and no URL', 1 === preg_match('#<script>(.*?)</script>#s', $out, $m) && false === strpos($m[1], 'http') && false === strpos($m[1], 'innerHTML'));
 check('C each card carries its lowercase search text', false !== strpos($out, 'data-glossary-text="用語1 あい test"'));
 foreach (['paged 2' => [['is_archive' => true], ['paged' => 2]], 'feed' => [['is_archive' => true, 'is_feed' => true], []], 'embed' => [['is_singular' => true, 'is_embed' => true, 'queried' => get_post($ids[0])], []]] as $name => [$ctx, $vars]) {
@@ -171,6 +178,65 @@ gl_req(['is_archive' => true]);
 check('D archive title and description', 'AI用語集｜生成AI・LLMの用語をわかりやすく解説' === omochix_glossary_meta_title('x') && '' !== omochix_glossary_meta_description(''));
 gl_req([]); // Another page (the stub's is_singular() cannot tell post types apart, so no glossary context at all).
 check('D other pages: not a glossary request; title, description, canonical, robots untouched', !omochix_glossary_is_request() && 'x' === omochix_glossary_meta_title('x') && 'd' === omochix_glossary_meta_description('d') && 'https://example.test/x/' === omochix_glossary_canonical('https://example.test/x/') && ['index' => true] === omochix_glossary_wp_robots(['index' => true]) && true === omochix_glossary_slim_seo_index(true));
+
+// ---- PRE-1 P1-A: category pages (Slim SEO noindexes an empty main query; the glossary's gate decides)
+$cat_b = ih_term('omx_glossary_category', 'basics');
+if (!class_exists('GL_Count_Query')) {
+    class GL_Count_Query extends WP_Query { public $post_count = 0; function __construct($n = 0) { $this->post_count = $n; } }
+}
+$saved_query = $GLOBALS['wp_query'] ?? null;
+$GLOBALS['wp_query'] = new GL_Count_Query(0); // A category's main query: empty (the post type is excluded from search).
+gl_req(['is_tax' => 'omx_glossary_category', 'queried' => $cat_b]);
+check('D P1-A indexable category: Slim SEO\'s "empty main query" answer is lifted to index', true === omochix_glossary_slim_seo_index(false) && true === omochix_glossary_slim_seo_index(true));
+check('D P1-A indexable category: canonical = the category URL, robots untouched', get_term_link($cat_b) === omochix_glossary_canonical('') && ['index' => true] === omochix_glossary_wp_robots(['index' => true]));
+$GLOBALS['term_meta'][$cat_b->term_id]['slim_seo'] = ['noindex' => 1];
+check('D P1-A category with Slim SEO\'s own noindex box: kept noindex', false === omochix_glossary_slim_seo_index(false));
+check('D P1-A Slim SEO\'s own noindex: the glossary agrees (noindex, no canonical, robots noindex; so no structured data either)', true === omochix_glossary_is_noindex() && '' === omochix_glossary_canonical('https://example.test/x/') && !empty(omochix_glossary_wp_robots([])['noindex']));
+unset($GLOBALS['term_meta'][$cat_b->term_id]['slim_seo']);
+$GLOBALS['options']['slim_seo'] = ['omx_glossary_category' => ['noindex' => 1]];
+check('D P1-A Slim SEO noindex for the whole taxonomy: kept noindex', false === omochix_glossary_slim_seo_index(false));
+$GLOBALS['options']['slim_seo'] = ['omx_glossary_category' => ['noindex' => 0], 'category' => ['noindex' => 1]];
+check('D P1-A another taxonomy\'s noindex setting does not count', true === omochix_glossary_slim_seo_index(false));
+unset($GLOBALS['options']['slim_seo']);
+gl_req(['is_tax' => 'omx_glossary_category', 'queried' => ih_term('omx_glossary_category', 'llm')]);
+$GLOBALS['wp_query'] = new GL_Count_Query(3);
+gl_req(['is_tax' => 'omx_glossary_category', 'queried' => $cat_b]);
+check('D P1-A a false that is not Slim SEO\'s "empty main query" answer (main query has posts): kept', false === omochix_glossary_slim_seo_index(false) && true === omochix_glossary_slim_seo_index(true));
+$GLOBALS['wp_query'] = new GL_Count_Query(0);
+gl_req(['is_tax' => 'omx_glossary_category', 'queried' => ih_term('omx_glossary_category', 'llm')]);
+check('D P1-A category below the gate (1 term): still noindex', false === omochix_glossary_slim_seo_index(false) && false === omochix_glossary_slim_seo_index(true));
+gl_req(['is_archive' => true]);
+check('D P1-A list: Slim SEO\'s own answer kept (not forced to index)', false === omochix_glossary_slim_seo_index(false) && true === omochix_glossary_slim_seo_index(true));
+gl_req(['is_singular' => true, 'queried' => get_post($ids[0])]);
+check('D P1-A term page: Slim SEO\'s own answer kept', false === omochix_glossary_slim_seo_index(false));
+gl_req([]);
+check('D P1-A other pages (posts, AI Tools, Learn): Slim SEO\'s answer untouched', false === omochix_glossary_slim_seo_index(false) && true === omochix_glossary_slim_seo_index(true));
+check('D P1-A registered on slim_seo_robots_index at priority 30 (after Slim SEO\'s own answer)', in_array('omochix_glossary_slim_seo_index', array_column($GLOBALS['hooks']['slim_seo_robots_index'][30] ?? [], 0), true));
+remove_filter('omochix_core_glossary_public', $open, 20);
+gl_req(['is_tax' => 'omx_glossary_category', 'queried' => $cat_b]);
+check('D P1-A switch OFF: an indexable-looking category is not a glossary request, never lifted', false === omochix_glossary_slim_seo_index(false));
+add_filter('omochix_core_glossary_public', $open, 20);
+$GLOBALS['wp_query'] = $saved_query;
+
+// ---- PRE-1 P2-C: Slim SEO's rel="next"/"prev" (RelLinks, no filter of its own) off the glossary views only
+if (!class_exists('SlimSEO\\MetaTags\\RelLinks')) {
+    eval('namespace SlimSEO\\MetaTags; class RelLinks { public function output() {} } class CanonicalUrl { public function output() {} }');
+}
+$rl = new SlimSEO\MetaTags\RelLinks(); $cu = new SlimSEO\MetaTags\CanonicalUrl();
+$head_has = static function ($obj) { foreach ($GLOBALS['wp_filter']['slim_seo_head']->callbacks ?? [] as $cbs) { foreach ($cbs as $cb) { if (is_array($cb['function']) && $cb['function'][0] === $obj) { return true; } } } return false; };
+$reset_head = static function () use ($rl, $cu) { remove_action('slim_seo_head', [$rl, 'output']); remove_action('slim_seo_head', [$cu, 'output']); add_action('slim_seo_head', [$rl, 'output']); add_action('slim_seo_head', [$cu, 'output']); };
+$reset_head(); gl_req(['is_archive' => true]); omochix_glossary_no_rel_links();
+check('D P2-C list: Slim SEO\'s RelLinks taken off, its canonical kept', !$head_has($rl) && $head_has($cu));
+$reset_head(); gl_req(['is_tax' => 'omx_glossary_category', 'queried' => $cat_b]); omochix_glossary_no_rel_links();
+check('D P2-C category: RelLinks taken off', !$head_has($rl) && $head_has($cu));
+$reset_head(); gl_req([]); omochix_glossary_no_rel_links();
+check('D P2-C other archives: RelLinks kept', $head_has($rl) && $head_has($cu));
+remove_filter('omochix_core_glossary_public', $open, 20);
+$reset_head(); gl_req(['is_archive' => true]); omochix_glossary_no_rel_links();
+check('D P2-C switch OFF: nothing taken off (the 404 is WordPress\'s own)', $head_has($rl));
+add_filter('omochix_core_glossary_public', $open, 20);
+check('D P2-C hooked on wp_head before Slim SEO prints its head (priority 1)', isset($GLOBALS['hooks']['wp_head'][0]) && in_array('omochix_glossary_no_rel_links', array_column($GLOBALS['hooks']['wp_head'][0], 0), true));
+remove_action('slim_seo_head', [$rl, 'output']); remove_action('slim_seo_head', [$cu, 'output']);
 
 // ================================================ E: structured data
 $base = [['@type' => 'WebPage', '@id' => 'https://example.test/omx_glossary/term-1/#webpage'], ['@type' => 'Article', '@id' => 'a'], ['@type' => 'SoftwareApplication', '@id' => 's'], ['@type' => 'Organization', '@id' => 'o']];

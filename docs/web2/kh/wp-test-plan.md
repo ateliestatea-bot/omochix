@@ -42,7 +42,7 @@
 ## 4. スイッチ ON（公開の前。テストのときだけ、テーマの1行を true にする）
 | ID | 確かめること | 合格条件 |
 |---|---|---|
-| W-16 | 一覧・カテゴリ・詳細 | 200。title・description・canonical・パンくず・DefinedTerm／DefinedTermSet が出る。Article が重ならない |
+| W-16 | 一覧・カテゴリ・詳細 | 200。title・description・canonical・パンくず・DefinedTerm／DefinedTermSet が出る。Article が重ならない。一覧とカテゴリの head に `rel="next"`・`rel="prev"` が無い（Slim SEO の RelLinks を外している。Slim SEO の更新後も確認する）。ゲートを通ったカテゴリは index で canonical が自分自身、ゲート未満と Slim SEO で noindex にしたカテゴリは noindex で canonical・DefinedTermSet が無い（PRE-1 P1-A・P2-C） |
 | W-17 | 下書き・パスワード付き・不足のある用語 | 未ログインでは 404。編集者にはプレビュー（noindex, nofollow） |
 | W-18 | `/glossary/page/2/` と `?s=` | 404 と 400 |
 | W-19 | 用語が10語未満のとき | 一覧が noindex になる。カテゴリは3語未満で noindex |
@@ -64,7 +64,7 @@ WordPress なしのテストは、REST の保存順・`WP_Query`・sitemap を�
 | W-29 | ブロックエディター：下書きに、メタ・カテゴリ・本文を入れて「公開」を1回押す（REST の1リクエスト） | 公開される（下書きに戻らない）。不足があるときは、エラーが表示されて下書きのまま |
 | W-30 | REST のバッチ（`/batch/v1`）：1件目は不足のある公開、2件目は別の用語の公開 | 1件目の値が2件目に使われない |
 | W-31 | クラシックエディター・Quick Edit・Bulk Edit・予約公開（W-9 の再確認） | 不足のある用語は下書きのまま。完全な用語は公開できる |
-| W-32 | sitemap（Slim SEO。wp-sitemap は Slim SEO が止めている）：用語9語、10語、カテゴリ2語、3語、期限切れの用語 | sitemap にある URL が、すべて 200 で index 可（robots に noindex が無く、canonical が自分自身）。noindex・404 の URL が無い。9語のときは `/glossary/` が無い |
+| W-32 | sitemap（Slim SEO。wp-sitemap は Slim SEO が止めている）：用語9語、10語、カテゴリ2語、3語、期限切れの用語 | sitemap にある URL が、すべて 200 で index 可（robots に noindex が無く、canonical が自分自身）。noindex・404 の URL が無い。9語のときは `/glossary/` が無い。カテゴリは 10件すべてを、Slim SEO の「メインのクエリーが空なら noindex」に対して確認する（PRE-1 P1-A） |
 | W-33 | サイトのタイムゾーンを東京にして、日本時間の 0:00〜9:00 に、最終確認日が当日の用語を公開する | 公開できる（「未来の日付」にならない）。翌日の日付は拒否される |
 | W-34 | feed の中身：`/feed/?post_type=omx_glossary`、`/?feed=rss2&post_type[]=omx_glossary`、`/?feed=rss2&post_type=omx_glossary&p={隠れた用語の ID}`、`/glossary/category/{slug}/feed/` | 404 で、本文に用語のタイトル・リンク・内容が1つも無い（状態コードだけでなく、本文を確かめる） |
 | W-35 | `/?p={ID}` と `/index.php?p={ID}`：存在しない ID、下書き、不足のある公開中の用語 | 3つとも、状態コードと Location が同じ |

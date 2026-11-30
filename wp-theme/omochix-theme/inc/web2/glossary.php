@@ -481,10 +481,31 @@ function omochix_glossary_index_url() {
 
 // ------------------------------------------------------------------------ SEO
 
-/** Whether this glossary page must not be indexed. */
+/**
+ * Whether Slim SEO's own settings ask for noindex on a category: the term's
+ * "noindex" box, or noindex for the whole taxonomy (Slim SEO 4.9 reads both
+ * from these places in Robots::get_term_value()).
+ *
+ * @param WP_Term $term Glossary category.
+ * @return bool
+ */
+function omochix_glossary_slim_seo_term_noindex($term) {
+    $data   = get_term_meta((int) $term->term_id, 'slim_seo', true);
+    $option = get_option('slim_seo', []);
+    $tax    = is_array($option) && isset($option[$term->taxonomy]) && is_array($option[$term->taxonomy]) ? $option[$term->taxonomy] : [];
+    return (is_array($data) && !empty($data['noindex'])) || !empty($tax['noindex']);
+}
+
+/**
+ * Whether this glossary page must not be indexed. A category Slim SEO's own
+ * settings mark noindex counts too, so robots, canonical and structured data agree.
+ */
 function omochix_glossary_is_noindex() {
     $d = omochix_glossary_decide();
-    return 'ok' !== $d['action'] || $d['preview'] || !$d['index'];
+    if ('ok' !== $d['action'] || $d['preview'] || !$d['index']) {
+        return true;
+    }
+    return 'category' === $d['kind'] && $d['term'] instanceof WP_Term && omochix_glossary_slim_seo_term_noindex($d['term']);
 }
 
 function omochix_glossary_canonical_url() {
@@ -502,10 +523,67 @@ function omochix_glossary_canonical_url() {
     return omochix_glossary_index_url();
 }
 
+/**
+ * slim_seo_robots_index: the glossary's decision on its own views.
+ *
+ * - noindex wherever the glossary says so (closed, hidden, preview, below the gate);
+ * - a category page lists its terms itself. WordPress's main query there is
+ *   empty (the post type is excluded from search) and Slim SEO noindexes any
+ *   empty main query, which also drops the canonical. When Core's gate G-C
+ *   indexes the category (its sitemap lists it), the page is indexed too,
+ *   unless Slim SEO's own settings ask for noindex. Only that "empty main query"
+ *   answer is lifted: a false from any other filter (main query not empty) stays.
+ *   The main query is not touched.
+ *
+ * @param mixed $indexed Slim SEO's answer so far.
+ * @return mixed
+ */
 function omochix_glossary_slim_seo_index($indexed) {
-    return omochix_glossary_is_request() && omochix_glossary_is_noindex() ? false : $indexed;
+    if (!omochix_glossary_is_request()) {
+        return $indexed;
+    }
+    if (omochix_glossary_is_noindex()) {
+        return false;
+    }
+    global $wp_query;
+    $d = omochix_glossary_decide();
+    if (!$indexed && 'category' === $d['kind'] && $d['term'] instanceof WP_Term && !is_404()
+        && $wp_query instanceof WP_Query && 0 === (int) $wp_query->post_count) {
+        return true;
+    }
+    return $indexed;
 }
 add_filter('slim_seo_robots_index', 'omochix_glossary_slim_seo_index', 30);
+
+/**
+ * No rel="next"/"prev" on the glossary views. Slim SEO's RelLinks (it has no
+ * filter) prints them from the main query's page count, but the list and the
+ * categories show every term on one page and /glossary/page/2/ is a 404 by
+ * design. Only Slim SEO's RelLinks callback is taken off, and only on these
+ * views: other archives keep their links.
+ *
+ * @return void
+ */
+function omochix_glossary_no_rel_links() {
+    if (!omochix_glossary_is_request()) {
+        return;
+    }
+    // Read only: the table is never written here; the callback is taken off with remove_action().
+    $hook = $GLOBALS['wp_filter']['slim_seo_head'] ?? null;
+    if (!is_object($hook) || !isset($hook->callbacks) || !is_array($hook->callbacks)) {
+        return;
+    }
+    foreach ($hook->callbacks as $priority => $callbacks) {
+        foreach ((array) $callbacks as $cb) {
+            $fn = $cb['function'] ?? null;
+            if (is_array($fn) && isset($fn[0], $fn[1]) && is_object($fn[0]) && 'output' === $fn[1]
+                && is_a($fn[0], 'SlimSEO\\MetaTags\\RelLinks')) {
+                remove_action('slim_seo_head', $fn, $priority);
+            }
+        }
+    }
+}
+add_action('wp_head', 'omochix_glossary_no_rel_links', 0);
 
 function omochix_glossary_wp_robots($robots) {
     if (!omochix_glossary_is_request() || !omochix_glossary_is_noindex()) {
