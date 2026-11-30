@@ -25,6 +25,8 @@
     font: inherit; font-size: 16px; /* 16px: no zoom on iOS */
 }
 .glossary-search__input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; box-shadow: var(--glow-focus); }
+.glossary-search__label[hidden],
+.glossary-search__input[hidden] { display: none; }
 .glossary-search__status { min-height: 1.5em; margin: 8px 0 0; color: var(--color-muted); font-size: 13px; }
 .glossary-cats ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .glossary-cats a {
