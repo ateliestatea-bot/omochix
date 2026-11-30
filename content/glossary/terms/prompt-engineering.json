@@ -1,0 +1,42 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "prompt-engineering",
+  "title": "プロンプトエンジニアリング",
+  "reading": "ぷろんぷとえんじにありんぐ",
+  "en": "Prompt Engineering",
+  "aliases": [
+    "プロンプト設計",
+    "プロンプトデザイン"
+  ],
+  "category": "prompting",
+  "level": "intermediate",
+  "summary": "プロンプトエンジニアリングとは、生成AIから目的に合った出力を得るために、プロンプトの内容や構成を設計・改善することです。",
+  "content_html": "<p>プロンプトエンジニアリングは、大規模言語モデルから望む応答を引き出すために、プロンプトを工夫して作ることです。GoogleのML用語集は、これを「大規模言語モデルから望ましい応答を引き出すプロンプトを作る技術」と説明し、プロンプトデザインは同じ意味の言葉だとしています。</p><h2>結果を左右する要素</h2><p>Googleの用語集は、プロンプトエンジニアリングが、モデルの事前学習やファインチューニングに使われたデータ、応答を生成するときの温度などの設定といった、さまざまな要因に左右されると述べています。つまり、同じ書き方がどのモデルでも最善とは限りません。</p><h2>よく使われる手法</h2><ul><li><strong>役割と目的をはっきり書く</strong>：誰向けに、何のための出力かを伝えます。</li><li><strong>例を示す</strong>：入力と出力の例をいくつか見せる方法は、Few-shotプロンプトと呼ばれます。</li><li><strong>考える手順を求める</strong>：段階を追って考えるよう促す方法は、Chain-of-Thoughtと呼ばれます。</li><li><strong>出力の形式を決める</strong>：表やJSONなど、後で使いやすい形を指定します。</li></ul><h2>注意点</h2><p>プロンプトの工夫だけで、事実の誤りやセキュリティ上の問題（プロンプトインジェクションなど）を完全に防ぐことはできません。仕組み側の対策や、人による確認と組み合わせることが大切です。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/generative",
+      "title": "Machine Learning Glossary: Generative AI",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "prompt",
+      "few-shot-prompting",
+      "chain-of-thought",
+      "system-prompt",
+      "prompt-injection"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics/prompt"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

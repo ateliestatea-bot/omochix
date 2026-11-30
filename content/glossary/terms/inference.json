@@ -1,0 +1,46 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "inference",
+  "title": "推論（インファレンス）",
+  "reading": "すいろん",
+  "en": "Inference",
+  "aliases": [
+    "インファレンス",
+    "推論処理"
+  ],
+  "category": "basics",
+  "level": "intermediate",
+  "summary": "AIにおける推論（インファレンス）とは、学習を終えたモデルに新しい入力を与えて、予測や回答などの出力を得る処理のことです。",
+  "content_html": "<p>AIの分野で「推論」は、学習を終えたモデルを実際に使って出力を得る処理を指します。英語のinferenceの訳で、「インファレンス」とも呼ばれます。GoogleのML用語集は、従来の機械学習では「訓練済みのモデルをラベルのない例に当てはめて予測を行う処理」、大規模言語モデルでは「訓練済みのモデルを使って、入力されたプロンプトへの応答を生成する処理」と説明しています。</p><h2>学習（訓練）との違い</h2><ul><li><strong>学習</strong>：データを使ってモデルのパラメーターを調整し、モデルを作る段階です。</li><li><strong>推論</strong>：できあがったモデルに新しいデータを入れて、結果を受け取る段階です。チャットAIに質問して回答が返ってくるのは、推論にあたります。</li></ul><h2>実務でのポイント</h2><p>AIを使ったサービスでは、利用者が操作するたびに推論が行われます。そのため、応答の速さや、処理にかかる計算資源（費用）を考える場面では、推論の効率がよく話題になります。</p><h2>よくある誤解</h2><p>日本語の「推論」は、論理学や統計学では別の意味でも使われます。Googleの用語集も、統計学ではinferenceの意味が少し異なると注記しています。AIの記事で「推論コスト」「推論が速い」とあるときは、多くの場合、モデルを動かして出力を得る処理のことです。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "title": "Machine Learning Glossary: ML Fundamentals",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/generative",
+      "title": "Machine Learning Glossary: Generative AI",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "ai-model",
+      "parameter",
+      "large-language-model",
+      "prompt"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

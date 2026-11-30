@@ -1,0 +1,38 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "vector-database",
+  "title": "ベクトルデータベース",
+  "reading": "べくとるでーたべーす",
+  "en": "Vector Database",
+  "aliases": [
+    "ベクトルDB",
+    "ベクトル検索"
+  ],
+  "category": "development",
+  "level": "intermediate",
+  "summary": "ベクトルデータベースとは、埋め込み（ベクトル）を保存し、似たベクトルを高速に探す「類似検索」ができるデータベースのことです。",
+  "content_html": "<p>ベクトルデータベースは、文章や画像を数値の並びに変換した埋め込み（ベクトル）を保存し、ある入力に「近い」ベクトルを探し出せるようにしたデータベースです。キーワードの一致ではなく、意味の近さで検索できるため、RAG（検索拡張生成）や推薦の仕組みでよく使われます。</p><h2>具体例</h2><p>専用の製品のほか、既存のデータベースにベクトル検索の機能を加える方法もあります。たとえば、オープンソースの拡張機能pgvectorは、データベースのPostgreSQLにベクトルの類似検索の機能を加えるものです。公式のリポジトリでは、ベクトルをほかのデータと一緒に保存できることや、正確な最近傍探索と近似的な最近傍探索の両方に対応していることを説明しています。</p><h2>しくみのポイント</h2><ul><li><strong>最近傍探索</strong>：入力のベクトルに最も近いベクトルを探します。</li><li><strong>近似検索</strong>：データが多いときは、少しの精度と引き換えに速く探せる方法（近似最近傍探索）を使うことがあります。</li><li><strong>距離の測り方</strong>：ベクトルどうしの近さの測り方には、いくつかの種類があります。</li></ul><h2>選ぶときに考えること</h2><p>扱うデータの量、検索の速さと正確さのバランス、既存のシステムとの組み合わせやすさ、運用の手間などを比べて選びます。少量のデータなら、専用のデータベースを用意しなくても足りる場合があります。</p>",
+  "sources": [
+    {
+      "url": "https://github.com/pgvector/pgvector",
+      "title": "pgvector: Open-source vector similarity search for Postgres",
+      "publisher": "pgvector（GitHub）",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "embedding",
+      "rag",
+      "api"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "foundation-model",
+  "title": "基盤モデル",
+  "reading": "きばんもでる",
+  "en": "Foundation Model",
+  "aliases": [
+    "ファウンデーションモデル"
+  ],
+  "category": "llm",
+  "level": "intermediate",
+  "summary": "基盤モデルとは、幅広いデータで大規模に事前学習され、さまざまな用途に合わせて調整して使える汎用のAIモデルのことです。",
+  "content_html": "<p>基盤モデル（ファウンデーションモデル）は、幅広いデータで大規模に学習され、多くの用途の土台として使えるAIモデルです。この呼び名は、スタンフォード大学の研究者らが2021年に公開した報告書「On the Opportunities and Risks of Foundation Models」で提唱されました。報告書は、BERT、DALL-E、GPT-3のように、大規模で幅広いデータで学習され、さまざまな下流のタスクに適応できるモデルを基盤モデルと呼んでいます。</p><h2>特徴</h2><ul><li><strong>汎用性</strong>：GoogleのML用語集は、基盤モデルを、幅広い依頼に応えられ、さらにファインチューニングなどで特定の用途向けに調整する土台にもなる、と説明しています。</li><li><strong>土台としての役割</strong>：1つの基盤モデルから、用途ごとに調整したモデルが数多く作られます。</li></ul><h2>リスクも受け継がれる</h2><p>同じ報告書は、多くのモデルが同じ基盤モデルから作られることで、基盤モデルの欠陥が、それをもとにしたすべてのモデルに受け継がれる点に注意を促しています。また、基盤モデルがどのように動き、いつ失敗するのかは、まだ十分には理解されていないとも述べています。</p><h2>LLMとの関係</h2><p>大規模言語モデル（LLM）は、文章を扱う基盤モデルの代表例です。画像や音声も扱う基盤モデルもあります。</p>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2108.07258",
+      "title": "On the Opportunities and Risks of Foundation Models",
+      "publisher": "arXiv（Rishi Bommasani ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/generative",
+      "title": "Machine Learning Glossary: Generative AI",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "large-language-model",
+      "fine-tuning",
+      "generative-ai",
+      "multimodal-ai"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

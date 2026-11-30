@@ -1,0 +1,37 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "rate-limit",
+  "title": "レート制限",
+  "reading": "れーとせいげん",
+  "en": "Rate Limit",
+  "aliases": [
+    "レートリミット",
+    "流量制限"
+  ],
+  "category": "development",
+  "level": "intermediate",
+  "summary": "レート制限とは、APIなどへの一定時間あたりのリクエスト数に上限を設け、超えた場合は一時的に受け付けないようにする仕組みです。",
+  "content_html": "<p>レート制限は、一定の時間内に送れるリクエストの数などに上限を設ける仕組みです。サービスの安定運用や、一部の利用者による使いすぎを防ぐために、多くのAPIで導入されています。生成AIのAPIでは、リクエストの回数に加えて、処理するトークンの量に上限が設けられていることもあります。</p><h2>HTTPの決まり</h2><p>WebのAPIで上限を超えると、HTTPのステータスコード429（Too Many Requests）が返されるのが一般的です。このコードは、2012年に公開されたインターネットの標準文書RFC 6585で定められています。RFC 6585は、429を「利用者が一定の時間内に送ったリクエストが多すぎる」ことを示すもの（レート制限）と説明し、どのくらい待ってから再度リクエストすればよいかを、Retry-Afterヘッダーで示してもよいとしています。</p><h2>上限に当たったときの対応</h2><ul><li><strong>待ってから再試行する</strong>：Retry-Afterの指示があれば従います。</li><li><strong>間隔を広げながら再試行する</strong>：失敗のたびに待ち時間を延ばす方法（指数バックオフ）がよく使われます。</li><li><strong>送る量を減らす</strong>：不要なリクエストをまとめたり、結果を保存して使い回したりします。</li></ul><h2>注意点</h2><p>上限の値や数え方は、サービスや契約の内容によって異なり、変更されることもあります。最新の値は、各サービスの公式ドキュメントで確認してください。</p>",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/info/rfc6585/",
+      "title": "RFC 6585: Additional HTTP Status Codes",
+      "publisher": "RFC Editor（IETF）",
+      "kind": "standard",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "api",
+      "token"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

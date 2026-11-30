@@ -1,0 +1,39 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "neural-network",
+  "title": "ニューラルネットワーク",
+  "reading": "にゅーらるねっとわーく",
+  "en": "Neural Network",
+  "aliases": [
+    "ニューラルネット",
+    "人工ニューラルネットワーク"
+  ],
+  "category": "machine-learning",
+  "level": "intermediate",
+  "summary": "ニューラルネットワークとは、多数の計算単位（ニューロン）を層状につないだモデルで、ディープラーニングの基礎となる仕組みです。",
+  "content_html": "<p>ニューラルネットワークは、たくさんの小さな計算単位（ニューロン）を層の形につないだモデルです。脳の神経細胞のつながりから着想を得た名前ですが、実際には数式による計算の組み合わせです。コンピューター上のものは、脳の神経回路と区別するために「人工ニューラルネットワーク」と呼ばれることもあります。</p><h2>層の構造</h2><ul><li><strong>入力層</strong>：データを受け取ります。</li><li><strong>隠れ層</strong>：受け取った値に重みをかけて足し合わせ、次の層に渡します。GoogleのML用語集は、ニューラルネットワークを「少なくとも1つの隠れ層をもつモデル」と定義しています。</li><li><strong>出力層</strong>：予測や分類の結果を出します。</li></ul><p>隠れ層が2つ以上あるものはディープニューラルネットワークと呼ばれ、これを使った学習がディープラーニングです。</p><h2>学習の仕組み</h2><p>ニューロン同士のつながりには「重み」という数値があり、学習によって調整されます。予測と正解のずれが小さくなるように重みを少しずつ動かすことで、モデルは入力と出力の関係を身につけます。</p><h2>よくある誤解</h2><p>「脳と同じ仕組みで考えている」わけではありません。名前は脳に由来しますが、計算の方法は人の思考とは大きく異なります。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "title": "Machine Learning Glossary: ML Fundamentals",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "deep-learning",
+      "machine-learning",
+      "parameter",
+      "transformer"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

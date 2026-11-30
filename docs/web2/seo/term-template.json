@@ -1,0 +1,19 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "example-term",
+  "title": "用語の見出し（40字まで）",
+  "reading": "ひらがなのよみ",
+  "en": "English name (optional)",
+  "aliases": [],
+  "category": "basics",
+  "level": "beginner",
+  "summary": "一文の定義（40〜120字、HTMLなし）。meta description と構造化データにも使われます。",
+  "content_html": "<p>導入（定義の背景）</p><h2>仕組み</h2><p>…</p><h2>実務での使われ方</h2><p>…</p><h2>注意点</h2><p>…</p>",
+  "sources": [
+    { "url": "https://…（実際に開いて確認した一次情報）", "title": "ページの題名", "publisher": "発行元", "kind": "paper", "checked_on": "YYYY-MM-DD" }
+  ],
+  "verified_on": "YYYY-MM-DD",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": { "glossary": [], "tools": [], "learn_pages": [], "practice": [], "industries": [] }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "few-shot-prompting",
+  "title": "Few-shotプロンプト",
+  "reading": "ふゅーしょっとぷろんぷと",
+  "en": "Few-shot Prompting",
+  "aliases": [
+    "少数例プロンプト",
+    "フューショット"
+  ],
+  "category": "prompting",
+  "level": "intermediate",
+  "summary": "Few-shotプロンプトとは、望む答え方の例をいくつかプロンプトに含めて示すことで、モデルに作業のやり方を伝える方法です。",
+  "content_html": "<p>Few-shotプロンプトは、プロンプトの中に「入力と、それに対する望ましい出力」の例をいくつか書いて見せ、モデルに同じやり方で答えさせる方法です。GoogleのML用語集は、これを「大規模言語モデルがどう応答すべきかを示す例を、複数含んだプロンプト」と説明しています。例を1つだけ示す方法はOne-shot、例を示さない方法はZero-shotと呼ばれます。</p><h2>背景</h2><p>2020年のGPT-3の論文「Language Models are Few-Shot Learners」は、モデルの重みを更新するファインチューニングを行わず、テキストでタスクと少数の例を与えるだけで、多くの課題で高い性能を出せることを示しました。この報告をきっかけに、例を示すプロンプトの書き方が広く知られるようになりました。</p><h2>例</h2><p>問い合わせを「請求」「配送」「その他」に分類させたいとき、「お届け予定日を知りたい → 配送」「領収書を再発行してほしい → 請求」のような例を2〜3個並べてから、分類したい文章を続けます。</p><h2>コツと注意点</h2><ul><li>例は、実際に扱う入力に近いものを選ぶと効果が出やすくなります。</li><li>例に偏りがあると、出力もその偏りに引きずられることがあります。</li><li>例を増やすとプロンプトが長くなり、コンテキストウィンドウやトークン数を多く使います。</li></ul>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/generative",
+      "title": "Machine Learning Glossary: Generative AI",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.14165",
+      "title": "Language Models are Few-Shot Learners",
+      "publisher": "arXiv（Tom B. Brown ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "prompt",
+      "prompt-engineering",
+      "chain-of-thought",
+      "fine-tuning"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

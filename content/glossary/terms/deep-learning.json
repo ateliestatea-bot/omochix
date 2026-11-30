@@ -1,0 +1,38 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "deep-learning",
+  "title": "ディープラーニング（深層学習）",
+  "reading": "でぃーぷらーにんぐ",
+  "en": "Deep Learning",
+  "aliases": [
+    "深層学習"
+  ],
+  "category": "machine-learning",
+  "level": "beginner",
+  "summary": "ディープラーニングとは、何層にも重ねたニューラルネットワークで、データの特徴を段階的に学ぶ機械学習の手法のことです。",
+  "content_html": "<p>ディープラーニング（深層学習）は、層を何段にも重ねたニューラルネットワークを使う機械学習の手法です。2015年に科学誌Natureに掲載された総説「Deep learning」（LeCun、Bengio、Hintonの3氏）は、ディープラーニングを「複数の処理層からなる計算モデルが、複数の抽象度をもつデータの表現を学ぶ」方法だと説明しています。</p><h2>仕組みのイメージ</h2><p>画像を例にすると、入力に近い層では線や色の境目のような単純な特徴をとらえ、層が深くなるにつれて、部品や物の形のようなより抽象的な特徴を表すようになります。各層の内部の数値（パラメーター）をどう変えればよいかは、誤差逆伝播法（バックプロパゲーション）という方法で計算されます。</p><h2>何ができるようになったか</h2><p>同じ総説は、ディープラーニングが音声認識、画像の物体認識・物体検出などで性能を大きく伸ばしたことを挙げています。画像には畳み込みニューラルネットワーク、文章や音声のような連続したデータには再帰型のネットワークが成果を上げた、とも述べています。その後、文章の処理ではTransformerが主流になり、大規模言語モデルの土台になりました。</p><h2>注意点</h2><p>多くのデータと計算資源を必要とし、なぜその出力になったのかを説明しにくい点が課題として知られています。</p>",
+  "sources": [
+    {
+      "url": "https://www.nature.com/articles/nature14539",
+      "title": "Deep learning",
+      "publisher": "Nature（Yann LeCun、Yoshua Bengio、Geoffrey Hinton）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "machine-learning",
+      "neural-network",
+      "transformer",
+      "parameter"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

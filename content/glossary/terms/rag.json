@@ -1,0 +1,42 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "rag",
+  "title": "RAG（検索拡張生成）",
+  "reading": "らぐ",
+  "en": "Retrieval-Augmented Generation",
+  "aliases": [
+    "検索拡張生成"
+  ],
+  "category": "development",
+  "level": "intermediate",
+  "summary": "RAGとは、文章を生成する前に外部の文書を検索し、見つかった内容を手がかりに回答をつくる仕組みのことです。",
+  "content_html": "<p>RAG（検索拡張生成）は、言語モデルが答えをつくる前に、外部の文書集から関係のありそうな部分を探し出し、その内容を参照しながら文章を生成する方法です。2020年に発表された論文「Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks」で提案されました。</p><h2>仕組み</h2><p>論文では、モデルの中に学習済みの知識として持っている部分を「パラメトリック記憶」、外部に置いた文書のインデックスを「ノンパラメトリック記憶」と呼び、この2つを組み合わせています。質問が来ると、まず検索器が文書のインデックスから関連する文章を選び、生成モデルがそれを手がかりに回答を書きます。論文の実験では、Wikipediaをベクトル化したインデックスが使われました。</p><h2>実務での使われ方</h2><p>社内マニュアルや製品資料、規程集などを検索の対象にすると、モデルが学習していない情報や新しい情報にもとづいて答えられるようになります。答えのもとになった文書を示せれば、利用者が内容を確かめやすくなります。論文でも、判断の根拠を示すことや知識を更新することは、言語モデルの課題として挙げられていました。社内の問い合わせ対応や資料検索の仕組みに取り入れられることがあります。</p><h2>注意点</h2><p>検索で正しい文書が見つからなければ、答えの質も下がります。文書の分け方や検索の精度、古い資料の扱いが結果を大きく左右します。また、検索した文書の中に指示のような文章がまぎれ込んでいると、モデルの動作が変わってしまうおそれがあります（プロンプトインジェクション）。RAGを使えば誤りがなくなるわけではないため、重要な用途では出典を確認する運用が欠かせません。</p>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2005.11401",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "publisher": "arXiv（Patrick Lewis ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-24"
+    }
+  ],
+  "verified_on": "2026-11-24",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "hallucination",
+      "prompt-injection",
+      "transformer",
+      "embedding",
+      "vector-database",
+      "large-language-model"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

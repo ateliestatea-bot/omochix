@@ -1,0 +1,42 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "training-data",
+  "title": "学習データ",
+  "reading": "がくしゅうでーた",
+  "en": "Training Data",
+  "aliases": [
+    "訓練データ",
+    "トレーニングデータ"
+  ],
+  "category": "data-evaluation",
+  "level": "beginner",
+  "summary": "学習データとは、AIモデルを訓練（学習）させるために使うデータのことで、モデルの性能や偏りを大きく左右します。",
+  "content_html": "<p>学習データ（訓練データ）は、AIモデルを訓練するために使うデータです。GoogleのML用語集は、訓練セットを「データセットのうち、モデルの訓練に使う部分」と説明しています。データセットは一般に、次の3つに分けて使われます。</p><ul><li><strong>訓練セット</strong>：モデルを学習させるためのデータ</li><li><strong>検証セット</strong>：学習の途中で、設定の調整や性能の確認に使うデータ</li><li><strong>テストセット</strong>：最後に、学習に使っていないデータで性能を確かめるためのデータ</li></ul><h2>なぜ重要か</h2><p>モデルは学習データに含まれる傾向を学びます。データが少なすぎたり、実際の使われ方とかけ離れていたりすると、新しいデータに対して正しく予測できません。データに偏りがあれば、モデルの出力にも偏りが現れます。</p><h2>大規模言語モデルの学習データ</h2><p>大規模言語モデルは、まず膨大な文章で事前学習され、その後、目的に合わせた少量のデータで追加の学習（ファインチューニング）が行われることがあります。どのようなデータで学習したかは、モデルの得意・不得意や、知っている情報の時期に影響します。</p><h2>注意点</h2><p>学習データには、個人情報や著作物が含まれることがあり、その扱いは法律や利用規約の対象になります。自社のデータでモデルを調整するときは、データの権利と、機密情報が含まれていないかを確認しましょう。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "title": "Machine Learning Glossary: ML Fundamentals",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "machine-learning",
+      "overfitting",
+      "fine-tuning",
+      "ai-bias",
+      "supervised-learning",
+      "ai-copyright",
+      "rlhf"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

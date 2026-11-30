@@ -1,0 +1,55 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "ai-literacy",
+  "title": "AIリテラシー",
+  "reading": "えーあいりてらしー",
+  "en": "AI Literacy",
+  "aliases": [
+    "AIを使いこなす力"
+  ],
+  "category": "business",
+  "level": "beginner",
+  "summary": "AIリテラシーとは、AIの仕組みや得意・不得意、リスクを理解し、目的に合わせて適切に使いこなすための知識や能力のことです。",
+  "content_html": "<p>AIリテラシーは、AIを正しく理解し、適切に使いこなすための知識や能力のことです。AIが何をしているのか、どんなことが得意で何が苦手なのか、どんなリスクがあるのかを理解したうえで、仕事や生活に役立てる力を指します。</p><h2>EUのAI法での定義</h2><p>EUのAI法（AI Act）は、第3条でAIリテラシーを、AIシステムを提供する者、使う者、影響を受ける人が、それぞれの権利と義務をふまえて、AIシステムを十分な情報にもとづいて利用し、AIの機会とリスク、生じうる害に気づけるようにするための技能、知識、理解、と定義しています。</p><h2>企業に求められること</h2><p>同じ法律の第4条は、AIシステムの提供者と利用者に、AIの運用や利用に関わる従業員などのAIリテラシーを高めるための措置をとるよう求めています。その際、それぞれの技術的な知識、経験、教育、利用の状況、AIが使われる相手を考慮するとしています。一方で、特定の人に一定水準のリテラシーを保証することまでは求めていません。欧州委員会によると、この義務は2025年2月2日から適用されています。</p><h2>身につけたいこと</h2><ul><li>生成AIの出力には誤りが含まれうることを理解し、確かめる習慣</li><li>機密情報や個人情報を入力するときのルール</li><li>著作権など、生成物の扱いに関する決まり</li><li>目的に合ったツールの選び方と、指示（プロンプト）の書き方</li></ul>",
+  "sources": [
+    {
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3",
+      "title": "Article 3: Definitions",
+      "publisher": "European Commission（AI Act Service Desk）",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4",
+      "title": "Article 4: AI literacy",
+      "publisher": "European Commission（AI Act Service Desk）",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "title": "AI Act | Shaping Europe’s digital future",
+      "publisher": "European Commission",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 90,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "ai-governance",
+      "eu-ai-act",
+      "prompt",
+      "hallucination",
+      "digital-transformation"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

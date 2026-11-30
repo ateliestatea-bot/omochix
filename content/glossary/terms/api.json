@@ -1,0 +1,41 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "api",
+  "title": "API",
+  "reading": "えーぴーあい",
+  "en": "Application Programming Interface",
+  "aliases": [
+    "アプリケーションプログラミングインターフェース",
+    "AI API"
+  ],
+  "category": "development",
+  "level": "beginner",
+  "summary": "APIとは、ソフトウェアの機能を、別のプログラムから決まった手順で呼び出して使えるようにするための窓口や約束事のことです。",
+  "content_html": "<p>API（Application Programming Interface）は、あるソフトウェアの機能を、ほかのプログラムから使えるようにするための窓口です。MDN Web Docsは、APIを「ソフトウェアの中にある、ソフトウェア同士でのやりとりを可能にする機能と規則の集まり」と説明し、人が操作する画面（ユーザーインターフェース）とは対になるものだとしています。また、APIは、機能を提供する側と使う側とのあいだの「約束事（契約）」のようなものだと述べています。</p><h2>生成AIでのAPI</h2><p>生成AIの分野で「APIを使う」と言うときは、多くの場合、AIの開発会社が提供するサービスに、自分のプログラムからインターネット経由で文章や画像を送り、モデルの出力を受け取ることを指します。チャット画面を使わずに、自社のアプリや業務システムにAIの機能を組み込めます。</p><h2>使うときに確認すること</h2><ul><li><strong>認証</strong>：APIキーなどの認証情報が必要です。キーは秘密情報として扱い、プログラムのコードや公開の場所に書かないようにします。</li><li><strong>料金</strong>：生成AIのAPIは、トークン数などに応じた従量課金が一般的です。</li><li><strong>制限</strong>：一定時間に送れる回数などの上限（レート制限）があります。</li><li><strong>データの扱い</strong>：送ったデータがどう保存・利用されるかを、規約で確認します。</li></ul>",
+  "sources": [
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/API",
+      "title": "API - Glossary",
+      "publisher": "MDN Web Docs（Mozilla）",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "rate-limit",
+      "token",
+      "function-calling",
+      "embedding"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/tutorials/add-ai-api"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

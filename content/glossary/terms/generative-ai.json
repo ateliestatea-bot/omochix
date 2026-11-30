@@ -1,0 +1,51 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "generative-ai",
+  "title": "生成AI",
+  "reading": "せいせいえーあい",
+  "en": "Generative AI",
+  "aliases": [
+    "ジェネレーティブAI",
+    "生成系AI"
+  ],
+  "category": "basics",
+  "level": "beginner",
+  "summary": "生成AIとは、文章・画像・音声・動画などの新しいコンテンツを、学習したデータをもとに作り出すAIのことです。",
+  "content_html": "<p>生成AIは、文章や画像、音楽や音声、動画などの新しいコンテンツを作り出すAIの総称です。GoogleのML用語集は、生成AIには正式な定義がまだ無いとしたうえで、多くの専門家が、生成AIのモデルは「複雑で、一貫性があり、独自の」コンテンツを作れるものだと考えている、と説明しています。</p><h2>主な種類</h2><ul><li><strong>文章</strong>：大規模言語モデル（LLM）が、質問への回答や文章の作成を行います。</li><li><strong>画像</strong>：画像生成モデルが、指示に合った画像を作ります。</li><li><strong>音声・音楽</strong>：音楽を作ったり、自然な話し声を合成したりします。</li><li><strong>動画</strong>：動画を生成するモデルもあります。</li></ul><h2>従来のAIとの違い</h2><p>従来のAIの多くは、入力を分類したり数値を予測したりすることが中心でした。生成AIは、学習したデータの特徴をもとに、それまで存在しなかった文章や画像を出力する点が大きく異なります。</p><h2>使うときの注意点</h2><p>生成AIの出力は、もっともらしく見えても誤りを含むことがあります（ハルシネーション）。米国のNISTは、生成AIに特有のリスクを管理するための文書「AI RMF 生成AIプロファイル（NIST AI 600-1）」を2024年7月に公開しています。業務で使うときは、出力の確認、機密情報の扱い、著作権などの決まりを事前に整えておくことが大切です。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/generative",
+      "title": "Machine Learning Glossary: Generative AI",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "publisher": "NIST",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "artificial-intelligence",
+      "large-language-model",
+      "hallucination",
+      "text-to-image",
+      "foundation-model",
+      "ai-copyright",
+      "diffusion-model"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

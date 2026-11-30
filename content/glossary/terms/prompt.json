@@ -1,0 +1,40 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "prompt",
+  "title": "プロンプト",
+  "reading": "ぷろんぷと",
+  "en": "Prompt",
+  "aliases": [
+    "指示文"
+  ],
+  "category": "prompting",
+  "level": "beginner",
+  "summary": "プロンプトとは、生成AIや大規模言語モデルに入力する指示や質問の文章のことで、出力の内容や形式を左右します。",
+  "content_html": "<p>プロンプトは、生成AIに入力する指示・質問・資料などの文章のことです。GoogleのML用語集は、プロンプトを「大規模言語モデルに入力して、モデルが特定の振る舞いをするように方向づけるテキスト」と説明しています。短い一言のこともあれば、小説1冊分のような長い文章のこともある、としています。</p><h2>プロンプトに含めることが多い要素</h2><ul><li><strong>依頼の内容</strong>：何をしてほしいか（要約、翻訳、案出しなど）</li><li><strong>前提や背景</strong>：誰に向けた文章か、どんな状況か</li><li><strong>参考情報</strong>：要約してほしい文章や、守るべき条件</li><li><strong>出力の形</strong>：箇条書き、表、文字数の目安など</li></ul><h2>例</h2><p>「新入社員向けに、来週の研修の案内文を300字程度で書いてください。日時は12月5日10時、場所は本社3階会議室です。」のように、目的・読み手・条件を具体的に書くと、意図に近い出力を得やすくなります。</p><h2>よくある誤解</h2><p>同じプロンプトでも、毎回まったく同じ出力が返るとは限りません。また、どれだけ工夫したプロンプトでも、モデルが知らない情報を正しく答えさせることはできません。重要な内容は出力を確かめましょう。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/generative",
+      "title": "Machine Learning Glossary: Generative AI",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "prompt-engineering",
+      "system-prompt",
+      "few-shot-prompting",
+      "large-language-model"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics/prompt"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "ai-model",
+  "title": "AIモデル",
+  "reading": "えーあいもでる",
+  "en": "AI Model",
+  "aliases": [
+    "機械学習モデル",
+    "モデル"
+  ],
+  "category": "basics",
+  "level": "beginner",
+  "summary": "AIモデルとは、入力データを受け取って予測や生成などの出力を返す、学習によって作られた計算の仕組みのことです。",
+  "content_html": "<p>AIモデル（単に「モデル」とも呼ばれます）は、入力データを処理して出力を返す仕組みです。GoogleのML用語集では、モデルを「入力データを処理して出力を返す数学的な構造」であり、言い換えれば「システムが予測を行うために必要なパラメーターと構造の組み合わせ」と説明しています。</p><h2>モデルができるまで</h2><p>機械学習では、データを使ってモデルを訓練（学習）します。訓練によってモデルの中の数値（パラメーター）が少しずつ調整され、新しい入力に対しても役に立つ出力を返せるようになります。訓練を終えたモデルに新しいデータを与えて出力を得ることを、推論と呼びます。</p><h2>モデルの例</h2><ul><li>メールが迷惑メールかどうかを判定する分類モデル</li><li>来月の売上を予測する回帰モデル</li><li>文章を生成する大規模言語モデル（LLM）</li><li>指示から画像をつくる画像生成モデル</li></ul><h2>よくある誤解</h2><p>AIのサービスやアプリと、その中で動くモデルは同じものではありません。ひとつのサービスが複数のモデルを組み合わせていることもあります。また、同じ名前のモデルでも、版によって性能や得意分野が変わることがあるため、比較するときは版も確かめると安心です。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "title": "Machine Learning Glossary: ML Fundamentals",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "parameter",
+      "inference",
+      "machine-learning",
+      "large-language-model",
+      "foundation-model"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

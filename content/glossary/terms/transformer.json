@@ -1,0 +1,41 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "transformer",
+  "title": "Transformer",
+  "reading": "とらんすふぉーまー",
+  "en": "Transformer",
+  "aliases": [
+    "トランスフォーマー"
+  ],
+  "category": "machine-learning",
+  "level": "intermediate",
+  "summary": "Transformerとは、注意機構（アテンション）だけで文の中の語どうしの関係をとらえる、ニューラルネットワークの構造です。",
+  "content_html": "<p>Transformer（トランスフォーマー）は、2017年の論文「Attention Is All You Need」で発表されたニューラルネットワークの構造です。それまで文章の処理で主流だった、語を1つずつ順に処理する再帰型の仕組みや畳み込みを使わず、注意機構（アテンション）だけで組み立てられている点が特徴です。</p><h2>仕組み</h2><p>注意機構は、文の中のある語を処理するときに、ほかのどの語にどれだけ注目するかを計算する仕組みです。離れた位置にある語どうしの関係もとらえやすく、すべての位置を同時に計算できるため、学習を並列に進めやすくなります。論文では、入力を読み取るエンコーダーと、出力を生成するデコーダーを組み合わせた構成が示されました。</p><h2>実務での使われ方</h2><p>論文では、英語からドイツ語・フランス語への機械翻訳で高い性能を示し、再帰型や畳み込み型のモデルより学習にかかる時間も短くなったと報告されています。計算を並列に進めやすいことは、大量のデータで大きなモデルを学習させるうえでの利点になります。大規模言語モデルの仕組みを理解するときにも、基本となる考え方の1つです。</p><h2>注意点</h2><p>論文の比較表では、自己注意の1層あたりの計算量は、入力の長さの2乗に比例するとされています。論文でも、非常に長い入力では注目する範囲を近くに限る方法が、今後の課題として挙げられていました。長い文書を扱うときは、文書を分割したり、必要な部分だけを検索して渡したりする工夫が使われます。</p>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "publisher": "arXiv（Ashish Vaswani ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-24"
+    }
+  ],
+  "verified_on": "2026-11-24",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "rag",
+      "hallucination",
+      "deep-learning",
+      "large-language-model",
+      "neural-network"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "omochix-glossary-categories/1",
+  "status": "proposed: names and slugs from the Knowledge Hub Phase 0 design (D-1), awaiting the operator's approval",
+  "categories": [
+    { "slug": "basics", "name": "AIの基礎概念", "lead": "AIとは何か、生成AIとはどう違うのかなど、ほかの用語を読む前に押さえておきたい基本の言葉を集めました。" },
+    { "slug": "machine-learning", "name": "機械学習・ディープラーニング", "lead": "データから学ぶ仕組みと、それを支えるニューラルネットワークなどのモデルに関する用語です。" },
+    { "slug": "llm", "name": "生成AI・大規模言語モデル", "lead": "大規模言語モデル（LLM）の仕組みや、使うときに知っておきたい性質に関する用語です。" },
+    { "slug": "prompting", "name": "プロンプト・指示設計", "lead": "生成AIへの指示（プロンプト）の書き方と、その工夫を表す用語です。" },
+    { "slug": "multimodal", "name": "画像・音声・動画生成", "lead": "テキスト以外の画像・音声・動画を扱うAIと、その生成技術に関する用語です。" },
+    { "slug": "agents", "name": "AIエージェント・自動化", "lead": "AIが道具を使い、複数の手順を自分で進める仕組みに関する用語です。" },
+    { "slug": "development", "name": "AI開発・API・実装", "lead": "AIを自分のサービスやアプリに組み込むときに出てくる、開発と実装の用語です。" },
+    { "slug": "data-evaluation", "name": "データ・学習・評価", "lead": "AIの学習に使うデータと、モデルの調整や性能の測り方に関する用語です。" },
+    { "slug": "safety-law", "name": "安全性・倫理・法律", "lead": "AIを安全に使うためのリスク、倫理、法律や規制に関する用語です。" },
+    { "slug": "business", "name": "ビジネス活用・導入", "lead": "企業や組織がAIを導入し、業務で活用するときに出てくる用語です。" }
+  ]
+}

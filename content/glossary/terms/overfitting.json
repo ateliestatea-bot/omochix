@@ -1,0 +1,39 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "overfitting",
+  "title": "過学習",
+  "reading": "かがくしゅう",
+  "en": "Overfitting",
+  "aliases": [
+    "オーバーフィッティング",
+    "過剰適合"
+  ],
+  "category": "data-evaluation",
+  "level": "intermediate",
+  "summary": "過学習とは、AIモデルが学習データに合わせすぎてしまい、初めて見る新しいデータに対して正しく予測できなくなる状態のことです。",
+  "content_html": "<p>過学習（オーバーフィッティング）は、モデルが学習データにぴったり合いすぎてしまい、新しいデータに対しては正しい予測ができなくなる状態です。GoogleのML用語集は、過学習を「訓練データにあまりにも密接に合うモデルを作ってしまい、新しいデータに対して正しい予測ができなくなること」と説明しています。</p><h2>たとえると</h2><p>過去問の答えを丸暗記した受験生が、少し形を変えた問題には答えられない状態に似ています。学習データでの成績はとても良いのに、本番では成績が下がるのが典型的な症状です。</p><h2>見つけ方</h2><p>学習に使ったデータとは別に、検証用やテスト用のデータを用意して性能を測ります。学習データでの成績が上がり続けているのに、検証データでの成績が下がり始めたら、過学習を疑います。</p><h2>防ぎ方の例</h2><ul><li><strong>正則化</strong>：Googleの用語集も、正則化によって過学習を減らせるとしています。モデルが複雑になりすぎないように制約をかける方法です。</li><li><strong>学習データを増やす・多様にする</strong>：実際の使われ方に近い、偏りの少ないデータを増やします。</li><li><strong>学習を早めに止める</strong>：検証データでの成績が悪くなり始めたところで学習を止めます。</li></ul>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "title": "Machine Learning Glossary: ML Fundamentals",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "training-data",
+      "machine-learning",
+      "supervised-learning",
+      "benchmark"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}
