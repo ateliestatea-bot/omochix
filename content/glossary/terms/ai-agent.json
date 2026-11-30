@@ -33,7 +33,9 @@
       "human-in-the-loop"
     ],
     "tools": [],
-    "learn_pages": [],
+    "learn_pages": [
+      "learn/basics/ai-agent"
+    ],
     "practice": [],
     "industries": []
   }

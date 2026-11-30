@@ -39,7 +39,9 @@
       "fine-tuning"
     ],
     "tools": [],
-    "learn_pages": [],
+    "learn_pages": [
+      "learn/basics/prompt"
+    ],
     "practice": [],
     "industries": []
   }
