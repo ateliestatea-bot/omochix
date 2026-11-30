@@ -3,7 +3,14 @@
 - 基準：integrate/web2 26e46bd ＋ このブランチ（web2/seo/prelaunch-content-qa）の変更
 - **この表の「AIの事前確認」は、人の確認の代わりではない**。判定の READY_FOR_HUMAN_REVIEW は「人が見てよい状態」という意味で、公開してよいという意味ではない
 - 人の確認の欄（□）は、レビュアーが記入する。AI は記入していない（50語すべて未確認）
-- 判定：READY_FOR_HUMAN_REVIEW 49語／REVISE 0語／UNVERIFIED 1語
+- 判定：READY_FOR_HUMAN_REVIEW 49語／REVISE 0語／UNVERIFIED 1語（作成時）→ **2026-11-30（SEO-3）：READY_FOR_HUMAN_REVIEW 50語／REVISE 0語／UNVERIFIED 0語**（chatbot を一次情報で照合した）
+
+### 2026-11-30 追記（SEO-3）：D-1・D-2 の承認と、本文のレビューの区別
+- オーナーが D-1（カテゴリ）を APPROVED、D-2（50語の候補の採用）を APPROVED_FOR_CANDIDATE_SELECTION にした（`approval/2026-11-30-d1-d2.md`）
+- **これは本文のレビューの完了ではない**。人のレビューの完了は **0/50**。下の各語の □ は、担当者が全文と出典を確かめたときにだけ記入する（AI は記入しない）
+- multimodal の表示名を「画像・音声・動画のAI」に変えた（slug は同じ）。下のシートも新しい名称にした
+- chatbot：出典を5件にして本文を直した（照合の表は `research/2026-11-30-chatbot-sources.md`）。READY_FOR_HUMAN_REVIEW は「人が見てよい状態」で、公開してよいという意味ではない
+- 全50語の出典：76件・URL 49種類（official 25・docs 29・paper 19・standard 3）。上の「50語共通」の節の73件・46種類は、作成時の値
 
 ## AI の事前確認の範囲（50語共通）
 - 形式：`validate-content.php --release`（today 2026-11-30）で、エラー0・警告0。HTML は p・h2・ul・ol・li・strong だけで、本文内のリンクは0（XSS の経路なし）
@@ -500,7 +507,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| カテゴリ | 画像・音声・動画生成（multimodal）／レベル advanced |
+| カテゴリ | 画像・音声・動画のAI（multimodal）／レベル advanced |
 | 想定検索意図 | 「拡散モデルとは」「拡散モデル 意味」：定義と概要を短く知りたい |
 | 要約 | 拡散モデルとは、データに少しずつノイズを加える過程を逆にたどり、ノイズから画像などを生成する生成モデルの一種です。 |
 | 本文 | 550字（タグを除く）、見出し 3 |
@@ -524,7 +531,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| カテゴリ | 画像・音声・動画生成（multimodal）／レベル beginner |
+| カテゴリ | 画像・音声・動画のAI（multimodal）／レベル beginner |
 | 想定検索意図 | 「マルチモーダルAIとは」「マルチモーダルAI 意味」：定義と概要を短く知りたい |
 | 要約 | マルチモーダルAIとは、文章・画像・音声など、種類の異なる複数のデータを入力や出力として扱えるAIのことです。 |
 | 本文 | 489字（タグを除く）、見出し 3 |
@@ -548,7 +555,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| カテゴリ | 画像・音声・動画生成（multimodal）／レベル beginner |
+| カテゴリ | 画像・音声・動画のAI（multimodal）／レベル beginner |
 | 想定検索意図 | 「音声認識とは」「音声認識 意味」：定義と概要を短く知りたい |
 | 要約 | 音声認識とは、人の話し声をAIが聞き取り、文字（テキスト）に変換する技術のことで、文字起こしなどに使われます。 |
 | 本文 | 530字（タグを除く）、見出し 3 |
@@ -572,7 +579,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| カテゴリ | 画像・音声・動画生成（multimodal）／レベル beginner |
+| カテゴリ | 画像・音声・動画のAI（multimodal）／レベル beginner |
 | 想定検索意図 | 「画像生成AIとは」「画像生成AI 意味」：定義と概要を短く知りたい |
 | 要約 | 画像生成AIとは、文章で書いた指示（プロンプト）などをもとに、新しい画像を作り出す生成AIのことです。 |
 | 本文 | 524字（タグを除く）、見出し 3 |
@@ -596,7 +603,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| カテゴリ | 画像・音声・動画生成（multimodal）／レベル beginner |
+| カテゴリ | 画像・音声・動画のAI（multimodal）／レベル beginner |
 | 想定検索意図 | 「音声合成とは」「音声合成 意味」：定義と概要を短く知りたい |
 | 要約 | 音声合成とは、文字で書かれた文章から、人が話しているような音声を作り出す技術のことで、読み上げなどに使われます。 |
 | 本文 | 507字（タグを除く）、見出し 3 |
@@ -1144,20 +1151,22 @@
 - [ ] 読みやすい日本語
 - [ ] 公開してよい（レビュアー名・日付：　　　　　）
 
-### チャットボット（`chatbot`）— UNVERIFIED
+### チャットボット（`chatbot`）— READY_FOR_HUMAN_REVIEW（SEO-3 で更新。作成時は UNVERIFIED）
 
 | 項目 | 内容 |
 |---|---|
 | カテゴリ | ビジネス活用・導入（business）／レベル beginner |
 | 想定検索意図 | 「チャットボットとは」「チャットボット 意味」：定義と概要を短く知りたい |
 | 要約 | チャットボットとは、文字や音声による会話の形で、利用者の質問に自動で応答するプログラムやAIのことです。 |
-| 本文 | 623字（タグを除く）、見出し 3 |
-| 出典 | official：AI Act | Shaping Europe’s digital future（European Commission、確認 2026-11-30）<br>official：Article 50: Transparency obligations for providers and deployers of certain AI systems（European Commission（AI Act Service Desk）、確認 2026-11-30） |
-| 本文の年・数値 | なし |
+| 本文 | 914字（タグを除く）、見出し 3（SEO-3 で書き直し） |
+| 出典 | official：AI Act | Shaping Europe’s digital future（European Commission、確認 2026-11-30）<br>official：Article 50: Transparency obligations for providers and deployers of certain AI systems（European Commission（AI Act Service Desk）、確認 2026-11-30）<br>official：Timeline for the Implementation of the EU AI Act（European Commission（AI Act Service Desk）、確認 2026-11-30）<br>docs：What Is a Chatbot?（IBM、確認 2026-11-30）<br>docs：What is a Chatbot? - AI Chatbots Explained（Amazon Web Services、確認 2026-11-30） |
+| 本文の年・数値 | 2026年8月2日（EU AI法第50条の適用日） |
 | 確認日・期限 | verified_on 2026-11-30、90日ごと → 次の期限 2027-02-28 |
 | Learn との関係 | なし（Learn の記事30本に対応するページ・見出しは無い） |
 | 関連リンク（Learn） | なし |
-| AI の所見 | 「ルール型／AI型」の分類と「日本でも、AIが応答していることを…信頼につながります」は、出典（欧州委員会・AI法第50条）の範囲外の一般的な説明。断定を和らげた（「確実に答えられます」→「用意した回答を返せます」）。人が残すか判断する |
+| 別名 | なし（SEO-3 で「会話AI」を外した。IBM は、会話AIはチャットボットと同じではないと説明している） |
+| AI の所見 | 作成時：「ルール型／AI型」の分類と、日本での表示の一文が、出典の範囲外だった。SEO-3：IBM・AWS・欧州委員会の5件を取得し、本文の各主張を照合した（表は `research/2026-11-30-chatbot-sources.md`）。照合できない文（語源、日本での信頼の効果、「重要な手続き」）は削った。方式は「代表的な方式」として書き、厳密な二分法と読めないようにした（IBM は2分類、AWS はキーワード型を加えた3分類）。第50条は提供者の義務で、2026-08-02 から適用済み。第2項の経過措置（2026-12-02）とは混同していない |
+| 人が特に見る点 | ① IBM・AWS は事業者の解説ページ（docs）。用語集の出典として十分か ② EU AI法第50条の要約（提供者の義務、例外、適用日）が条文と合っているか（法務の確認が望ましい） ③ 日本の制度には触れていない。必要なら日本の公的資料を足すか |
 
 人の確認：
 - [ ] 要約と本文が同じことを言っている
