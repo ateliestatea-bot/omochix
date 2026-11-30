@@ -1,0 +1,39 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "human-in-the-loop",
+  "title": "ヒューマン・イン・ザ・ループ",
+  "reading": "ひゅーまんいんざるーぷ",
+  "en": "Human-in-the-Loop",
+  "aliases": [
+    "HITL"
+  ],
+  "category": "business",
+  "level": "intermediate",
+  "summary": "ヒューマン・イン・ザ・ループとは、AIの判断や処理の流れの中に人の確認や判断を組み込み、誤りやリスクを抑える考え方です。",
+  "content_html": "<p>ヒューマン・イン・ザ・ループ（HITL）は、AIにすべてを任せるのではなく、処理の流れのどこかで人が確認・判断・修正を行う仕組みのことです。AIの出力をそのまま使うと誤りや偏りが問題になる場面で、人の目を通すことでリスクを抑えます。</p><h2>EUのAI法での「人間による監視」</h2><p>EUのAI法は、第14条で、高リスクのAIシステムについて「人間による監視」を求めています。高リスクのAIシステムは、使われている間、人が効果的に監視できるよう、適切な操作画面などを備えて設計・開発されなければならないとしています。その目的は、AIシステムを想定どおりに使った場合や、合理的に予見できる誤用の場合に生じうる、健康、安全、基本的な権利へのリスクを防ぐか、最小限に抑えることだと定めています。</p><h2>業務での例</h2><ul><li>AIが作った契約書や広報文の下書きを、担当者が確認してから使う</li><li>AIによる書類の審査で、判断が微妙なものだけを人が最終判断する</li><li>AIエージェントが支払いやデータの削除などを行う前に、人の承認を求める</li></ul><h2>設計のポイント</h2><p>どの段階で、誰が、何を確認するのかを決めておくことが大切です。確認の負担が大きすぎると形だけの確認になりやすいため、リスクの高い場面に絞って人の判断を組み込む工夫も必要です。</p>",
+  "sources": [
+    {
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
+      "title": "Article 14: Human oversight",
+      "publisher": "European Commission（AI Act Service Desk）",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "ai-agent",
+      "ai-governance",
+      "ai-bias",
+      "eu-ai-act",
+      "rlhf"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

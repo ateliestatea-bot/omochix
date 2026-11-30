@@ -1,0 +1,46 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "chain-of-thought",
+  "title": "Chain-of-Thought（思考の連鎖）",
+  "reading": "ちぇいんおぶそーと",
+  "en": "Chain-of-Thought Prompting",
+  "aliases": [
+    "CoT",
+    "思考の連鎖プロンプト"
+  ],
+  "category": "prompting",
+  "level": "intermediate",
+  "summary": "Chain-of-Thoughtとは、答えに至るまでの途中の考え方を段階的に示させることで、言語モデルの推論の精度を高めるプロンプトの手法です。",
+  "content_html": "<p>Chain-of-Thought（CoT、思考の連鎖）は、答えだけを求めるのではなく、答えに至るまでの途中の考えを順に書かせるプロンプトの手法です。2022年に発表された論文「Chain-of-Thought Prompting Elicits Reasoning in Large Language Models」で提案されました。GoogleのML用語集も、大規模言語モデルに推論を段階的に説明するよう促す手法として紹介しています。</p><h2>論文で示されたこと</h2><p>論文は、途中の推論の手順を含む例をプロンプトに示すと、十分に大きな言語モデルでは、算数の文章題、常識的な推論、記号の操作などの課題で性能が上がると報告しています。たとえば、5,400億パラメーターのモデルに8つの例を示しただけで、算数の文章題のベンチマーク（GSM8K）で当時の最高水準の正答率を記録したとしています。</p><h2>使い方の例</h2><p>「次の問題に答えてください。答える前に、考えた手順を順番に書いてください。」のように、段階を追って考えることを求めます。手順の例をいくつか示すFew-shotの形と組み合わせることもあります。</p><h2>注意点</h2><ul><li>途中の説明がもっともらしくても、結論が正しいとは限りません。</li><li>出力が長くなるため、時間や利用料金（トークン数）が増えます。</li><li>モデルによっては、内部で推論を行う機能を備えているものもあり、効果の出方は一様ではありません。</li></ul>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2201.11903",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "publisher": "arXiv（Jason Wei ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/generative",
+      "title": "Machine Learning Glossary: Generative AI",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "prompt-engineering",
+      "few-shot-prompting",
+      "large-language-model",
+      "benchmark"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

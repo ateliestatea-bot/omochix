@@ -1,0 +1,45 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "diffusion-model",
+  "title": "拡散モデル",
+  "reading": "かくさんもでる",
+  "en": "Diffusion Model",
+  "aliases": [
+    "ディフュージョンモデル"
+  ],
+  "category": "multimodal",
+  "level": "advanced",
+  "summary": "拡散モデルとは、データに少しずつノイズを加える過程を逆にたどり、ノイズから画像などを生成する生成モデルの一種です。",
+  "content_html": "<p>拡散モデルは、画像生成AIなどで使われている生成モデルの一種です。2020年の論文「Denoising Diffusion Probabilistic Models」は、拡散確率モデルを使って高品質な画像を合成できることを示し、この手法が広く注目されるきっかけになりました。論文は、拡散確率モデルを、非平衡熱力学の考え方から着想を得た潜在変数モデルの一種だと説明しています。</p><h2>仕組みのイメージ</h2><ol><li>学習の段階では、画像に少しずつノイズを加えていき、最後には完全なノイズになる過程を考えます。</li><li>モデルは、その逆、つまりノイズを少しずつ取り除いて元の画像に近づける方法を学びます。</li><li>生成するときは、ランダムなノイズから出発し、学んだ手順でノイズを取り除いていくことで、新しい画像を作ります。</li></ol><h2>画像生成AIとの関係</h2><p>文章の指示から画像を作るモデルでも、拡散モデルが使われています。たとえば2022年の論文「Hierarchical Text-Conditional Image Generation with CLIP Latents」は、画像を生成するデコーダーに拡散モデルを使っています。</p><h2>注意点</h2><p>ノイズを取り除く処理を何度も繰り返すため、生成に時間や計算資源がかかりやすい点が課題とされ、速くする工夫が研究されています。</p>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2006.11239",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "publisher": "arXiv（Jonathan Ho ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://arxiv.org/abs/2204.06125",
+      "title": "Hierarchical Text-Conditional Image Generation with CLIP Latents",
+      "publisher": "arXiv（Aditya Ramesh ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "text-to-image",
+      "generative-ai",
+      "deep-learning",
+      "multimodal-ai"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

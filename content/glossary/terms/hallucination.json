@@ -1,0 +1,39 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "hallucination",
+  "title": "ハルシネーション",
+  "reading": "はるしねーしょん",
+  "en": "Hallucination",
+  "aliases": [],
+  "category": "llm",
+  "level": "beginner",
+  "summary": "ハルシネーションとは、生成AIが、もっともらしく見えるものの事実とは異なる内容を、正しいかのように出力してしまう現象です。",
+  "content_html": "<p>ハルシネーションは、言語モデルがもっともらしいものの誤った文を生成してしまう現象を指す言葉です。OpenAIの解説では、論文の題名を尋ねられたチャットボットが、毎回違う誤った題名を答えた例が紹介されています。実際とは違う題名や日付、数値などを、正しい情報のように示してしまうことがあります。</p><h2>なぜ起こるのか</h2><p>OpenAIは2025年9月に公開した解説で、主な理由の1つとして、一般的な学習や評価のやり方が「わからない」と答えるよりも推測して答えることを有利にしている点を挙げています。選択式の試験で、空欄にすると必ず0点になるが、推測すれば当たることもある、という状況にたとえられています。また、言語モデルは次に来る単語を予測するように学習するため、パターンからは予測できない、まれな事実（たとえば特定の人のペットの誕生日など）では誤りが起こりやすいと説明しています。</p><h2>対策</h2><p>同じ解説では、自信をもって誤った答えを出すことを、不確かさを示すことよりも重く評価するように、評価の方法そのものを見直すことを提案しています。利用する側では、重要な情報は一次情報で確かめる、根拠となる文書を示しながら答えさせる（RAG）、わからない場合はそう答えるよう指示する、といった工夫が有効です。</p><h2>注意点</h2><p>ハルシネーションを完全になくす方法は、まだ確立していません。生成AIの出力は下書きや参考として扱い、公開や意思決定の前には人が確認する運用が大切です。</p>",
+  "sources": [
+    {
+      "url": "https://openai.com/index/why-language-models-hallucinate/",
+      "title": "Why language models hallucinate",
+      "publisher": "OpenAI",
+      "kind": "official",
+      "checked_on": "2026-11-23"
+    }
+  ],
+  "verified_on": "2026-11-23",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "rag",
+      "transformer",
+      "large-language-model",
+      "generative-ai",
+      "react-prompting"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "text-to-speech",
+  "title": "音声合成",
+  "reading": "おんせいごうせい",
+  "en": "Text-to-Speech",
+  "aliases": [
+    "TTS",
+    "読み上げ"
+  ],
+  "category": "multimodal",
+  "level": "beginner",
+  "summary": "音声合成とは、文字で書かれた文章から、人が話しているような音声を作り出す技術のことで、読み上げなどに使われます。",
+  "content_html": "<p>音声合成は、文章を入力すると、それを読み上げる音声を作り出す技術です。英語ではText-to-Speech（TTS）と呼ばれます。カーナビの案内、駅のアナウンス、動画のナレーション、文章の読み上げ機能などで使われています。</p><h2>ニューラルネットワークによる進歩</h2><p>2016年の論文「WaveNet: A Generative Model for Raw Audio」は、音声の波形そのものを生成するディープニューラルネットワーク、WaveNetを発表しました。論文によると、文章の読み上げに使ったところ、英語と中国語（標準中国語）の両方で、聞き手の評価では当時の従来方式より大幅に自然だと判断されました。また、1つのモデルで話し手の特徴を切り替えられることも示しています。</p><h2>活用の例</h2><ul><li>文章や電子書籍の読み上げ（視覚に障害のある人の情報入手を助ける）</li><li>動画や研修教材のナレーション</li><li>音声で応答するアシスタントや自動応答の電話</li></ul><h2>注意点</h2><p>特定の人の声に似せた音声を作れる技術は、本人になりすます詐欺や、誤った情報の拡散に悪用されるおそれがあります。実在の人の声を使うときは本人の同意を得ること、合成した音声であることを明示することが大切です。</p>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1609.03499",
+      "title": "WaveNet: A Generative Model for Raw Audio",
+      "publisher": "arXiv（Aäron van den Oord ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "speech-recognition",
+      "multimodal-ai",
+      "deepfake",
+      "generative-ai"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

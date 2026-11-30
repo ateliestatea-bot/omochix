@@ -1,0 +1,47 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "parameter",
+  "title": "パラメーター",
+  "reading": "ぱらめーたー",
+  "en": "Parameter",
+  "aliases": [
+    "パラメータ",
+    "モデルパラメーター"
+  ],
+  "category": "basics",
+  "level": "intermediate",
+  "summary": "パラメーターとは、AIモデルが学習によって調整する内部の数値（重みやバイアス）のことで、モデルの振る舞いを決めます。",
+  "content_html": "<p>パラメーターは、AIモデルの中にある、学習によって値が決まる数値のことです。GoogleのML用語集では、パラメーターを「モデルが訓練の間に学習する重みとバイアス」と説明しています。訓練では、予測と正解のずれが小さくなるように、これらの値が少しずつ調整されます。</p><h2>パラメーターの数</h2><p>大規模言語モデル（LLM）の説明では、パラメーターの数がモデルの規模を示す目安としてよく使われます。たとえば、2020年の論文「Language Models are Few-Shot Learners」は、1,750億個のパラメーターを持つ言語モデルGPT-3を訓練し、モデルを大きくすることで、少ない例示からタスクをこなす能力が大きく向上したと報告しています。</p><h2>ハイパーパラメーターとの違い</h2><p>名前が似ている「ハイパーパラメーター」は、モデルが学習する値ではなく、人や調整の仕組みが訓練の前に決める設定値です。学習率（1回の更新でどれだけ値を動かすか）が代表例です。</p><h2>よくある誤解</h2><p>パラメーターが多いほど、どんな用途でも性能が高いとは限りません。学習に使ったデータの質や量、訓練の方法、用途との相性によって結果は変わります。また、パラメーター数が公開されていないモデルもあります。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "title": "Machine Learning Glossary: ML Fundamentals",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.14165",
+      "title": "Language Models are Few-Shot Learners",
+      "publisher": "arXiv（Tom B. Brown ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "ai-model",
+      "large-language-model",
+      "fine-tuning",
+      "training-data",
+      "inference"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

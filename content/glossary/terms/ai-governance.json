@@ -1,0 +1,54 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "ai-governance",
+  "title": "AIガバナンス",
+  "reading": "えーあいがばなんす",
+  "en": "AI Governance",
+  "aliases": [
+    "AIリスク管理",
+    "AIリスクマネジメント"
+  ],
+  "category": "business",
+  "level": "intermediate",
+  "summary": "AIガバナンスとは、組織がAIを安全かつ信頼できる形で開発・利用するために、リスクを管理し、責任を明確にする仕組みや取り組みのことです。",
+  "content_html": "<p>AIガバナンスは、企業や団体がAIを開発・提供・利用するときに、リスクを管理し、責任の所在をはっきりさせ、信頼できる形で使い続けるための仕組みや取り組みです。社内のルールづくり、リスクの評価、運用の監視、問題が起きたときの対応体制などが含まれます。</p><h2>国際的な考え方</h2><ul><li><strong>OECDのAI原則</strong>：AI原則の一つ「アカウンタビリティ（説明責任）」は、AIに関わる者は、それぞれの役割や状況に応じて、AIシステムが適切に機能していること、そしてAI原則を守ることに責任を持つべきだとしています。</li><li><strong>NISTのAIリスクマネジメントフレームワーク（AI RMF）</strong>：米国のNISTが2023年1月26日に公開した枠組みです。AIに関わる個人、組織、社会へのリスクをより良く管理するためのもので、任意で使うことを想定しています。AIの製品やサービスの設計、開発、利用、評価に、信頼性への配慮を取り入れやすくすることを目的としています。</li></ul><h2>日本の指針</h2><p>日本では、経済産業省が「AI事業者ガイドライン」を公表し、版を重ねて改訂しています。自社のルールを作るときは、最新の版を確認しましょう。</p><h2>取り組みの例</h2><ul><li>AIの利用目的と、使ってよいデータ・使ってはいけないデータを決める</li><li>重要な判断にAIを使う場面では、人が確認する手順を決める</li><li>AIの利用状況を記録し、定期的に見直す</li></ul>",
+  "sources": [
+    {
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "title": "AI Risk Management Framework",
+      "publisher": "NIST",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://oecd.ai/en/dashboards/ai-principles/P9",
+      "title": "Accountability (OECD AI Principle)",
+      "publisher": "OECD.AI",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20240419_report.html",
+      "title": "AI事業者ガイドライン",
+      "publisher": "経済産業省",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "ai-bias",
+      "human-in-the-loop",
+      "ai-literacy",
+      "eu-ai-act",
+      "digital-transformation"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

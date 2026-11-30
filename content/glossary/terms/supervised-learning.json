@@ -1,0 +1,38 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "supervised-learning",
+  "title": "教師あり学習",
+  "reading": "きょうしありがくしゅう",
+  "en": "Supervised Learning",
+  "aliases": [
+    "教師付き学習"
+  ],
+  "category": "machine-learning",
+  "level": "beginner",
+  "summary": "教師あり学習とは、入力と正解（ラベル）を組にしたデータでモデルを訓練し、新しい入力の答えを予測できるようにする学習方法です。",
+  "content_html": "<p>教師あり学習は、入力データと、その正解（ラベル）を組にした例を大量に使ってモデルを訓練する方法です。GoogleのML用語集は、教師あり学習を「特徴とそれに対応するラベルからモデルを訓練すること」と説明し、問題とその答えを繰り返し学んだ生徒が、同じ分野の初めて見る問題にも答えられるようになる様子にたとえています。</p><h2>代表的な使い道</h2><ul><li><strong>分類</strong>：メールが迷惑メールかどうか、画像に写っているのは何か、などを判定します。</li><li><strong>回帰</strong>：住宅の価格や来月の需要など、数値を予測します。</li></ul><h2>教師なし学習との違い</h2><p>教師なし学習は、ラベルのないデータから、似たもの同士のまとまりなどのパターンを見つける方法です。正解を用意する手間はかかりませんが、何を予測するかを直接教えることはできません。</p><h2>注意点</h2><p>教師あり学習の結果は、ラベルの質に大きく左右されます。ラベルの付け方がぶれていたり、偏っていたりすると、モデルもその誤りや偏りを学んでしまいます。また、ラベル付けには人手と時間がかかることが多い点も、実務での課題です。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "title": "Machine Learning Glossary: ML Fundamentals",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "machine-learning",
+      "training-data",
+      "overfitting",
+      "fine-tuning"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

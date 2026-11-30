@@ -1,0 +1,40 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "text-to-image",
+  "title": "画像生成AI",
+  "reading": "がぞうせいせいえーあい",
+  "en": "Text-to-Image Generation",
+  "aliases": [
+    "テキストから画像生成",
+    "画像生成モデル"
+  ],
+  "category": "multimodal",
+  "level": "beginner",
+  "summary": "画像生成AIとは、文章で書いた指示（プロンプト）などをもとに、新しい画像を作り出す生成AIのことです。",
+  "content_html": "<p>画像生成AIは、「夕焼けの海辺を走る犬の水彩画」のような文章の指示から、新しい画像を作り出す生成AIです。英語ではtext-to-image（テキストから画像へ）とも呼ばれます。</p><h2>仕組みの例</h2><p>2022年の論文「Hierarchical Text-Conditional Image Generation with CLIP Latents」は、2段階の方式を提案しています。まず、文章の説明から画像の特徴を表すデータ（埋め込み）を作り、次に、その特徴にもとづいて画像を生成します。画像を生成する部分には拡散モデルが使われています。同じ論文は、画像の意味や作風を保ったまま細部を変えたバリエーションを作れることも示しています。</p><h2>できることの例</h2><ul><li>企画やデザインのラフ案、イメージ画像の作成</li><li>資料やSNS投稿用の挿絵の作成</li><li>既存の画像をもとにしたバリエーションの作成や、一部の描き直し</li></ul><h2>注意点</h2><ul><li><strong>権利</strong>：生成した画像が既存の作品に似てしまうことがあります。商用で使う前に、利用規約と権利関係を確認しましょう。</li><li><strong>誤解を招く画像</strong>：実在の人物や出来事に見える画像は、ディープフェイクとして悪用されるおそれがあります。</li><li><strong>文字や細部</strong>：画像の中の文字や手指などの細部が崩れることがあります。</li></ul>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2204.06125",
+      "title": "Hierarchical Text-Conditional Image Generation with CLIP Latents",
+      "publisher": "arXiv（Aditya Ramesh ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "diffusion-model",
+      "generative-ai",
+      "prompt",
+      "deepfake",
+      "ai-copyright"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

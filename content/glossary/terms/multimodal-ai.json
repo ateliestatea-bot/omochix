@@ -1,0 +1,47 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "multimodal-ai",
+  "title": "マルチモーダルAI",
+  "reading": "まるちもーだるえーあい",
+  "en": "Multimodal AI",
+  "aliases": [
+    "マルチモーダルモデル"
+  ],
+  "category": "multimodal",
+  "level": "beginner",
+  "summary": "マルチモーダルAIとは、文章・画像・音声など、種類の異なる複数のデータを入力や出力として扱えるAIのことです。",
+  "content_html": "<p>マルチモーダルAIは、文章、画像、音声、動画など、複数の種類（モダリティ）のデータを扱えるAIです。GoogleのML用語集は、マルチモーダルモデルを「入力、出力、またはその両方に、2つ以上のモダリティを含むモデル」と説明しています。たとえば、画像とその説明文を受け取り、説明文が画像に合っているかどうかを数値で返すモデルは、入力がマルチモーダルなモデルです。</p><h2>代表的な例</h2><p>2023年に公開されたGPT-4の技術報告書は、GPT-4を「画像と文章の入力を受け取り、文章を出力できる、大規模なマルチモーダルモデル」と説明しています。このように、写真を見せて内容を説明させたり、図表を読み取らせたりできるモデルが増えています。</p><h2>できることの例</h2><ul><li>写真や画面のスクリーンショットについて質問する</li><li>手書きのメモや図表から文字や数値を読み取る</li><li>音声で話しかけて、音声や文章で答えを受け取る</li><li>文章の指示から画像や動画を作る</li></ul><h2>注意点</h2><p>画像や音声の読み取りにも誤りは起こります。細かい文字や数値、専門的な図は、元の資料で確かめましょう。また、人物の写った画像などを扱うときは、プライバシーや権利への配慮が必要です。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary",
+      "title": "Machine Learning Glossary",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://arxiv.org/abs/2303.08774",
+      "title": "GPT-4 Technical Report",
+      "publisher": "arXiv（OpenAI）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "generative-ai",
+      "text-to-image",
+      "speech-recognition",
+      "text-to-speech",
+      "foundation-model",
+      "diffusion-model"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

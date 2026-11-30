@@ -1,0 +1,38 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "multi-agent-system",
+  "title": "マルチエージェント",
+  "reading": "まるちえーじぇんと",
+  "en": "Multi-Agent System",
+  "aliases": [
+    "マルチエージェントシステム"
+  ],
+  "category": "agents",
+  "level": "advanced",
+  "summary": "マルチエージェントとは、役割の異なる複数のAIエージェントが、やりとりや分担をしながら一つの作業を進める仕組みのことです。",
+  "content_html": "<p>マルチエージェントは、複数のAIエージェントを組み合わせ、互いにやりとりさせながら作業を進める仕組みです。たとえば「調べる役」「書く役」「確認する役」のように役割を分け、それぞれの結果を受け渡して最終的な成果物を作ります。</p><h2>研究での例</h2><p>2023年に発表された論文「AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation」は、互いに会話できる複数のエージェントでLLMアプリケーションを作るための、オープンソースのフレームワークを提案しています。</p><p>論文によると、エージェントは大規模言語モデル、人の入力、ツールを組み合わせて動かすことができ、エージェント同士のやりとりの進め方は、自然な言葉とプログラムのコードの両方で決められます。数学、コーディング、質問応答など、さまざまな分野の応用例で有効性を示したとしています。</p><h2>単一のエージェントとの違い</h2><ul><li><strong>役割の分担</strong>：それぞれのエージェントに専門の役割や指示を与えられます。</li><li><strong>相互チェック</strong>：あるエージェントの出力を、別のエージェントが確認する構成にできます。</li><li><strong>人の参加</strong>：途中で人が判断を加える構成にもできます。</li></ul><h2>注意点</h2><p>エージェントが増えるほど、やりとりの回数や処理時間、費用が増え、どこで誤りが起きたのかも追いにくくなります。単純な方法で足りる作業に、無理に使う必要はありません。</p>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2308.08155",
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "publisher": "arXiv（Qingyun Wu ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "ai-agent",
+      "react-prompting",
+      "function-calling",
+      "human-in-the-loop"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

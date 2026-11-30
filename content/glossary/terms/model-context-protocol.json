@@ -1,0 +1,43 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "model-context-protocol",
+  "title": "MCP（Model Context Protocol）",
+  "reading": "えむしーぴー",
+  "en": "Model Context Protocol",
+  "aliases": [],
+  "category": "agents",
+  "level": "intermediate",
+  "summary": "MCPとは、AIを使うアプリと、外部のデータやツールをつなぐための共通の手順（オープンなプロトコル）のことです。",
+  "content_html": "<p>MCP（Model Context Protocol）は、大規模言語モデルを使うアプリケーションと、外部のデータソースやツールをつなぐためのオープンなプロトコルです。Anthropicが2024年11月にオープンソースとして公開しました。接続の方法を共通にすることで、サービスごとに個別の仕組みを作らなくても、さまざまなデータやツールをAIから使えるようにすることを目指しています。</p><h2>仕組み</h2><p>仕様では、接続を始めるAIアプリケーションを「ホスト」、ホストの中で接続を受け持つ部分を「クライアント」、データや機能を提供する側を「サーバー」と呼びます。やり取りにはJSON-RPC 2.0という形式のメッセージが使われます。サーバーが提供する機能には、参照用のデータ（Resources）、定型の指示文（Prompts）、モデルが実行できる機能（Tools）があります。</p><h2>実務での使われ方</h2><p>社内の文書や業務システム、開発用のツールなどをMCPのサーバーとして用意しておくと、対応したAIアプリからそれらを呼び出せます。モデルが実行できる機能（Tools）を共通の形で扱えるため、AIが複数の道具を使って作業を進める仕組みとも組み合わせやすい設計になっています。</p><h2>注意点</h2><p>仕様は、利用者の同意と管理、データのプライバシー、ツールを使う前の明示的な同意などを原則として挙げていますが、プロトコル自体がそれを強制できるわけではないとしています。そのため、使う側のアプリが同意の確認や権限の管理を正しく実装する必要があります。信頼できないサーバーをつなぐと、情報の漏えいや意図しない操作につながるおそれがあるため、接続先を慎重に選ぶことが大切です。</p>",
+  "sources": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "title": "Specification（2026-07-28 版）",
+      "publisher": "Model Context Protocol",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "title": "Introducing the Model Context Protocol",
+      "publisher": "Anthropic",
+      "kind": "official",
+      "checked_on": "2026-11-23"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 90,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "prompt-injection",
+      "rag",
+      "function-calling",
+      "ai-agent"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "ai-bias",
+  "title": "AIのバイアス",
+  "reading": "えーあいのばいあす",
+  "en": "AI Bias",
+  "aliases": [
+    "アルゴリズムバイアス",
+    "AIの偏り"
+  ],
+  "category": "safety-law",
+  "level": "beginner",
+  "summary": "AIのバイアスとは、データや設計、使い方などに由来する偏りによって、AIの出力が特定の人や集団に不公平な結果をもたらすことです。",
+  "content_html": "<p>AIのバイアスは、AIの出力に偏りが生じ、特定の人や集団にとって不公平な結果になることを指します。採用の選考、融資の審査、顔認識など、人の生活に関わる判断にAIが使われるようになり、重要な課題として扱われています。</p><h2>NISTの指摘</h2><p>米国のNISTは、2022年3月に公開した文書「Towards a Standard for Identifying and Managing Bias in Artificial Intelligence（NIST SP 1270）」で、AIのバイアスの見つけ方と管理の考え方をまとめています。</p><p>文書の概要は、人に関するあいまいな概念や行動がデータとして数値化され、人の生活に関わる分類や推薦、判断に使われていることに触れたうえで、バイアスは技術の工程のいたるところに存在し、意図の有無にかかわらず有害な影響につながりうると述べています。そうした結果は、たとえ意図しないものでも、AIへの社会の信頼を損なうとしています。</p><h2>偏りが生まれるところ</h2><ul><li><strong>データ</strong>：学習データに特定の集団が少ない、過去の不公平がデータに残っている、など</li><li><strong>設計</strong>：何を予測の目標にするか、どの情報を使うかの選び方</li><li><strong>使い方</strong>：想定と違う場面や対象にAIを使うこと</li></ul><h2>対策の考え方</h2><p>データの偏りを確かめる、集団ごとに結果を比べて評価する、判断の理由を説明できるようにする、影響の大きい判断には人が関わる、といった取り組みを、開発から運用まで続けることが大切です。</p>",
+  "sources": [
+    {
+      "url": "https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence",
+      "title": "Towards a Standard for Identifying and Managing Bias in Artificial Intelligence (NIST SP 1270)",
+      "publisher": "NIST",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "training-data",
+      "ai-governance",
+      "human-in-the-loop",
+      "benchmark"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "system-prompt",
+  "title": "システムプロンプト",
+  "reading": "しすてむぷろんぷと",
+  "en": "System Prompt",
+  "aliases": [
+    "システムメッセージ"
+  ],
+  "category": "prompting",
+  "level": "intermediate",
+  "summary": "システムプロンプトとは、利用者の入力とは別に、AIの役割や振る舞い、守るべき条件をあらかじめ指定しておくための指示のことです。",
+  "content_html": "<p>システムプロンプトは、会話の前提としてAIに与えておく指示です。利用者が毎回入力するメッセージとは別に、AIの役割、口調、守るべきルール、回答の形式などを決めておくために使われます。開発者向けのAPIでは、利用者のメッセージとは別の欄や役割（ロール）として渡す形が一般的です。</p><h2>何に使うのか</h2><ul><li><strong>役割の設定</strong>：Anthropicの公式ドキュメントは、システムプロンプトで役割を与えると、モデルの振る舞いと口調がその用途に合わせて定まり、1文だけでも違いが出ると説明しています。</li><li><strong>ルールの指定</strong>：答えてよい範囲や、前置きを省くなどの書き方を指定します。</li><li><strong>出力形式の統一</strong>：箇条書きや決まった見出しなど、毎回同じ形で返してほしいときに使います。</li></ul><h2>例</h2><p>社内のヘルプデスク用のチャットであれば、「あなたは社内のITヘルプデスクの担当者です。社内規程に沿って、手順を番号つきで簡潔に答えてください」といった内容をシステムプロンプトに入れておく使い方があります。</p><h2>注意点</h2><p>システムプロンプトは強い影響力を持ちますが、どんな入力に対しても必ず守られるとは限りません。悪意のある入力でルールを破らせようとする攻撃（プロンプトインジェクション）もあるため、重要な制限は、システムプロンプトだけに頼らず、仕組みの側でも設けることが大切です。</p>",
+  "sources": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "title": "Prompting best practices",
+      "publisher": "Anthropic（Claude Platform Docs）",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "prompt",
+      "prompt-engineering",
+      "prompt-injection",
+      "context-window"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

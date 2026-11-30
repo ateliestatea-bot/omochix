@@ -1,0 +1,46 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "benchmark",
+  "title": "ベンチマーク",
+  "reading": "べんちまーく",
+  "en": "Benchmark",
+  "aliases": [
+    "評価ベンチマーク",
+    "ベンチマークテスト"
+  ],
+  "category": "data-evaluation",
+  "level": "intermediate",
+  "summary": "ベンチマークとは、AIモデルの性能を比べるために、共通の問題と採点方法で評価する仕組みや、そのためのデータセットのことです。",
+  "content_html": "<p>AIの分野でのベンチマークは、同じ問題集と同じ採点方法を使って、モデルの性能を比べるための評価の仕組みです。新しいモデルの発表では、どのベンチマークで何点だったかがよく示されます。</p><h2>代表的な例</h2><ul><li><strong>MMLU</strong>：2020年の論文「Measuring Massive Multitask Language Understanding」で提案されたテストです。初等数学、米国の歴史、コンピューターサイエンス、法律など57の分野の問題で、モデルの幅広い知識と問題解決の力を測ります。</li><li><strong>HELM</strong>：2022年の論文「Holistic Evaluation of Language Models」は、言語モデルを多面的に評価する枠組みを提案しました。正確さだけでなく、確信度の適切さ（較正）、頑健さ、公平性、偏り、有害性、効率の7つの指標で評価することを特徴としています。</li></ul><h2>ベンチマークを見るときの注意点</h2><ul><li><strong>一部の能力しか測れない</strong>：HELMの論文も、正確さ以外の指標を見落とさないことの大切さを強調しています。</li><li><strong>自社の用途とは違う</strong>：ベンチマークの点数が高くても、自社の業務でうまく動くとは限りません。実際のデータで試すことが大切です。</li><li><strong>条件をそろえる</strong>：プロンプトの書き方や試行の条件によって、点数は変わります。比べるときは条件をそろえる必要があります。</li></ul>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2009.03300",
+      "title": "Measuring Massive Multitask Language Understanding",
+      "publisher": "arXiv（Dan Hendrycks ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://arxiv.org/abs/2211.09110",
+      "title": "Holistic Evaluation of Language Models",
+      "publisher": "arXiv（Percy Liang ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "large-language-model",
+      "overfitting",
+      "ai-bias",
+      "chain-of-thought"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

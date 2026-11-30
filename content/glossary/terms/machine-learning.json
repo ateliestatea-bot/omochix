@@ -1,0 +1,41 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "machine-learning",
+  "title": "機械学習",
+  "reading": "きかいがくしゅう",
+  "en": "Machine Learning",
+  "aliases": [
+    "ML"
+  ],
+  "category": "machine-learning",
+  "level": "beginner",
+  "summary": "機械学習とは、データからパターンを学んでモデルを作り、そのモデルで新しいデータに対する予測や判断を行う技術のことです。",
+  "content_html": "<p>機械学習は、人がすべての規則を書くのではなく、データからパターンを学ばせて予測や判断を行わせる技術です。GoogleのML用語集では、機械学習を「入力データからモデルを訓練するプログラムやシステム」と説明し、訓練したモデルは、訓練に使ったデータと同じ分布から来る新しいデータに対して役に立つ予測ができる、としています。</p><h2>主な学習の種類</h2><ul><li><strong>教師あり学習</strong>：正解（ラベル）のついたデータから、入力と正解の対応を学びます。</li><li><strong>教師なし学習</strong>：ラベルのないデータから、まとまりや傾向などのパターンを見つけます。</li><li><strong>強化学習</strong>：試行と、その結果に応じた報酬をもとに、よい行動を学びます。</li></ul><h2>ルールベースとの違い</h2><p>従来のプログラムでは、「この条件ならこうする」という規則を人が書きます。機械学習では、例となるデータを大量に与え、規則にあたる部分をモデルが学びます。規則を書き尽くすのが難しい画像の判別や文章の理解などで力を発揮します。</p><h2>注意点</h2><p>モデルは学習したデータの傾向をそのまま反映します。学習データとかけ離れたデータには弱く、データの偏りが結果の偏りにつながることもあります。そのため、データの準備と、学習後の評価が欠かせません。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/fundamentals",
+      "title": "Machine Learning Glossary: ML Fundamentals",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "artificial-intelligence",
+      "deep-learning",
+      "supervised-learning",
+      "training-data",
+      "overfitting"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

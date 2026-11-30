@@ -1,0 +1,41 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "function-calling",
+  "title": "Function Calling（関数呼び出し）",
+  "reading": "ふぁんくしょんこーりんぐ",
+  "en": "Function Calling",
+  "aliases": [
+    "ツール呼び出し",
+    "Tool Calling"
+  ],
+  "category": "agents",
+  "level": "intermediate",
+  "summary": "Function Callingとは、言語モデルが、あらかじめ定義された関数やツールを呼び出すための指示を、決まった形式で出力する仕組みです。",
+  "content_html": "<p>Function Calling（関数呼び出し）は、言語モデルが、アプリケーション側で用意した関数やツールを「呼び出したい」と判断したときに、その関数名と引数を決まった形式で返す仕組みです。OpenAIの公式ドキュメントは、Function Callingを「ツール呼び出し（tool calling）」とも呼ばれるものとし、モデルが外部のシステムとやりとりし、学習データの外にあるデータを使えるようにする方法だと説明しています。</p><h2>流れの例</h2><ol><li>アプリが、使える関数（たとえば天気を調べる関数）の名前と引数の形をモデルに伝えます。</li><li>利用者が「パリの天気は？」と質問すると、モデルは文章で答える代わりに、「天気の関数を、場所＝パリで呼んでほしい」という形式の応答を返します。</li><li>アプリが実際に関数を実行し、その結果をモデルに返します。</li><li>モデルが結果をもとに、利用者への回答文を作ります。</li></ol><h2>大事なポイント</h2><p>モデル自身が関数を実行するわけではありません。実行するのはアプリケーションの側です。そのため、どの操作を許すか、引数の内容をどう確かめるかは、アプリケーションの側で決めて管理します。</p><h2>MCPとの違い</h2><p>Function Callingは、モデルとアプリのあいだでツールを呼び出す仕組みです。MCP（Model Context Protocol）は、AIアプリケーションと外部のツールやデータをつなぐ方法を、共通の約束事として標準化したプロトコルです。</p>",
+  "sources": [
+    {
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "title": "Function calling",
+      "publisher": "OpenAI（API docs）",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "ai-agent",
+      "model-context-protocol",
+      "api",
+      "react-prompting",
+      "rate-limit",
+      "multi-agent-system"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

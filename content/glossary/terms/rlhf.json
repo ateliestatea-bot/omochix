@@ -1,0 +1,38 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "rlhf",
+  "title": "RLHF（人間のフィードバックによる強化学習）",
+  "reading": "あーるえるえいちえふ",
+  "en": "Reinforcement Learning from Human Feedback",
+  "aliases": [
+    "人間のフィードバックによる強化学習"
+  ],
+  "category": "data-evaluation",
+  "level": "advanced",
+  "summary": "RLHFとは、人が出力を比べて評価した結果をもとに強化学習を行い、言語モデルを人の意図に沿った応答をするように調整する方法です。",
+  "content_html": "<p>RLHF（Reinforcement Learning from Human Feedback、人間のフィードバックによる強化学習）は、人の評価を手がかりに、言語モデルを人の意図に沿うよう調整する方法です。対話型の生成AIを、指示に従いやすく、役に立つ応答をするように仕上げる段階で使われてきました。</p><h2>なぜ必要なのか</h2><p>2022年の論文「Training language models to follow instructions with human feedback」（InstructGPT）は、言語モデルを大きくするだけでは、利用者の意図に沿う出力をするようにはならないと指摘しています。大規模なモデルでも、事実と異なる内容、有害な内容、役に立たない内容を出力することがあり、論文はこれを「利用者とアラインしていない」状態だと表現しています。</p><h2>論文で示された手順</h2><ol><li>人が書いた、望ましい応答の手本のデータで、モデルを教師あり学習によりファインチューニングします。</li><li>同じ質問に対するモデルの複数の出力を、人が良い順に並べたデータを集めます。</li><li>その順位のデータをもとに、人のフィードバックによる強化学習で、モデルをさらに調整します。</li></ol><h2>論文で報告された結果</h2><p>人による評価では、13億パラメーターのInstructGPTの出力が、100倍以上大きい1,750億パラメーターのGPT-3の出力よりも好まれたと報告しています。また、事実に沿う度合いが高まり、有害な出力が減ったとしています。一方で、InstructGPTもまだ単純な誤りをすることがあると述べています。</p><h2>注意点</h2><p>評価する人の判断の偏りや基準のぶれは、そのままモデルに反映されるおそれがあります。</p>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2203.02155",
+      "title": "Training language models to follow instructions with human feedback",
+      "publisher": "arXiv（Long Ouyang ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "fine-tuning",
+      "large-language-model",
+      "training-data",
+      "ai-bias"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

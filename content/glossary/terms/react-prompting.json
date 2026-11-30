@@ -1,0 +1,40 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "react-prompting",
+  "title": "ReAct（推論と行動）",
+  "reading": "りあくと",
+  "en": "ReAct",
+  "aliases": [
+    "ReActプロンプト",
+    "Reasoning and Acting"
+  ],
+  "category": "agents",
+  "level": "advanced",
+  "summary": "ReActとは、言語モデルに「考える」ことと「行動する」ことを交互に行わせ、外部の情報を集めながら課題を解かせる手法です。",
+  "content_html": "<p>ReAct（Reasoning and Acting）は、大規模言語モデルに、考え（推論）と行動を交互に出力させる手法です。2022年の論文「ReAct: Synergizing Reasoning and Acting in Language Models」で提案されました。AIエージェントの基本的な考え方の一つとして知られています。</p><h2>どんな手法か</h2><p>論文によると、それまで言語モデルの「推論」（Chain-of-Thoughtなど）と「行動」（行動計画の生成など）は、別々のテーマとして研究されてきました。ReActでは、推論の過程と具体的な行動を交互に生成させます。推論は行動の計画を立てたり、見直したり、想定外の事態に対応したりするのに役立ち、行動は知識ベースなど外部の情報源から追加の情報を集めるのに役立つ、と説明しています。</p><h2>論文で示されたこと</h2><p>質問応答や事実確認の課題では、簡単なWikipediaのAPIとやりとりすることで、Chain-of-Thoughtだけの場合に起こりやすい、事実と異なる内容の生成（ハルシネーション）や誤りの連鎖を抑えられたと報告しています。また、推論の過程が残るため、人が見て理解しやすい点も挙げています。</p><h2>流れのイメージ</h2><ol><li>考える：「まず〇〇について調べる必要がある」</li><li>行動する：検索ツールを呼び出す</li><li>観察する：検索結果を受け取る</li><li>これを繰り返し、答えがそろったら回答する</li></ol>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2210.03629",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "publisher": "arXiv（Shunyu Yao ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "ai-agent",
+      "chain-of-thought",
+      "function-calling",
+      "hallucination",
+      "multi-agent-system"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

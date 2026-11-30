@@ -1,0 +1,37 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "prompt-injection",
+  "title": "プロンプトインジェクション",
+  "reading": "ぷろんぷといんじぇくしょん",
+  "en": "Prompt Injection",
+  "aliases": [],
+  "category": "safety-law",
+  "level": "intermediate",
+  "summary": "プロンプトインジェクションとは、AIへの入力に指示をまぎれ込ませ、AIの動作や出力を意図しない形に変えてしまう攻撃や現象です。",
+  "content_html": "<p>プロンプトインジェクションは、大規模言語モデル（LLM）への入力によって、モデルの動作や出力が開発者や利用者の意図しない形に変わってしまうことを指します。セキュリティの専門団体OWASPがまとめた「LLMアプリケーションのTop 10（2025年版）」では、1番目のリスクとして挙げられています。</p><h2>直接型と間接型</h2><p>利用者が入力した文章そのものがモデルの振る舞いを変えるものを直接型、Webページやファイルなど、モデルが読み込んだ外部のコンテンツに含まれた指示が振る舞いを変えるものを間接型と呼びます。間接型では、利用者本人に悪意がなくても、読み込ませた資料の中に隠れた指示によって被害が起こりえます。人の目には見えない形の入力でも、モデルが読み取れば影響を受けることがあります。</p><h2>ジェイルブレイクとの関係</h2><p>OWASPは、モデルに安全のための決まりを無視させるジェイルブレイクを、プロンプトインジェクションの一種と位置づけています。2つの言葉は同じ意味で使われることもあります。</p><h2>対策</h2><p>確実に防ぐ方法はまだはっきりしていないとされ、RAGやファインチューニングだけでも完全には防げません。OWASPは、モデルの振る舞いを制限する、出力の形式を決めて検証する、入力と出力をフィルタリングする、権限を必要最小限にする、危険度の高い操作には人の承認を求める、外部のコンテンツを区別して扱う、攻撃を想定したテストを行う、といった対策を組み合わせることを挙げています。AIにメール送信や決済などの操作を任せる場合は、特に慎重な設計が必要です。</p>",
+  "sources": [
+    {
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "title": "LLM01:2025 Prompt Injection",
+      "publisher": "OWASP Gen AI Security Project",
+      "kind": "standard",
+      "checked_on": "2026-11-23"
+    }
+  ],
+  "verified_on": "2026-11-23",
+  "review_days": 90,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "rag",
+      "model-context-protocol",
+      "system-prompt",
+      "ai-agent",
+      "prompt"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "large-language-model",
+  "title": "大規模言語モデル（LLM）",
+  "reading": "だいきぼげんごもでる",
+  "en": "Large Language Model",
+  "aliases": [
+    "LLM"
+  ],
+  "category": "llm",
+  "level": "beginner",
+  "summary": "大規模言語モデル（LLM）とは、膨大な文章で学習した非常に多くのパラメーターをもつ言語モデルで、文章の理解や生成を行います。",
+  "content_html": "<p>大規模言語モデル（LLM）は、大量の文章で学習した、規模の大きな言語モデルです。GoogleのML用語集は、LLMを「少なくとも、非常に多くのパラメーターをもつ言語モデル」と説明し、もう少しくだけて言えば、GeminiやGPTのようなTransformerベースの言語モデル全般を指す、としています。</p><h2>仕組みのイメージ</h2><p>LLMは、文章を「トークン」という単位に分け、それまでのトークンの並びから次に来るトークンを予測することを繰り返して文章を生成します。2020年に発表されたGPT-3の論文は、1,750億個のパラメーターをもつモデルが、少数の例を示すだけで翻訳や質問応答などの課題をこなせることを示しました。</p><h2>できること</h2><ul><li>質問への回答、文章の要約・翻訳・言い換え</li><li>メールや企画書などの下書き</li><li>プログラムのコードの作成や説明</li></ul><h2>注意点</h2><p>LLMは、事実と異なる内容をもっともらしく生成することがあります（ハルシネーション）。また、学習した時点より新しい情報は、外部の情報を検索して渡す仕組み（RAGなど）が無い限り知りません。重要な内容は、出典で確かめることが大切です。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/generative",
+      "title": "Machine Learning Glossary: Generative AI",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.14165",
+      "title": "Language Models are Few-Shot Learners",
+      "publisher": "arXiv（Tom B. Brown ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "generative-ai",
+      "transformer",
+      "token",
+      "hallucination",
+      "foundation-model",
+      "rag",
+      "rlhf",
+      "inference"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "artificial-intelligence",
+  "title": "人工知能（AI）",
+  "reading": "じんこうちのう",
+  "en": "Artificial Intelligence",
+  "aliases": [
+    "AI",
+    "AIシステム"
+  ],
+  "category": "basics",
+  "level": "beginner",
+  "summary": "人工知能（AI）とは、入力された情報から、予測・コンテンツ・推奨・判断などの出力を生み出すように作られたシステムのことです。",
+  "content_html": "<p>人工知能（AI）は、人が与えた目的に沿って、受け取った情報から予測や文章、画像、おすすめ、判断などを出力するシステムを指す言葉です。国際機関のOECDは、AIの原則（2019年採択、2024年5月改訂）の中で、AIシステムを「明示的または暗黙的な目的のために、受け取った入力から、予測・コンテンツ・推奨・判断などの出力をどう生み出すかを推論する、機械ベースのシステム」と定義しています。</p><h2>この定義のポイント</h2><ul><li><strong>入力から出力を導く</strong>：決められた手順をそのまま実行するだけでなく、入力をもとに出力のつくり方を導き出す点が特徴です。</li><li><strong>出力の種類が広い</strong>：数値の予測だけでなく、文章や画像などのコンテンツ、商品のおすすめ、判断の提案も含まれます。</li><li><strong>自律性に幅がある</strong>：OECDは、AIシステムごとに、導入後の自律性や適応性の程度が異なると説明しています。</li></ul><h2>身近な例</h2><p>迷惑メールの振り分け、写真に写っている物の判別、文章の翻訳、チャット形式で質問に答える生成AIなどは、どれもAIの一例です。</p><h2>よくある誤解</h2><p>「AI」は特定の製品名ではなく、広い分野や仕組みの総称です。現在よく話題になる生成AIや大規模言語モデルは、AIの中の一分野にあたります。また、AIの出力はいつも正しいとは限りません。重要な判断に使うときは、人が根拠を確かめる必要があります。</p>",
+  "sources": [
+    {
+      "url": "https://oecd.ai/en/ai-principles",
+      "title": "AI Principles Overview",
+      "publisher": "OECD.AI",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "machine-learning",
+      "generative-ai",
+      "ai-model",
+      "large-language-model"
+    ],
+    "tools": [],
+    "learn_pages": [
+      "learn/basics"
+    ],
+    "practice": [],
+    "industries": []
+  }
+}

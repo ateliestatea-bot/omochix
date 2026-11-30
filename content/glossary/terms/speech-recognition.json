@@ -1,0 +1,40 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "speech-recognition",
+  "title": "音声認識",
+  "reading": "おんせいにんしき",
+  "en": "Speech Recognition",
+  "aliases": [
+    "自動音声認識",
+    "ASR",
+    "文字起こし"
+  ],
+  "category": "multimodal",
+  "level": "beginner",
+  "summary": "音声認識とは、人の話し声をAIが聞き取り、文字（テキスト）に変換する技術のことで、文字起こしなどに使われます。",
+  "content_html": "<p>音声認識は、人が話した音声を文字に変換する技術です。会議の文字起こし、動画の字幕づけ、スマートフォンの音声入力などで使われています。英語ではAutomatic Speech Recognition（ASR）とも呼ばれます。</p><h2>大規模な学習による進歩</h2><p>2022年の論文「Robust Speech Recognition via Large-Scale Weak Supervision」（OpenAIのWhisper）は、インターネット上の音声とその文字起こしを大量に使って学習した音声認識モデルを報告しています。68万時間分の多言語・複数タスクのデータで学習したモデルは、個別の調整（ファインチューニング）をしなくても標準的な評価で良い結果を示し、正確さや頑健さが人間に近づいた、と述べています。</p><h2>活用の例</h2><ul><li>会議や取材の録音を文字にして、議事録や記事の下書きにする</li><li>動画に字幕をつけ、音を出せない場面でも内容を伝える</li><li>話した言葉で検索や入力を行う</li></ul><h2>注意点</h2><ul><li>専門用語、固有名詞、方言、雑音の多い環境では誤りが増えやすくなります。</li><li>録音には個人の声や発言内容が含まれるため、本人への説明や、データの保存先・保存期間の管理が必要です。</li><li>重要な記録は、人が確認・修正してから使いましょう。</li></ul>",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2212.04356",
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "publisher": "arXiv（Alec Radford ほか）",
+      "kind": "paper",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "text-to-speech",
+      "multimodal-ai",
+      "deep-learning",
+      "training-data"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}

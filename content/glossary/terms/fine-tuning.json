@@ -1,0 +1,40 @@
+{
+  "schema": "omochix-glossary/1",
+  "slug": "fine-tuning",
+  "title": "ファインチューニング",
+  "reading": "ふぁいんちゅーにんぐ",
+  "en": "Fine-tuning",
+  "aliases": [
+    "微調整",
+    "追加学習"
+  ],
+  "category": "data-evaluation",
+  "level": "intermediate",
+  "summary": "ファインチューニングとは、事前学習済みのモデルに、特定の用途向けのデータで追加の学習を行い、パラメーターを調整することです。",
+  "content_html": "<p>ファインチューニングは、すでに大量のデータで学習（事前学習）を終えたモデルに、特定の用途向けのデータで追加の学習を行い、性能を合わせ込むことです。GoogleのML用語集は、ファインチューニングを「事前学習済みのモデルに対して、特定の用途に合わせてパラメーターを調整するために行う、2回目の、タスクに特化した訓練」と説明しています。</p><h2>流れの例</h2><p>同じ用語集は、大規模言語モデルの学習の流れを次のように例示しています。</p><ol><li><strong>事前学習</strong>：Wikipediaの英語ページすべてのような、膨大で一般的なデータでモデルを学習させます。</li><li><strong>ファインチューニング</strong>：医療の質問に答えるなど、特定の作業ができるよう、事前学習済みのモデルを追加で学習させます。この段階では、その作業に絞った数百〜数千件の例を使うのが一般的だとしています。</li></ol><h2>ほかの方法との使い分け</h2><ul><li><strong>プロンプトの工夫</strong>：モデルを変えずに、指示や例の示し方で出力を調整します。手軽に試せます。</li><li><strong>RAG</strong>：最新の情報や社内の文書を、検索して渡します。情報の更新が多い用途に向いています。</li><li><strong>ファインチューニング</strong>：決まった形式や口調、特定の作業のやり方を、モデルそのものに身につけさせたいときに検討します。</li></ul><h2>注意点</h2><p>学習用のデータの準備と品質管理に手間がかかります。偏ったデータで調整すると、性能が下がったり偏りが強まったりすることもあります。</p>",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary/generative",
+      "title": "Machine Learning Glossary: Generative AI",
+      "publisher": "Google for Developers",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "verified_on": "2026-11-30",
+  "review_days": 180,
+  "ai_assisted": true,
+  "related": {
+    "glossary": [
+      "training-data",
+      "foundation-model",
+      "rag",
+      "prompt-engineering",
+      "rlhf"
+    ],
+    "tools": [],
+    "learn_pages": [],
+    "practice": [],
+    "industries": []
+  }
+}
