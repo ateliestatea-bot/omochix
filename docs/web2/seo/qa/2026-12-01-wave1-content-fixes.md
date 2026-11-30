@@ -30,7 +30,14 @@
 - 基準との比較：変わったのは5語の content_html・sources・verified_on だけ。45語は同一。slug・カテゴリ・題名・別名・要約・関連リンク・review_days の変更0、関連リンクの切れ0
 - 5語の出典：すべて HTTPS、kind は official、checked_on 2026-12-01、verified_on 2026-12-01（checked_on より前ではない）
 - 本文の HTML：p・h2・ul・li・strong だけ。属性もリンクも無い
-- 全50語の出典：86件・URL 55種類（official 35・docs 29・paper 19・standard 3）
+- 全50語の出典：85件・URL 55種類（件数：official 34・docs 29・paper 19・standard 3／URL：official 25・docs 11・paper 16・standard 3）。2026-12-01 訂正、下の「訂正の記録」を参照
+- 訂正の記録（2026-12-01）：
+  - 最初の版（コミット a232dc2）では「86件・official 35」と書いていたが、誤りだった。
+  - HEAD a232dc2 の `content/glossary/terms/*.json` 50語について、`sources[].kind` を2つの方法で数え直した。Python で JSON を読む方法と、`jq -r '.sources[].kind'` で数える方法で、結果は同じだった。合計85件、official 34・docs 29・paper 19・standard 3。外部（ChatGPT）での独立した集計とも一致した。
+  - URL の種類は55で、最初の版の値が正しかった。kind が2つに分かれる URL は無かった。
+  - 参考：基準 65dd8ca では76件・URL 49種類（official 25・docs 29・paper 19・standard 3）。SEO-4 で official が9件増え、URL が6種類増えた。
+  - 誤りの原因：手作業で数えたときに official を1件多く数えたとみられる。原稿の出典そのものには影響しない。
+  - 「主張86件」（Wave 1 で照合した主張の数）は別の指標なので、変えていない。
 - テスト：`tests/glossary/run.php` 710/0、`tests/glossary/theme.php` 149/0
 
 ## 5語のレビュー資料
