@@ -30,7 +30,9 @@
       "token"
     ],
     "tools": [],
-    "learn_pages": [],
+    "learn_pages": [
+      "learn/tutorials/add-ai-api"
+    ],
     "practice": [],
     "industries": []
   }
