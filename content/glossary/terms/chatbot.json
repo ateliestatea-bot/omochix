@@ -4,13 +4,11 @@
   "title": "チャットボット",
   "reading": "ちゃっとぼっと",
   "en": "Chatbot",
-  "aliases": [
-    "会話AI"
-  ],
+  "aliases": [],
   "category": "business",
   "level": "beginner",
   "summary": "チャットボットとは、文字や音声による会話の形で、利用者の質問に自動で応答するプログラムやAIのことです。",
-  "content_html": "<p>チャットボットは、利用者と会話の形でやりとりし、質問に自動で答えるプログラムです。「チャット（会話）」と「ボット（自動で動くプログラム）」を組み合わせた言葉です。企業のWebサイトの問い合わせ窓口や、社内のヘルプデスクなどで使われています。</p><h2>主な種類</h2><ul><li><strong>ルール型</strong>：あらかじめ用意した選択肢やシナリオ、よくある質問と回答の組み合わせに沿って応答します。想定した質問には、用意した回答を返せますが、想定外の質問には弱い傾向があります。</li><li><strong>AI型</strong>：大規模言語モデルなどを使い、自由な文章の質問に、文章を生成して答えます。幅広い質問に対応できる一方で、誤った回答（ハルシネーション）が混ざることがあります。</li></ul><h2>導入するときのポイント</h2><ul><li>社内の資料やFAQを検索して答えさせる仕組み（RAG）を組み合わせると、自社の情報にもとづいた回答をしやすくなります。</li><li>答えられない質問や、重要な手続きは、人の担当者に引き継ぐ流れを用意します。</li><li>利用者が入力した個人情報の扱いを決めておきます。</li></ul><h2>AIであることの表示</h2><p>EUのAI法は、人と直接やりとりするAIシステムについて、状況から明らかな場合などを除き、相手がAIシステムとやりとりしていることを知らせるよう求めています（第50条）。欧州委員会も、チャットボットのようなAIを使うときは、人が機械と対話していることを分かるようにすべきだと説明しています。日本でも、AIが応答していることを利用者に分かりやすく示すことが、信頼につながります。</p>",
+  "content_html": "<p>チャットボットは、文字や音声による会話を通じて、利用者の質問に答えたり、情報を案内したりするソフトウェアです。IBMの解説は、チャットボットを「文字や音声で人とやりとりするソフトウェア」と説明しています。企業では、顧客対応のほか、社員向けの社内情報の案内などにも使われています。</p><h2>代表的な方式</h2><p>すべてのチャットボットがAIを使うわけではありません。IBMの解説は、代表的な方式として次の2つに分けています（AWSの解説は、このほかにキーワードに反応して決まった回答を返す方式も挙げています）。</p><ul><li><strong>ルール型（従来型）</strong>：あらかじめ決めたルールや分岐、用意した回答に沿って応答します。メニューやボタンから質問を選ぶ形式もあります。想定した質問には対応しやすい一方で、用意した回答の範囲を外れる質問には対応しにくいとされています。</li><li><strong>AI型</strong>：自然言語処理や生成AI、大規模言語モデルを使って利用者の意図を読み取り、文章を生成して答えます。幅広い会話に対応できる一方で、不正確な回答（ハルシネーション）を返すことがあります。</li></ul><h2>導入するときのポイント</h2><ul><li>社内の資料やFAQなどの信頼できる情報源を検索して回答に使う仕組み（RAG）を組み合わせると、自社の情報にもとづいた回答をしやすくなります。AWSは、RAGを、大規模言語モデルを自社の用途に合わせる主な手法として説明しています。</li><li>複雑な問い合わせは、人の担当者に引き継げるようにします。</li><li>利用者の個人情報や社内の情報を扱うため、データの保護、アクセスの管理、関係する法令への対応を決めておきます。</li></ul><h2>AIであることの表示</h2><p>EUのAI法は第50条で、人と直接やりとりするAIシステムの提供者に、状況から明らかな場合などを除き、相手がAIシステムとやりとりしていることが伝わるように設計することを求めています。この透明性の規則は、2026年8月2日から適用されています。欧州委員会も、チャットボットのようなAIを使うときは、人が機械と対話していることを分かるようにすべきだと説明しています。</p><p>IBMの解説も、利用者がチャットボットとやりとりしていることを知らせ、期待値をはっきりさせることが、信頼につながるとしています。</p>",
   "sources": [
     {
       "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
@@ -24,6 +22,27 @@
       "title": "Article 50: Transparency obligations for providers and deployers of certain AI systems",
       "publisher": "European Commission（AI Act Service Desk）",
       "kind": "official",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "title": "Timeline for the Implementation of the EU AI Act",
+      "publisher": "European Commission（AI Act Service Desk）",
+      "kind": "official",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://www.ibm.com/think/topics/chatbots",
+      "title": "What Is a Chatbot?",
+      "publisher": "IBM",
+      "kind": "docs",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "url": "https://aws.amazon.com/what-is/chatbot/",
+      "title": "What is a Chatbot? - AI Chatbots Explained",
+      "publisher": "Amazon Web Services",
+      "kind": "docs",
       "checked_on": "2026-11-30"
     }
   ],
