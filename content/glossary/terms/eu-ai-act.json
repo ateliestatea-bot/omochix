@@ -12,31 +12,52 @@
   "category": "safety-law",
   "level": "intermediate",
   "summary": "EU AI法とは、AIをリスクの大きさで4段階に分けて規制する、EUの包括的なAIの法律（規則 (EU) 2024/1689）のことです。",
-  "content_html": "<p>EU AI法（AI Act）は、EU（欧州連合）がAIについて定めた規則です。正式には「規則 (EU) 2024/1689」で、欧州委員会は、世界で初めての包括的なAIの法的枠組みだと説明しています。目的は、信頼できるAIを欧州で育てることとされています。</p><h2>リスクに応じた4つの段階</h2><ul><li><strong>許容できないリスク</strong>：人の安全や暮らし、権利への明らかな脅威とされるAIは禁止されます。有害な操作や欺き、社会的スコアリングなど、9つの行為が禁止されています。</li><li><strong>高リスク</strong>：健康、安全、基本的な権利に深刻なリスクをもたらしうる用途（教育、雇用、重要インフラなど）は、市場に出す前に厳しい義務を満たす必要があります。</li><li><strong>透明性のリスク</strong>：チャットボットのように人と対話するAIでは、相手が機械であることを人に知らせるなど、開示の義務があります。</li><li><strong>最小限またはリスクなし</strong>：迷惑メールのフィルターやゲームなど、多くのAIはこの段階で、AI法による新たなルールはありません。</li></ul><h2>適用の時期</h2><p>欧州委員会によると、AI法は2024年8月1日に発効し、2026年8月2日から適用されています。ただし例外があります。禁止される行為のうち8つとAIリテラシーの義務は2025年2月2日から、汎用AIモデルの義務は2025年8月2日から適用されています。AI法を簡素化する改正（AI Omnibus）で加わった9つ目の禁止行為（同意のない性的な画像などを生成するAI）は、2026年12月2日から適用されます。高リスクのAIの規則は、同じ改正により、教育や雇用などの特定の用途に使うものは2027年12月2日から、規制対象の製品に組み込まれるものは2028年8月2日から適用されます。</p><h2>日本の企業との関係</h2><p>AI法の第2条は、EU域外の事業者であっても、EUの市場でAIシステムを提供する場合や、AIシステムの出力がEU域内で使われる場合などを適用の対象に含めています。そのため、日本の企業にも関係することがあります。条文の解釈や対応は、公式の情報と専門家の助言をもとに判断してください。改正や指針の公表が続いているため、最新の情報を確かめることが大切です。</p>",
+  "content_html": "<p>EU AI法（AI Act）は、EU（欧州連合）がAIについて定めた規則です。正式には「規則 (EU) 2024/1689」で、欧州委員会は、世界で初めての包括的なAIの法的枠組みだと説明しています。目的は、信頼できるAIを欧州で育てることとされています。2026年7月27日には、実施を簡素化する改正規則（規則 (EU) 2026/1744、通称「AI Omnibus」）が発効し、一部の規定と適用日が変わりました。</p><h2>リスクに応じた4つの段階</h2><ul><li><strong>許容できないリスク</strong>：人の安全や暮らし、権利への明らかな脅威とされるAIの使い方は禁止されます。有害な操作や欺き、社会的スコアリングなど8つの行為の禁止は、2025年2月2日から適用されています。AI Omnibusで加わった禁止（本人の同意なく性的な画像などを生成・加工するAIや、児童の性的虐待の素材を生成するAIに関するもの。一定の条件があります）は、2026年12月2日が適用の開始日です。</li><li><strong>高リスク</strong>：健康、安全、基本的な権利に深刻なリスクをもたらしうる用途は高リスクとされ、適用が始まると、市場に出す前に、リスクの管理、データの品質、記録、人による監視などの厳しい義務を満たすことが求められます。これらの主な規則の適用日は、教育、雇用、重要インフラなど附属書IIIの用途が2027年12月2日、玩具やエレベーターなど附属書Iの規制対象の製品に組み込まれるものが2028年8月2日です（2026年12月の時点では、どちらも将来の日付です）。</li><li><strong>透明性のリスク</strong>：チャットボットのように人と対話するAIの提供者には、相手がAIであることが人に伝わるようにするなどの開示の義務があります。第50条の透明性の規則は、2026年8月2日から適用されています。</li><li><strong>最小限またはリスクなし</strong>：迷惑メールのフィルターやゲームなど、多くのAIはこの段階で、AI法による新たなルールはありません。</li></ul><h2>適用の日付</h2><ul><li>2024年8月1日：発効</li><li>2025年2月2日：定義などの一般規定、AIリテラシーの義務、8つの禁止行為</li><li>2025年8月2日：汎用AIモデルの義務、ガバナンスの規則</li><li>2026年8月2日：規則の大部分（第50条の透明性の規則を含む）</li><li>2026年12月2日：AI Omnibusで加わった禁止。あわせて、2026年8月2日より前に市場に出ていた、合成コンテンツを生成するAIシステムの提供者が、生成物に機械で読める印を付ける義務（第50条第2項）に対応する期限</li><li>2027年12月2日：附属書IIIの高リスクAIの規則</li><li>2028年8月2日：附属書Iの製品に組み込まれる高リスクAIの規則</li></ul><p>日付は、欧州委員会の実施タイムラインと、改正後の第113条・第111条第4項にもとづいています。</p><h2>日本の企業との関係</h2><p>AI法の第2条は、EU域外の事業者であっても、EUの市場でAIシステムを提供する場合や、AIシステムの出力がEU域内で使われる場合などを適用の対象に含めています。そのため、日本の企業にも関係することがあります。条文の解釈や対応は、公式の情報と専門家の助言をもとに判断してください。改正や指針の公表が続いているため、最新の情報を確かめることが大切です。</p>",
   "sources": [
     {
       "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
       "title": "AI Act | Shaping Europe’s digital future",
       "publisher": "European Commission",
       "kind": "official",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-01"
+    },
+    {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text of 27 July 2026",
+      "publisher": "EUR-Lex（Publications Office of the European Union）",
+      "kind": "official",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744",
+      "title": "Regulation (EU) 2026/1744 (Digital Omnibus on AI)",
+      "publisher": "EUR-Lex（Publications Office of the European Union）",
+      "kind": "official",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "title": "Timeline for the Implementation of the EU AI Act",
+      "publisher": "European Commission（AI Act Service Desk）",
+      "kind": "official",
+      "checked_on": "2026-12-01"
     },
     {
       "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2",
       "title": "Article 2: Scope",
       "publisher": "European Commission（AI Act Service Desk）",
       "kind": "official",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-01"
     },
     {
       "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4",
       "title": "Article 4: AI literacy",
       "publisher": "European Commission（AI Act Service Desk）",
       "kind": "official",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-01"
     }
   ],
-  "verified_on": "2026-11-30",
+  "verified_on": "2026-12-01",
   "review_days": 90,
   "ai_assisted": true,
   "related": {

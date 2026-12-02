@@ -12,6 +12,12 @@
 - chatbot：出典を5件にして本文を直した（照合の表は `research/2026-11-30-chatbot-sources.md`）。READY_FOR_HUMAN_REVIEW は「人が見てよい状態」で、公開してよいという意味ではない
 - 全50語の出典：76件・URL 49種類（official 25・docs 29・paper 19・standard 3）。上の「50語共通」の節の73件・46種類は、作成時の値
 
+### 2026-12-01 追記（SEO-4）：Wave 1 の5語の修正
+- Wave 1（`human-review-wave1-2026-11-30.md`。出典の取得は 2026-12-01 JST）で NEEDS_REVISION だった5語（eu-ai-act・ai-governance・ai-literacy・deepfake・ai-copyright）の本文と出典を直した
+- 修正後の本文・出典・確認欄は `2026-12-01-wave1-content-fixes.md`、主張ごとの照合は `research/2026-12-01-wave1-content-fixes.md`
+- **下の各語のシートのうち、この5語の「出典」「本文」「AI の所見」の欄は作成時の値**。レビューは新しい資料で行う
+- 人のレビューの完了は **0/50** のまま。□ は空のまま（AI は記入していない）
+
 ## AI の事前確認の範囲（50語共通）
 - 形式：`validate-content.php --release`（today 2026-11-30）で、エラー0・警告0。HTML は p・h2・ul・ol・li・strong だけで、本文内のリンクは0（XSS の経路なし）
 - 出典：73件・URL 46種類が、2026-11-30 にすべて到達できた（curl。経済産業省の1件だけはブラウザで確認）。すべての語に一次情報（docs・official・paper・standard）がある
