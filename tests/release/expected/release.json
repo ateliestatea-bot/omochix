@@ -1,17 +1,17 @@
 {
-  "release": "Theme 1.33.0 (Design Library G12: fictional-brand notices N1-N4, N6, N7, catalog fictionalBrand, usage-terms link shown only once that page is published; every work stays verified-local; publish gate stays closed)",
+  "release": "Theme 1.33.3 (G14 PREVIEW wording and cache: D-9 option B removes the 22 \"自作\" wordings from the catalog so the AI-assisted credit reads consistently; B+1 sends Cache-Control no-cache on the Design Library HTML so a shared cache keeps no copy; publish gate stays closed, every work stays verified-local)",
   "commit": "HEAD",
-  "note": "Independent expectations for tools/release/release.json. Recorded by hand from the 1.33.0 tree (G12, local) against the production 1.32.2 manifest (a1c4dec, sha256 696a2abe...); the gate and the tests compare the real tree and the config against these values, never the config against itself.",
+  "note": "Independent expectations for tools/release/release.json. Recorded by hand from the 1.33.3 tree (G14 PREVIEW D-9 B and B+1, local RC) against the production 1.33.2 manifest (294 files, sha256 3a1b2f77...); the gate and the tests compare the real tree and the config against these values, never the config against itself. 0 added and 3 replaced (catalog.json, inc/design-library.php, style.css).",
   "versions": {
     "core": "1.10.0",
-    "theme": "1.33.0"
+    "theme": "1.33.3"
   },
   "packages": {
     "theme": {
-      "baseline_sha256": "696a2abeffcb357a3f9548cf8550ba9bce6678be67f066a96ec2a85ba7024486",
-      "files": 292,
+      "baseline_sha256": "3a1b2f77fffb01c460fbc590d03b5ee52681aff63790fb5b18e882071ada9da5",
+      "files": 294,
       "add": 0,
-      "replace": 8
+      "replace": 3
     }
   },
   "unchanged": {
@@ -21,28 +21,13 @@
       "baseline_sha256": "2843d2b869b67e7afbb804af99877e34728a4396054a0c3ee8843fab749c0ff9"
     }
   },
-  "steps": 8,
-  "changed_paths_sha256": "eaafb82f399362194a754910c625da3c7a55dd31cc4be0a710e8ac14743945a1",
+  "steps": 3,
+  "changed_paths_sha256": "8e5e537f67dfd3a2a3906a8d35d98dd5a211bf28a3c106bf0e4f7fbbbf455c97",
   "forbidden": {
     "pattern": "#labs|svg-motion|logo-motion#i",
     "allowed": []
   },
-  "order_rules": [
-    {
-      "path": "theme:inc/design-library.php",
-      "after_every": "add",
-      "before_every": "replace",
-      "except": []
-    },
-    {
-      "path": "theme:assets/data/design/catalog.json",
-      "after_every": "replace",
-      "before_every": "add",
-      "except": [
-        "theme:style.css"
-      ]
-    }
-  ],
+  "order_rules": [],
   "switches": [
     "theme:style.css"
   ],
@@ -51,8 +36,8 @@
   ],
   "rollback": {
     "first": "theme:style.css",
-    "last": "theme:inc/design-library.php",
-    "count": 8
+    "last": "theme:assets/data/design/catalog.json",
+    "count": 3
   },
   "core_version_markers": 11
 }

@@ -467,31 +467,59 @@ file_put_contents($leakTheme . '/inc/labs-data/pricing.json.php', "<?php exit; ?
 $realTheme2 = $GLOBALS['THEME']; $GLOBALS['THEME'] = $leakTheme;
 $unapproved = array_values(array_filter($pricing_raw['models'], static fn($m) => 'anthropic' !== $m['provider']));
 $needles = array_unique(array_merge(array_column($unapproved, 'id'), array_column($unapproved, 'label'), ['developers.openai.com', 'aistudio.google.com']));
-foreach (['production' => true, 'staging' => false] as $env => $isProd) {
-    $GLOBALS['env'] = $env;
-    $GLOBALS['user'] = 'admin'; // the strongest case: even an administrator on production gets approved rows only
-    labs_request('token-cost-calculator');
-    $GLOBALS['enqueued'] = ['styles' => [], 'scripts' => [], 'inline' => []];
-    do_action('wp_enqueue_scripts');
-    $cfg = implode('', $GLOBALS['enqueued']['inline']['omochix-labs-shared'] ?? []);
-    $page = render(static function () { get_template_part('template-parts/labs/tool', null, ['tool' => omochix_labs_get_tool('token-cost-calculator')]); });
-    $leaks = array_values(array_filter($needles, static fn($n) => str_contains($cfg, $n) || str_contains($page, $n) || str_contains($cfg, str_replace('.', '\\u002e', $n))));
-    if ($isProd) {
-        check('leak: production page and inline config carry no unapproved model, label or source', [] === $leaks);
-        check('leak: production shows the three approved Anthropic rows', 3 === preg_match_all('/data-labs-model(?:>| checked>)/', $page) && str_contains($cfg, 'claude-opus-5-5') && !str_contains($page, '承認待ち') && !str_contains($page, '保留'));
-        check('leak: production config lists hidden rows only as counts', str_contains($cfg, '"row_held":5') && str_contains($cfg, '"row_pending":5'));
-    } else {
-        check('leak: staging, administrator (review mode) lists every row with its state', [] !== $leaks && 11 === preg_match_all('/data-labs-model(?:>| checked>)/', $page) && str_contains($page, '承認待ち') && str_contains($page, '保留'));
+// The expected counts depend on the rows' date windows (gemini-4-argon's old
+// price ends 2026-11-30, max_age_days is 90 from verified_at 2026-11-04), so
+// every pass pins its date and never reads the clock. On the boundary dates
+// the counts are exact; on far-future dates every row is stale, nothing may be
+// shown and still nothing may leak.
+$leakDates = [
+    '2026-11-30' => ['row_held' => 5, 'row_pending' => 5], // last day of the old argon price: Google 3 current + 2 scheduled
+    '2026-12-01' => ['row_held' => 5, 'row_pending' => 4], // old argon row has ended: dropped, not counted
+    '2027-03-01' => null,
+    '2030-01-01' => null,
+];
+foreach ($leakDates as $leakDay => $expectCounts) {
+    $GLOBALS['today_override'] = $leakDay;
+    try {
+        foreach (['production' => true, 'staging' => false] as $env => $isProd) {
+            $GLOBALS['env'] = $env;
+            $GLOBALS['user'] = 'admin'; // the strongest case: even an administrator on production gets approved rows only
+            labs_request('token-cost-calculator');
+            $GLOBALS['enqueued'] = ['styles' => [], 'scripts' => [], 'inline' => []];
+            do_action('wp_enqueue_scripts');
+            $cfg = implode('', $GLOBALS['enqueued']['inline']['omochix-labs-shared'] ?? []);
+            $page = render(static function () { get_template_part('template-parts/labs/tool', null, ['tool' => omochix_labs_get_tool('token-cost-calculator')]); });
+            $leaks = array_values(array_filter($needles, static fn($n) => str_contains($cfg, $n) || str_contains($page, $n) || str_contains($cfg, str_replace('.', '\\u002e', $n))));
+            $shown = preg_match_all('/data-labs-model(?:>| checked>)/', $page);
+            if ($isProd) {
+                $hidden = omochix_labs_get_pricing()['hidden'];
+                check("leak [$leakDay]: production page and inline config carry no unapproved model, label or source", [] === $leaks);
+                check("leak [$leakDay]: production config lists hidden rows only as counts", '' !== $cfg && [] === array_filter($hidden, static fn($v, $k) => !is_string($k) || !is_int($v), ARRAY_FILTER_USE_BOTH) && 1 === preg_match('/"hidden":\{(?:"[a-z_]+":\d+,?)*\}/', $cfg));
+                if (null !== $expectCounts) {
+                    check("leak [$leakDay]: production shows the three approved Anthropic rows", 3 === $shown && str_contains($cfg, 'claude-opus-5-5') && !str_contains($page, '承認待ち') && !str_contains($page, '保留'));
+                    check("leak [$leakDay]: hidden row counts are held " . $expectCounts['row_held'] . ', pending ' . $expectCounts['row_pending'], str_contains($cfg, '"row_held":' . $expectCounts['row_held']) && str_contains($cfg, '"row_pending":' . $expectCounts['row_pending']) && $expectCounts['row_held'] === ($hidden['row_held'] ?? 0) && $expectCounts['row_pending'] === ($hidden['row_pending'] ?? 0));
+                } else {
+                    check("leak [$leakDay]: production shows no stale price (approved rows past max_age_days)", 0 === $shown && !str_contains($cfg, 'claude-opus-5-5') && !str_contains($page, '承認待ち') && !str_contains($page, '保留'));
+                }
+            } elseif (null !== $expectCounts) {
+                check("leak [$leakDay]: staging, administrator (review mode) lists every row with its state", [] !== $leaks && 11 === $shown && str_contains($page, '承認待ち') && str_contains($page, '保留'));
+            } else {
+                check("leak [$leakDay]: staging, administrator (review mode) shows no stale price either", [] === $leaks && 0 === $shown);
+            }
+        }
+        $GLOBALS['env'] = 'staging'; $GLOBALS['user'] = 'subscriber';
+        labs_request('token-cost-calculator');
+        $GLOBALS['enqueued'] = ['styles' => [], 'scripts' => [], 'inline' => []];
+        do_action('wp_enqueue_scripts');
+        $subCfg = implode('', $GLOBALS['enqueued']['inline']['omochix-labs-shared'] ?? []);
+        $subPage = render(static function () { get_template_part('template-parts/labs/tool', null, ['tool' => omochix_labs_get_tool('token-cost-calculator')]); });
+        check("leak [$leakDay]: staging, ordinary logged-in user gets approved rows only (no unapproved id, label or source)", [] === array_values(array_filter($needles, static fn($n) => str_contains($subCfg, $n) || str_contains($subPage, $n))) && (null === $expectCounts ? 0 : 3) === preg_match_all('/data-labs-model(?:>| checked>)/', $subPage));
+    } finally {
+        unset($GLOBALS['today_override'], $GLOBALS['env'], $GLOBALS['user']);
+        labs_reset_statics();
     }
 }
-$GLOBALS['env'] = 'staging'; $GLOBALS['user'] = 'subscriber';
-labs_request('token-cost-calculator');
-$GLOBALS['enqueued'] = ['styles' => [], 'scripts' => [], 'inline' => []];
-do_action('wp_enqueue_scripts');
-$subCfg = implode('', $GLOBALS['enqueued']['inline']['omochix-labs-shared'] ?? []);
-$subPage = render(static function () { get_template_part('template-parts/labs/tool', null, ['tool' => omochix_labs_get_tool('token-cost-calculator')]); });
-check('leak: staging, ordinary logged-in user gets approved rows only (no unapproved id, label or source)', [] === array_values(array_filter($needles, static fn($n) => str_contains($subCfg, $n) || str_contains($subPage, $n))) && 3 === preg_match_all('/data-labs-model(?:>| checked>)/', $subPage));
-unset($GLOBALS['env'], $GLOBALS['user']);
+check('leak: the date override is restored after the pinned-date passes', !array_key_exists('today_override', $GLOBALS) && wp_date('Y-m-d') === (new DateTime('now', new DateTimeZone('Asia/Tokyo')))->format('Y-m-d'));
 $GLOBALS['THEME'] = $realTheme2;
 unlink($leakTheme . '/inc/labs-data/pricing.json.php'); @rmdir($leakTheme . '/inc/labs-data'); @rmdir($leakTheme . '/inc');
 foreach (['assets', 'template-parts'] as $dir) { @unlink($leakTheme . '/' . $dir); }
