@@ -4,10 +4,7 @@
   "title": "AIガバナンス",
   "reading": "えーあいがばなんす",
   "en": "AI Governance",
-  "aliases": [
-    "AIリスク管理",
-    "AIリスクマネジメント"
-  ],
+  "aliases": [],
   "category": "business",
   "level": "intermediate",
   "summary": "AIガバナンスとは、組織がAIを安全かつ信頼できる形で開発・利用するために、リスクを管理し、責任を明確にする仕組みや取り組みのことです。",
@@ -43,7 +40,7 @@
     }
   ],
   "verified_on": "2026-12-01",
-  "review_days": 180,
+  "review_days": 90,
   "ai_assisted": true,
   "related": {
     "glossary": [
