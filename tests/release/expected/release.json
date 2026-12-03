@@ -1,17 +1,17 @@
 {
-  "release": "Theme 1.33.3 (G14 PREVIEW wording and cache: D-9 option B removes the 22 \"自作\" wordings from the catalog so the AI-assisted credit reads consistently; B+1 sends Cache-Control no-cache on the Design Library HTML so a shared cache keeps no copy; publish gate stays closed, every work stays verified-local)",
+  "release": "Theme 1.34.0 (Learn Motion: 7 new samples, dark-mode previews without a white flash, scoped Composer CSS)",
   "commit": "HEAD",
-  "note": "Independent expectations for tools/release/release.json. Recorded by hand from the 1.33.3 tree (G14 PREVIEW D-9 B and B+1, local RC) against the production 1.33.2 manifest (294 files, sha256 3a1b2f77...); the gate and the tests compare the real tree and the config against these values, never the config against itself. 0 added and 3 replaced (catalog.json, inc/design-library.php, style.css).",
+  "note": "Independent expectations for tools/release/release.json. Recorded by hand from the 1.34.0 tree (Learn Motion, local RC on main f18fd3c) against the production 1.33.3 manifest (release commit ad95e68, 294 files, sha256 797fa5cf...); the gate and the tests compare the real tree and the config against these values, never the config against itself. 0 added and 11 replaced. Order rule: the Motion catalog.json after every other replaced file.",
   "versions": {
     "core": "1.10.0",
-    "theme": "1.33.3"
+    "theme": "1.34.0"
   },
   "packages": {
     "theme": {
-      "baseline_sha256": "3a1b2f77fffb01c460fbc590d03b5ee52681aff63790fb5b18e882071ada9da5",
+      "baseline_sha256": "797fa5cf74805c63ad7a623d1e456933c7de146538bcab0dd39674527e099996",
       "files": 294,
       "add": 0,
-      "replace": 3
+      "replace": 11
     }
   },
   "unchanged": {
@@ -21,13 +21,23 @@
       "baseline_sha256": "2843d2b869b67e7afbb804af99877e34728a4396054a0c3ee8843fab749c0ff9"
     }
   },
-  "steps": 3,
-  "changed_paths_sha256": "8e5e537f67dfd3a2a3906a8d35d98dd5a211bf28a3c106bf0e4f7fbbbf455c97",
+  "steps": 11,
+  "changed_paths_sha256": "b2268356d4a3f8e1660d123e9ed78f9df3971573f6067caf89fcb70bfc8eaee2",
   "forbidden": {
     "pattern": "#labs|svg-motion|logo-motion#i",
     "allowed": []
   },
-  "order_rules": [],
+  "order_rules": [
+    {
+      "path": "theme:assets/data/motion/catalog.json",
+      "after_every": "replace",
+      "before_every": "add",
+      "except": [
+        "theme:style.css"
+      ],
+      "why": "the 7 new samples in catalog.json need the new preview runtime, gallery, Composer and template code, so the catalog is replaced after all of it"
+    }
+  ],
   "switches": [
     "theme:style.css"
   ],
@@ -36,8 +46,8 @@
   ],
   "rollback": {
     "first": "theme:style.css",
-    "last": "theme:assets/data/design/catalog.json",
-    "count": 3
+    "last": "theme:assets/js/learn-preview-runtime.js",
+    "count": 11
   },
   "core_version_markers": 11
 }

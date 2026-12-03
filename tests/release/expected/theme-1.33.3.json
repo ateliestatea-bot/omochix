@@ -1,0 +1,43 @@
+{
+  "release": "Theme 1.33.3 (G14 PREVIEW wording and cache: D-9 option B removes the 22 \"自作\" wordings from the catalog so the AI-assisted credit reads consistently; B+1 sends Cache-Control no-cache on the Design Library HTML so a shared cache keeps no copy; publish gate stays closed, every work stays verified-local)",
+  "commit": "ad95e688c9b69f5123e6c56ffeda39a5875c3958",
+  "note": "Archived with the 1.33.3 release (main ad95e68, PR #101; deployed 2026-11-30 19:34 JST from the official kit built from ad95e68; release manifest 797fa5cf... (294 files), rebuilt byte-identical from ad95e68 on 2026-12-04; production served style.css 1.33.3 on 2026-12-04). Independent expectations for tools/release/release.json. Recorded by hand from the 1.33.3 tree (G14 PREVIEW D-9 B and B+1, local RC) against the production 1.33.2 manifest (294 files, sha256 3a1b2f77...); the gate and the tests compare the real tree and the config against these values, never the config against itself. 0 added and 3 replaced (catalog.json, inc/design-library.php, style.css).",
+  "versions": {
+    "core": "1.10.0",
+    "theme": "1.33.3"
+  },
+  "packages": {
+    "theme": {
+      "baseline_sha256": "3a1b2f77fffb01c460fbc590d03b5ee52681aff63790fb5b18e882071ada9da5",
+      "files": 294,
+      "add": 0,
+      "replace": 3
+    }
+  },
+  "unchanged": {
+    "core": {
+      "dir": "wp-plugin/omochix-core",
+      "baseline": "tools/release/baseline/omochix-core-1.10.0.sha256",
+      "baseline_sha256": "2843d2b869b67e7afbb804af99877e34728a4396054a0c3ee8843fab749c0ff9"
+    }
+  },
+  "steps": 3,
+  "changed_paths_sha256": "8e5e537f67dfd3a2a3906a8d35d98dd5a211bf28a3c106bf0e4f7fbbbf455c97",
+  "forbidden": {
+    "pattern": "#labs|svg-motion|logo-motion#i",
+    "allowed": []
+  },
+  "order_rules": [],
+  "switches": [
+    "theme:style.css"
+  ],
+  "gates": [
+    "B"
+  ],
+  "rollback": {
+    "first": "theme:style.css",
+    "last": "theme:assets/data/design/catalog.json",
+    "count": 3
+  },
+  "core_version_markers": 11
+}

@@ -144,6 +144,26 @@ class ReleaseExpectations(unittest.TestCase):
                     self.assertEqual(['replace'], sorted({s['action'] for s in plan['steps']}), '1.32.1 adds no file')
                     self.assertEqual(['themes/omochix-theme/style.css'], [s['target'] for s in plan['steps'] if s['n'] == len(plan['steps'])])
                 if 'release.json' == name:
+                    # 1.34.0: Learn Motion (7 new samples, dark-mode previews without the white flash, scoped Composer CSS);
+                    # 11 replaced files, nothing added; the Design Library stays as 1.33.3 left it (gate closed).
+                    self.assertTrue(any('101 URLs' in n for n in plan['after_rollback']), 'rollback checks the existing URLs')
+                    self.assertFalse(any('Permalinks' in n for n in plan['after_rollback']), '1.34.0 adds no rewrite rule')
+                    notes = plan['after_rollback']
+                    self.assertFalse(any('--remove-added' in n for n in notes), '1.34.0 has no added file to remove')
+                    self.assertTrue(any('53 samples' in n for n in notes), 'rollback checks the gallery is back at 53')
+                    self.assertTrue(any('K-aware audit for 1.33.3' in n for n in notes), 'after the rollback the 1.33.3 K-aware audit runs')
+                    self.assertEqual(['theme', 'style.css'], list(plan['rollback_order'][0]))
+                    self.assertEqual(['theme', 'assets/js/learn-preview-runtime.js'], list(plan['rollback_order'][-1]))
+                    check = plan['gates']['B']['check']
+                    for needle in ('60 samples', 'morph-island', 'gooey-menu', 'swipe-deck', 'springy-input', 'glass-lens', 'ai-streaming-reply',
+                                   'command-palette', 'allow-scripts', 'unknown /learn/motion/<slug>/ answers 404', 'style.css?ver=1.34.0', 'rendered HTML',
+                                   '/design/', 'design-sitemap.xml', 'GA4 stays off', 'P0P1+K', 'K flag OFF'):
+                        self.assertIn(needle, check, 'gate B checks ' + needle)
+                    self.assertEqual({'add': 0, 'replace': 11}, {a: sum(1 for s in plan['steps'] if s['action'] == a) for a in ('add', 'replace')})
+                    targets = [s['target'] for s in sorted(plan['steps'], key=lambda s: s['n'])]
+                    self.assertEqual(['themes/omochix-theme/assets/data/motion/catalog.json', 'themes/omochix-theme/style.css'], targets[-2:])
+                    self.assertTrue(any('OPcache' in n for n in plan['after_apply']), 'after the apply: no OPcache reset or cache purge without approval')
+                if 'theme-1.33.3.json' == name:
                     # 1.33.3: D-9 option B (catalog wording) and B+1 (Cache-Control on the Design Library HTML); 3 replaced files, nothing added.
                     self.assertTrue(any('101 URLs' in n for n in plan['after_rollback']), 'rollback checks the existing URLs')
                     self.assertFalse(any('Permalinks' in n for n in plan['after_rollback']), '1.33.3 adds no rewrite rule')
@@ -273,9 +293,9 @@ class ReleaseExpectations(unittest.TestCase):
     def test_plan_refuses_a_step_missing_from_the_order_and_a_step_that_does_not_change(self):
         with release_config('release.json'):
             cfg = rl.load_config()
-        dropped = dict(cfg, order=[s for s in cfg['order'] if s != ['theme', 'inc/design-library.php']])
+        dropped = dict(cfg, order=[s for s in cfg['order'] if s != ['theme', 'inc/learn-gallery.php']])
         extra = dict(cfg, order=[['theme', '404.php']] + cfg['order'])
-        for bad, needle in ((dropped, 'inc/design-library.php differs from production but is not in the approved order'),
+        for bad, needle in ((dropped, 'inc/learn-gallery.php differs from production but is not in the approved order'),
                             (extra, '404.php is in the order but does not change')):
             with self.subTest(needle=needle):
                 orig = rl.load_config
