@@ -6,8 +6,7 @@
   "en": "Speech Recognition",
   "aliases": [
     "自動音声認識",
-    "ASR",
-    "文字起こし"
+    "ASR"
   ],
   "category": "multimodal",
   "level": "beginner",
