@@ -1,53 +1,63 @@
-# PR #106 — Legal/editorial reviewer handoff (2026-12-03)
+# PR #106：法務・編集レビュー引継ぎシート（2026-12-03 作成／2026-12-05 日本語化）
 
-**Status: HUMAN_REVIEW 0/50; LEGAL_REVIEW PENDING; PUBLICATION NO-GO.**
-Use this as a routing sheet; it is not a legal opinion, human review completion record, or public release approval.
+> **未承認資料**：人間レビュー 0/50、法務レビュー PENDING、公開判定 NO-GO。法的意見書ではなく、担当者が出典と原稿を照合するための作業用資料。
 
-## Immutable review target and existing evidence
-- PR: https://github.com/ateliestatea-bot/omochix/pull/106
-- Base: `integrate/web2`, `f95b6c5189f0b50dfea6f79b6766f0b9ac07a8bc`
-- Candidate HEAD: `d380346ad928cf1394e4a2b1bb4bcc60078fb7e0`
-- Five amended entries: `eu-ai-act`, `ai-governance`, `ai-literacy`, `deepfake`, `ai-copyright`.
-- Claim-by-claim AI audit: `docs/web2/seo/research/2026-12-01-wave1-content-fixes.md` (43 rows; 37 supported, 3 partially supported, 3 editorial suggestions not supported by a dedicated source). This is AI evidence only.
-- Full post-edit source text, per-term source URLs, and uncompleted reviewer fields: `docs/web2/seo/qa/2026-12-01-wave1-content-fixes.md`. Do not review stale extracts from the 2026-11-30 general checklist.
-- Follow-up PR #109 changes four of these terms and sits on PR #106, so its eventual contribution must be reviewed separately before combined release.
+## 0. 確認の順序（PR #110と共通）
+1. PR番号と **HEAD SHA・ベースSHA** を照合し、変更があれば差分を再取得する。
+2. 既存の主張別照合表と修正後原稿を読む。古い2026-11-30版チェックリストだけで判断しない。
+3. 一次情報を実際に開き、記載した条文・文言・適用日・適用対象を照合する。
+4. 法的義務、拘束力のないガイドライン、編集上の助言、推測を明確に区別する。
+5. 5語それぞれの法務判定と編集判定を**別々の担当者欄**に記録する。AIチェックは承認ではない。
+6. PR #109の追加修正と合算する際は、新しい最終HEADで再レビュー・再テストする。
+7. 確認した担当者だけが判定・氏名・日付・SHAを記入する。公開・マージは別承認。
 
-## Legal-review assignments
-| Term | Primary legal/editorial questions for human review | Suggested primary sources | Status |
+## 1. 確認対象と既存の証跡
+- PR： https://github.com/ateliestatea-bot/omochix/pull/106
+- ベース：`integrate/web2`、`f95b6c5189f0b50dfea6f79b6766f0b9ac07a8bc`
+- 確認対象HEAD：`d380346ad928cf1394e4a2b1bb4bcc60078fb7e0`
+- 対象用語：`eu-ai-act`、`ai-governance`、`ai-literacy`、`deepfake`、`ai-copyright`
+- 主張単位のAIによる再照合：`docs/web2/seo/research/2026-12-01-wave1-content-fixes.md`（計43行：SUPPORTED 37、PARTIALLY_SUPPORTED 3、専用根拠を持たない編集上の助言 3）。この集計は人間による確認実績ではない。
+- 修正後の本文・出典・未記入の確認欄：`docs/web2/seo/qa/2026-12-01-wave1-content-fixes.md`。2026-11-30の一般チェックシートには旧い抜粋が残るため、修正後版を優先する。
+- PR #109はPR #106のHEADをベースにした別Draftであり、4語の改善が追加されている。#106のレビューをそのまま#109のレビューに流用しない。
+
+## 2. 法務担当者への確認依頼（5語）
+
+| 用語 | 法務・専門家が確認する重要事項 | 一次情報・参考 | 判定 |
 | --- | --- | --- | --- |
-| `eu-ai-act` | Amendments and entry/application dates; banned practice scope and conditions; Annex I vs Annex III dates; Article 50 transitional obligation; extraterritorial reach under Article 2 | EUR-Lex consolidated: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727 ; amending regulation: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744 ; EC timeline: https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act | PENDING |
-| `ai-governance` | Check NIST/OECD descriptive claims vs Japan's nonbinding AI business guidelines; 2026-03-31 version 1.2 and definition; check examples are editorial advice rather than mandatory law | METI: https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20260331_report.html ; NIST: https://www.nist.gov/itl/ai-risk-management-framework | PENDING |
-| `ai-literacy` | Distinguish providers/deployers from consumer users; revised Article 4 wording vs original 2025-02-02 applicability date; avoid turning guidance into an unqualified universal mandate | EC Article 3: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3 ; Article 4: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4 ; EUR-Lex consolidated act | PENDING |
-| `deepfake` | Article 3 definition, deployer disclosure under Article 50 and exceptions, modified prohibition conditions/effective date, scope of examples/risks | EC Article 50: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50 ; Article 3; 2026/1744 amendment | PENDING |
-| `ai-copyright` | Japanese Copyright Act Article 30-4 non-enjoyment use and exception, coexistence of enjoyment purpose, similarity/dependence test, whether Agency guidance's nonbinding status is stated correctly | e-Gov: https://laws.e-gov.go.jp/law/345AC0000000048 ; Agency: https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html ; committee paper: https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/pdf/94037901_01.pdf | PENDING |
+| EU AI法（`eu-ai-act`） | 改正規則の効力発生日、禁止行為の条件、附属書IとIIIの高リスク規則の適用日、第50条の経過措置、第2条の域外適用を確認。特に「日本企業への適用」の言い過ぎを検証する。 | [EUR-Lex統合版](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727)、[EU改正規則](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744)、[欧州委員会AI法ページ](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) | 未確認 |
+| AIガバナンス（`ai-governance`） | OECD・NISTの概念と、日本のAI事業者ガイドライン第1.2版の非拘束的な位置づけを区別する。一般的な実務例を法的義務として読ませないか確認する。 | [経済産業省](https://www.meti.go.jp/)、[NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)、原稿に記載の第1.2版資料 | 未確認 |
+| AIリテラシー（`ai-literacy`） | EU AI法第3条・第4条の定義、提供者と導入者の義務、2025-02-02の適用開始と2026年改正文言の相違を確認する。 | [第3条](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3)、[第4条](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4)、EUR-Lex統合版 | 未確認 |
+| ディープフェイク（`deepfake`） | 第3条の定義、第50条の開示主体・例外、改正後の禁止事項の対象と適用日、具体例の根拠を確認する。 | [第50条](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50)、第3条、EU改正規則 | 未確認 |
+| AIと著作権（`ai-copyright`） | 著作権法第30条の4の「非享受目的」と例外、享受目的の併存、類似性・依拠性、文化庁資料の法的拘束力の有無、生成・利用段階の説明を確認する。 | [e-Gov著作権法](https://laws.e-gov.go.jp/law/345AC0000000048)、[文化庁のまとめ](https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html)、[審議会資料](https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/pdf/94037901_01.pdf) | 未確認 |
 
-## Additional reviewer attention
-- Some general examples/advice in `ai-governance`, `deepfake`, and `ai-copyright` do not have a dedicated source; human reviewer must classify as reasonable advice, request a source, or revise.
-- The original AI audit records uncertainties and inference for some cross-border and general legal claims. Independently confirm these; do not change an AI status to a human decision.
-- The general Wave 1 checklist is historically stale for these five entries. The 2026-12-01 post-edit QA is the proper baseline.
-- PR #109's removal of overbroad aliases and the revised EU AI Act summary has **not** been incorporated into PR #106. Review the combined final state only after the PRs are properly reconciled and revalidated.
-- Verify current effective law on the actual review date, not only `checked_on` from December 1.
+## 3. 引き続き判断が必要な点
+- `ai-governance`・`deepfake`・`ai-copyright`には、独立した出典が付いていない実務上の例や助言がある。法的事実と受け取られないか確認し、追加出典・表現修正・現状維持を判断する。
+- AIによる従来の照合では、一部の域外適用や一般論の説明に推論が含まれている。**人間の担当者が一次資料で確認**すること。
+- PR #109には、同義語の整理やEU AI法の要約改善が含まれる。#106だけを承認しても、統合後の最終版は別途確認する。
+- 法令やガイドラインは**実際のレビュー日時点の版**を確認する。原稿に記録されている2026-12-01の確認日は、今後の改正の不存在を保証しない。
 
-## Checklist — actual human/legal reviewer only
-- [ ] Confirm reviewer identity, role, review date, and precise reviewed SHA
-- [ ] Open each primary source; map every legal statement to a provision and an applicable date
-- [ ] Distinguish law from nonbinding guidelines, editorial tips, and predictions
-- [ ] Confirm no legal characterization exceeds the cited text; request edits if necessary
-- [ ] Confirm Wave 1's five JSON documents remain the reviewed revision
-- [ ] Identify any additional review needed when incorporating PR #109
-- [ ] Record a legal verdict (approve / revise / hold), evidence, and reviewer signature
-- [ ] Record separate editor verdict and do not treat it as a legal verdict
-- [ ] Leave public release NO-GO pending explicit separate authorization
+## 4. 人間・法務担当者専用チェック欄（全件未記入）
+- [ ] PR #106のHEAD・ベース・対象5語の差分が確定している
+- [ ] 修正後の原稿と43行の主張別照合表を確認した
+- [ ] 一次資料と条文・主体・適用日・例外を照合した
+- [ ] 法律と任意の指針・助言を混同する表現がない
+- [ ] 根拠の弱い記述に対する修正要否を決めた
+- [ ] PR #109の変更が別レビュー対象であることを確認した
+- [ ] 法務担当者が独立した判定を記入した
+- [ ] 編集担当者が独立した判定を記入した
+- [ ] 本番公開NO-GOとマージの別承認を維持している
 
-| Sign-off | Human to complete |
+## 5. 判定・署名欄（AIは空欄のまま保持）
+
+| 記録項目 | 人間の担当者が記入 |
 | --- | --- |
-| Legal reviewer / qualification | |
-| Reviewer date (JST) | |
-| Reviewed PR HEAD / file versions | |
-| Legal decision (approve / revise / hold) | |
-| Required changes / specific provisions | |
-| Editorial reviewer / date / verdict | |
-| Owner release approval (separate later step) | |
+| 法務レビュー担当者・資格／所属 | |
+| 法務レビュー日時（JST） | |
+| 法務レビューしたHEAD SHA | |
+| 法務判定（承認／修正要／保留） | |
+| 条文・出典と修正指示 | |
+| 編集レビュー担当者・日時 | |
+| 編集判定（承認／修正要／保留） | |
+| オーナーの公開承認（別途必要） | |
 
-## Current guardrails
-PR #106 remains Draft and unmerged. PR #109 remains Draft and depends on PR #106. No changes to the WordPress site, public switch, `approval/` markers, CI workflow, or deployment are authorized by this handoff.
+**運用上の制約**：PR #106・#109ともDraft・未マージの状態を維持する。レビュー用資料は、WordPress・公開フラグ・`approval/`・CI・本番環境への変更を許可しない。人間レビュー **0/50**、法務レビュー **PENDING**、公開 **NO-GO**。
