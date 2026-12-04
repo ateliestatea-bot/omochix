@@ -59,9 +59,10 @@ $GLOBALS['ctx']['admin'] = true; $q = new FakeQuery(['post_type' => 'page', 'pos
 check('siblings: wp-admin is untouched', '' === $q->get('post__not_in')); $GLOBALS['ctx']['admin'] = false;
 $src = file_get_contents($THEME . '/inc/learn-svg-motion.php');
 check('server: no upload, REST, AJAX, option or post writes', !preg_match('/upload_mimes|register_rest_route|wp_ajax|update_option|wp_insert_post|wpdb|add_rewrite_rule/', preg_replace('#/\*.*?\*/#s', '', $src)));
-$cat = hash_file('sha256', $THEME . '/assets/data/motion/catalog.json');
-check('existing: catalog.json unchanged (Theme 1.27.0)', 'f7140a9e5df5f1be' === substr($cat, 0, 16));
-check('existing: 53 samples still', 53 === count(json_decode(file_get_contents($THEME . '/assets/data/motion/catalog.json'), true)['items']));
+$catBytes = (string) file_get_contents($THEME . '/assets/data/motion/catalog.json');
+// The 53 samples of Theme 1.27.0 stay byte-identical: that file without its closing "}]}" is the start of this one.
+check('existing: the 53 samples of Theme 1.27.0 unchanged (byte-identical prefix of catalog.json)', '9effe9c65a9dbe49d7294573381220e0012e8e145bdf28e68c631c18df0a1939' === hash('sha256', substr($catBytes, 0, 213084)));
+check('existing: catalog.json pinned (60 samples: the 53 plus Learn Motion 054-059 and 061)', '58d311361a25df2ba1433b947f1a5f680ad7da1cf5c840406d3875c8d14b4bea' === hash('sha256', $catBytes) && 60 === count(json_decode($catBytes, true)['items']));
 $pur = file_get_contents($THEME . '/assets/js/svg-motion/lib/purify.min.js');
 check('dependency: DOMPurify pinned by hash', 'cd37898f9782adf54820c413191b5691803f0f137c799d6edcfd38523b4c2c31' === hash('sha256', $pur));
 check('dependency: no GSAP', !preg_match('/gsap/i', implode('', array_map('file_get_contents', glob($THEME . '/assets/js/svg-motion/*.js')))));

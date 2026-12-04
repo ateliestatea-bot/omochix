@@ -162,6 +162,14 @@ jobs:
           git archive 67838261fee8b1fd277c0a986506f14649444401 wp-plugin wp-theme | tar -x -C "$tree"
           OMOCHIX_RELEASE_CONFIG=theme-1.33.2.json OMOCHIX_RELEASE_TREE="$tree" php tests/release/release-gate.php
 
+      - name: Release gate for the previous release on its own commit (theme 1.33.3, ad95e68)
+        if: steps.scope.outputs.target == 'true'
+        run: |
+          set -e
+          tree="$RUNNER_TEMP/theme-1.33.3-tree"; mkdir -p "$tree"
+          git archive ad95e688c9b69f5123e6c56ffeda39a5875c3958 wp-plugin wp-theme | tar -x -C "$tree"
+          OMOCHIX_RELEASE_CONFIG=theme-1.33.3.json OMOCHIX_RELEASE_TREE="$tree" php tests/release/release-gate.php
+
       - name: Release tools (reproducible build, verify, plan, staged replace rehearsal)
         if: steps.scope.outputs.target == 'true'
         run: python3 -W error::ResourceWarning -m unittest discover -s tests/release -v
@@ -186,3 +194,4 @@ jobs:
           OMOCHIX_RELEASE_CONFIG=theme-1.33.0.json python3 tools/release/plan.py --commit b3dcd3ca7115eee94156516eb56b88d638729fc6 --check
           OMOCHIX_RELEASE_CONFIG=theme-1.33.1.json python3 tools/release/plan.py --commit 3678fe2b15c9b850bbe0ac683a9370632cdb28e1 --check
           OMOCHIX_RELEASE_CONFIG=theme-1.33.2.json python3 tools/release/plan.py --commit 67838261fee8b1fd277c0a986506f14649444401 --check
+          OMOCHIX_RELEASE_CONFIG=theme-1.33.3.json python3 tools/release/plan.py --commit ad95e688c9b69f5123e6c56ffeda39a5875c3958 --check

@@ -559,7 +559,10 @@
     /* ------------------------------------------------------------------ */
 
     function combinedDoc() {
-        return core.buildCombinedDoc(gallery.catalog, P, composition.slots, combined ? combined.querySelector('.motion-composer__title').textContent : '');
+        var doc = core.buildCombinedDoc(gallery.catalog, P, composition.slots, combined ? combined.querySelector('.motion-composer__title').textContent : '');
+        // Start in the viewer's theme (the shared core keeps "light" so it stays identical to the PHP document).
+        var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        return doc.replace('data-theme="light"', 'data-theme="' + theme + '"');
     }
 
     function scheduleCombined() {
@@ -574,7 +577,7 @@
         gallery.unregisterWithin(combined);
         var frame = combinedPreview.querySelector('[data-motion-frame]');
         if (frame) frame.innerHTML = '';
-        combinedPreview.classList.remove('is-mounted');
+        combinedPreview.classList.remove('is-mounted', 'is-ready');
         if (n === 0) return;
         // Each slot renders at min(frame width, 640px) wide, 320:180, plus a 1px divider between slots.
         var slotWidth = Math.min(combinedPreview.clientWidth || 640, 640);

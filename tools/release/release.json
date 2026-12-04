@@ -1,23 +1,55 @@
 {
-  "release": "Theme 1.33.3 (G14 PREVIEW wording and cache: D-9 option B removes the 22 \"自作\" wordings from the catalog so the AI-assisted credit reads consistently; B+1 sends Cache-Control no-cache on the Design Library HTML so a shared cache keeps no copy; publish gate stays closed, every work stays verified-local)",
-  "note": "Theme only, on production 1.33.2 (released from main, PR #91, deployed 2026-11-27 17:57 JST; K v3 installed in the root .htaccess on 2026-11-28, flag OFF). Baseline: the 1.33.2 release manifest (294 files, sha256 3a1b2f77..., identical to the deploy record). Core stays 1.10.0. 0 added and 3 replaced files, 3 steps: assets/data/design/catalog.json (22 text fields: materials names, two descriptions, one credits note; no id, slug, status, medium, verification, access or media change), then inc/design-library.php (omochix_design_send_cache_control(): Cache-Control 'no-cache, must-revalidate, max-age=0, no-store, private', the value of wp_get_nocache_headers(), on the top / list / detail responses only; an earlier Cache-Control is never replaced), then style.css last (version 1.33.3, switch file). No rewrite rule, no database change, no .htaccess change; the Design Library gate stays closed, so no intermediate state is visible. The result is 294 files. Rollback restores the 3 files of 1.33.2 (see after_rollback).",
+  "release": "Theme 1.34.0 (Learn Motion: 7 new samples, dark-mode previews without a white flash, scoped Composer CSS)",
+  "note": "Theme only, on production 1.33.3 (release commit ad95e68, PR #101, deployed 2026-11-30). Baseline: the 1.33.3 release manifest (294 files, sha256 797fa5cf...). Core stays 1.10.0. 11 files, all replaced: the Learn scripts first (learn-preview-runtime.js, learn-composer-core.js, learn-composer.js, learn-gallery.js: they still work with the 1.33.3 PHP and catalog), learn-v2.css, the preview template part, inc/learn-gallery.php (preview template with the viewer's theme, the interactive flag) and inc/learn-composer.php (scoped CSS for the brief and the combined preview; the 1.32.1 sitemap filter is kept), then the catalog schema and catalog.json (53 samples byte-identical, 7 added: IDs 054-059 and 061, 060 unused) so the new samples appear only once the code that runs them is in place, and style.css last (version 1.34.0, switch file). The 7 new detail pages use the existing /learn/motion/<slug>/ rewrite rule: no new rewrite rule, no rewrite version change, no .htaccess and no database change. The Design Library (gate closed, PREVIEW), Labs (Code Studio still a draft), Industry Hub and SVG Motion Studio stay byte-identical to 1.33.3.",
   "packages": {
     "theme": {
       "name": "omochix-theme",
       "dir": "wp-theme/omochix-theme",
       "target": "themes/omochix-theme",
-      "baseline": "tools/release/baseline/omochix-theme-1.33.2.sha256",
-      "baseline_version": "1.33.2"
+      "baseline": "tools/release/baseline/omochix-theme-1.33.3.sha256",
+      "baseline_version": "1.33.3"
     }
   },
   "order": [
     [
       "theme",
-      "assets/data/design/catalog.json"
+      "assets/js/learn-preview-runtime.js"
     ],
     [
       "theme",
-      "inc/design-library.php"
+      "assets/js/learn-composer-core.js"
+    ],
+    [
+      "theme",
+      "assets/js/learn-composer.js"
+    ],
+    [
+      "theme",
+      "assets/js/learn-gallery.js"
+    ],
+    [
+      "theme",
+      "assets/css/learn-v2.css"
+    ],
+    [
+      "theme",
+      "template-parts/learn-gallery/preview.php"
+    ],
+    [
+      "theme",
+      "inc/learn-gallery.php"
+    ],
+    [
+      "theme",
+      "inc/learn-composer.php"
+    ],
+    [
+      "theme",
+      "assets/data/motion/catalog.schema.json"
+    ],
+    [
+      "theme",
+      "assets/data/motion/catalog.json"
     ],
     [
       "theme",
@@ -36,7 +68,7 @@
         "theme",
         "style.css"
       ],
-      "check": "Existing 101 URLs unchanged from the 1.33.2 baseline taken twice right before the deploy (status, headers, canonical, robots, PHP errors); the sitemaps keep exactly the URLs of that baseline; /design/, /design/web/, /design/video/, a work detail, a demo URL and /design-sitemap.xml still answer 404 (gate closed; the demo 404 keeps its sandbox CSP, no-store and noindex); /design-library-terms/ answers 404; robots.txt unchanged; style.css?ver=1.33.3 in the rendered HTML (not only the file: the web PHP may serve cached code); the public static files match the manifest; assets/data/design/catalog.json and catalog.schema.json answer 403 or 404 (cache-busting query, and a second request); every assets/design/demos/<slug>/ demo.css, demo.js and demo.php answers 403 or 404 and the body is never the file; GA4 stays off (no gtag.js, no gtag config); the root .htaccess is still P0P1+K (441ea9bd...), K flag OFF (G1-1333). The Cache-Control no-cache of the Design Library HTML (B+1) cannot be seen while the gate is closed: it is checked right after G14a publishes the design page."
+      "check": "Existing 101 URLs answer the same status as the 1.33.3 baseline taken twice right before the deploy, with the same canonical, robots and security headers and no PHP error; only the Learn Motion pages (/learn/motion/, its detail pages and /learn/motion/compose/) may change in body; the sitemaps keep exactly the URLs of that baseline; /learn/motion/ lists 60 samples; the 7 new detail pages (/learn/motion/morph-island/, gooey-menu, swipe-deck, springy-input, glass-lens, ai-streaming-reply, command-palette) answer 200 with the preview frame sandboxed to allow-scripts; an unknown /learn/motion/<slug>/ answers 404; /design/, a work detail, a demo URL and /design-sitemap.xml still answer 404 (gate closed); /labs/code-studio/ still 404; style.css?ver=1.34.0 in the rendered HTML (not only the file: the web PHP may serve cached code); the public static files match the manifest; GA4 stays off (no gtag.js, no gtag config); the root .htaccess is still P0P1+K, K flag OFF (K-aware audit for 1.34.0)."
     }
   },
   "rollback_order": [
@@ -46,21 +78,52 @@
     ],
     [
       "theme",
-      "inc/design-library.php"
+      "assets/data/motion/catalog.json"
     ],
     [
       "theme",
-      "assets/data/design/catalog.json"
+      "assets/data/motion/catalog.schema.json"
+    ],
+    [
+      "theme",
+      "inc/learn-composer.php"
+    ],
+    [
+      "theme",
+      "inc/learn-gallery.php"
+    ],
+    [
+      "theme",
+      "template-parts/learn-gallery/preview.php"
+    ],
+    [
+      "theme",
+      "assets/css/learn-v2.css"
+    ],
+    [
+      "theme",
+      "assets/js/learn-gallery.js"
+    ],
+    [
+      "theme",
+      "assets/js/learn-composer.js"
+    ],
+    [
+      "theme",
+      "assets/js/learn-composer-core.js"
+    ],
+    [
+      "theme",
+      "assets/js/learn-preview-runtime.js"
     ]
   ],
   "after_apply": [
-    "Do not reset OPcache or purge caches unless separately approved.",
+    "Do not reset OPcache or purge caches unless separately approved. If /learn/motion/ still lists 53 samples or the rendered version is not 1.34.0, recheck later; a cache purge needs separate approval.",
     "Run gate B checks (public GETs), including the rendered version string.",
-    "Run the K-aware audit for 1.33.3 (G1-1333)."
+    "Run the K-aware audit for 1.34.0."
   ],
   "after_rollback": [
-    "ROLLBACK PRECONDITION: if the Design Library gate is open (the design page is published, G14a), rolling back to 1.33.2 keeps the prompt and code hidden (1.33.2 is also PREVIEW) but brings back the 22 \"自作\" wordings and removes the no-cache header (a shared cache may then keep copies, about 10 minutes at the host). Decide with the operator whether to set the design page to draft first.",
-    "No rewrite rule, database or .htaccess change to undo. Cache purge and OPcache reset only with separate approval.",
-    "Check the 101 URLs, gate B, the rendered version 1.33.2 and the K-aware audit for 1.33.2 (G1 rev3)."
+    "No rewrite rule, database or .htaccess change to undo: the 7 new detail pages answer 404 again once catalog.json is restored.",
+    "Check the 101 URLs, gate B with the rendered version 1.33.3, that /learn/motion/ lists 53 samples, and the K-aware audit for 1.33.3. Cache purge and OPcache reset only with separate approval."
   ]
 }

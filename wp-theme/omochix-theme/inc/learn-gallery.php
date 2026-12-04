@@ -188,6 +188,9 @@ function omochix_learn_gallery_validate_catalog($data) {
         if (isset($item['featured']) && !is_bool($item['featured'])) {
             $errors[] = "$where: featured must be boolean";
         }
+        if (isset($item['interactive']) && !is_bool($item['interactive'])) {
+            $errors[] = "$where: interactive must be boolean";
+        }
         $preview = $item['preview'] ?? null;
         if (!is_array($preview) || !is_string($preview['html'] ?? null) || '' === $preview['html']) {
             $errors[] = "$where: preview.html is required";
@@ -628,6 +631,7 @@ function omochix_learn_gallery_normalize_catalog(array $data) {
             'tech'        => array_values($item['tech']),
             'tags'        => array_values($item['tags'] ?? []),
             'featured'    => !empty($item['featured']),
+            'interactive' => !empty($item['interactive']),
             'preview'     => [
                 'html' => $preview['html'],
                 'css'  => (string) ($preview['css'] ?? ''),
@@ -1064,7 +1068,7 @@ function omochix_learn_gallery_runtime($kind) {
  * learn-gallery.js fills the same template in the browser, so the two can
  * never drift apart.
  *
- * Placeholders: {{stage_w}} {{stage_h}} {{title}} (already HTML-escaped)
+ * Placeholders: {{theme}} ("light" or "dark") {{stage_w}} {{stage_h}} {{title}} (already HTML-escaped)
  * {{runtime_css}} {{params_css}} (":root{…}" or empty) {{css}} {{html}}
  * {{runtime_js}} {{params_js}} ("<script>window.omxParams=…</script>" or
  * empty) {{js}} (a complete "<script>…</script>" element or an empty
@@ -1073,7 +1077,7 @@ function omochix_learn_gallery_runtime($kind) {
  * @return string
  */
 function omochix_learn_gallery_preview_template() {
-    return '<!doctype html><html lang="ja" data-theme="light" data-stage-w="{{stage_w}}" data-stage-h="{{stage_h}}">'
+    return '<!doctype html><html lang="ja" data-theme="{{theme}}" data-stage-w="{{stage_w}}" data-stage-h="{{stage_h}}">'
         . '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<title>{{title}}</title>'
         . '<style>{{runtime_css}}</style>'
@@ -1101,6 +1105,7 @@ function omochix_learn_gallery_preview_document(array $item, ?array $stage = nul
     $params = null === $params ? omochix_learn_gallery_sanitize_params($item) : $params;
     $blocks = omochix_learn_gallery_params_blocks($item, $params);
     $values = [
+        '{{theme}}'       => 'light', // the server cannot know the viewer's theme; learn-gallery.js passes the real one
         '{{stage_w}}'     => (string) (int) $stage['width'],
         '{{stage_h}}'     => (string) (int) $stage['height'],
         '{{title}}'       => esc_html($item['name']['ja']),
@@ -1159,6 +1164,7 @@ function omochix_learn_gallery_client_json(array $items) {
             'css'    => $item['preview']['css'],
             'js'     => $item['preview']['js'],
             'params' => $item['params'],
+            'interactive' => !empty($item['interactive']),
         ];
     }
     return (string) wp_json_encode($out, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

@@ -45,7 +45,8 @@ check('additions: Phase 1 adds no rewrite rules (no new public URL)', [] === arr
 // The theme-owned Motion catalog is data the plugin must never rewrite.
 $catalog = realpath(__DIR__ . '/../../wp-theme/omochix-theme/assets/data/motion/catalog.json');
 $items   = json_decode((string) file_get_contents($catalog), true)['items'] ?? [];
-check('motion: catalog.json still has the 53 samples', 53 === count($items));
-check('motion: catalog.json is byte-identical to the base commit', '5d91ea9ad85d334dbdc608a72db45e7dd5ae945f' === sha1_file($catalog));
+check('motion: catalog.json has the 60 samples (the 53 plus Learn Motion 054-059 and 061)', 60 === count($items));
+check('motion: the 53 samples of the base commit are byte-identical (prefix of catalog.json)', '9effe9c65a9dbe49d7294573381220e0012e8e145bdf28e68c631c18df0a1939' === hash('sha256', substr((string) file_get_contents($catalog), 0, 213084)));
+check('motion: catalog.json is byte-identical to the Learn Motion release', '05ff878db9e7c455f0183bee8d8ee70d0ac1c0d5' === sha1_file($catalog));
 
 ih_done();

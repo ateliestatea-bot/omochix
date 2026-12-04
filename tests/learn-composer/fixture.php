@@ -84,4 +84,41 @@ foreach ([['count-up', ['target' => '500']], ['count-up', []], ['count-up', ['ta
     $item = omochix_learn_gallery_get_item($slug);
     $out['briefHtml'][] = ['slug' => $slug, 'params' => (object) $params, 'out' => omochix_learn_composer_brief_html($item, omochix_learn_gallery_sanitize_params($item, $params))];
 }
+// Per-sample CSS scoping, for every sample in the catalog (slot and brief scopes).
+$out['scopeCss'] = [];
+foreach (omochix_learn_gallery_get_items() as $slug => $item) {
+    $out['scopeCss'][] = [
+        'slug'  => $slug,
+        'slot'  => omochix_learn_composer_scope_css($item['preview']['css'], '.omx-slot[data-slot="2"]', '-s2'),
+        'brief' => omochix_learn_composer_scope_css($item['preview']['css'], '.omx-motion-3', '-m3'),
+    ];
+}
+// Unsupported-syntax detector: every sample plus probes that must be reported.
+$issueProbes = ['/* a, b */ .a{color:red}', '@container (min-width:1px){.a{color:red}}', '@layer x{.a{color:red}}', '@-webkit-keyframes w{to{opacity:0}}', '@KEYFRAMES Up{to{opacity:0}}', '.a::before{content:"{"}', ".a::before{content:'}'}", '.a{color:red', 'html,body{margin:0}', '.x body{margin:0}', ':root:not(:has(.b)) .a{color:red}', '.a{--n:spin 1s}@keyframes spin{to{opacity:0}}', '.card__body{color:red}', '.a{animation:spin 1s}@keyframes spin{to{opacity:0}}', '@media (min-width:1px){.a{color:red}}@supports (display:grid){.b{display:grid}}', '', '@font-face{font-family:x}', '.a{color:red;&:hover{color:blue}}', "body\u{3000}.a{color:red}", ".x\u{a0}body{margin:0}", "@keyframes\u{2028}k{to{opacity:0}}.a{--v:k}", "\u{feff}.a{color:red}", '@-moz-document url-prefix(){.a{color:red}}'];
+$out['scopeIssues'] = [];
+foreach (omochix_learn_gallery_get_items() as $slug => $item) {
+    $out['scopeIssues'][] = ['name' => $slug, 'css' => $item['preview']['css'], 'issues' => omochix_learn_composer_scope_issues($item['preview']['css'])];
+}
+foreach ($issueProbes as $k => $css) {
+    $out['scopeIssues'][] = ['name' => 'probe ' . $k, 'css' => $css, 'issues' => omochix_learn_composer_scope_issues($css)];
+}
+// Differential fuzz: random CSS-ish strings (ASCII and Unicode spaces). JS must report the same
+// issues, and whenever nothing is reported its scopeCss output must equal PHP's.
+$fuzzParts = ['.a', 'html', 'body', ':root', ':root:not(.x)', ' ', '{', '}', '"', "'", ',', '@media (x)', '@keyframes k', '--v:k 1s;', 'animation:k 1s;', '(', ')', '/*', '*/', '>', 'k', "\t", "\n", '.b{color:red}', 'to{opacity:0}', '@supports(x)', ';', "\f", "\r", '#', '[x]', '::before', '&', '@-webkit-keyframes k', "\u{a0}", "\u{3000}", "\u{2028}", "\u{feff}", 'ü'];
+$seed = 11;
+$out['scopeFuzz'] = [];
+for ($i = 0; $i < 4000; $i++) {
+    $s = '';
+    $seed = ($seed * 1103515245 + 12345) & 0x7fffffff;
+    $len = 1 + $seed % 12;
+    for ($j = 0; $j < $len; $j++) {
+        $seed = ($seed * 1103515245 + 12345) & 0x7fffffff;
+        $s .= $fuzzParts[$seed % count($fuzzParts)];
+    }
+    $out['scopeFuzz'][] = ['css' => $s, 'issues' => omochix_learn_composer_scope_issues($s), 'scoped' => null];
+    $last = count($out['scopeFuzz']) - 1;
+    if ([] === $out['scopeFuzz'][$last]['issues']) {
+        $out['scopeFuzz'][$last]['scoped'] = omochix_learn_composer_scope_css($s, '.S', '-s');
+    }
+}
 echo json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

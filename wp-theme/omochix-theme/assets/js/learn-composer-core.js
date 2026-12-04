@@ -132,6 +132,135 @@
         return blocks.jsBlock ? blocks.jsBlock.slice('window.omxParams='.length, -1) : '{}';
     }
 
+    /* ---- per-sample CSS scoping (mirrors omochix_learn_composer_scope_css) ---- */
+
+    /** Index of the "}" that closes the "{" at open, or -1 (sample CSS has no braces inside strings). */
+    function matchBrace(text, open) {
+        var depth = 0;
+        for (var k = open; k < text.length; k++) {
+            var c = text.charAt(k);
+            if (c === '{') depth++;
+            else if (c === '}' && --depth === 0) return k;
+        }
+        return -1;
+    }
+
+    /** Split a selector list at the commas outside () and []. */
+    function splitSelectors(list) {
+        var parts = [];
+        var depth = 0;
+        var start = 0;
+        for (var k = 0; k < list.length; k++) {
+            var c = list.charAt(k);
+            if (c === '(' || c === '[') depth++;
+            else if (c === ')' || c === ']') depth--;
+            else if (c === ',' && depth === 0) { parts.push(list.slice(start, k)); start = k + 1; }
+        }
+        parts.push(list.slice(start));
+        return parts;
+    }
+
+    /** One selector under the scope; a leading ":root…" compound (theme, play state) stays in front. */
+    function scopeSelector(selector, scope) {
+        var m = /^:root((?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)/i.exec(selector);
+        if (m) {
+            var rest = selector.slice(m[0].length).replace(/^\s+/, '');
+            return m[0] + ' ' + scope + (rest ? ' ' + rest : '');
+        }
+        return scope + ' ' + selector;
+    }
+
+    function scopeRules(text, scope, suffix) {
+        var out = '';
+        var i = 0;
+        while (i < text.length) {
+            var open = text.indexOf('{', i);
+            var close = open === -1 ? -1 : matchBrace(text, open);
+            if (close === -1) { out += text.slice(i); break; }
+            var prelude = text.slice(i, open);
+            var body = text.slice(open + 1, close);
+            var lead = /^\s*/.exec(prelude)[0];
+            var head = prelude.slice(lead.length);
+            if (/^@(media|supports)\b/i.test(head)) {
+                out += prelude + '{' + scopeRules(body, scope, suffix) + '}';
+            } else if (/^@keyframes\b/i.test(head)) {
+                out += lead + head.replace(/^(@keyframes\s+)([A-Za-z0-9_-]+)/i, function (all, at, name) { return at + name + suffix; }) + '{' + body + '}';
+            } else if (head.charAt(0) === '@') {
+                out += prelude + '{' + body + '}';
+            } else {
+                var trail = /\s*$/.exec(head)[0];
+                var list = head.slice(0, head.length - trail.length);
+                out += lead + splitSelectors(list).map(function (part) {
+                    var ws = /^\s*/.exec(part)[0];
+                    return ws + scopeSelector(part.slice(ws.length), scope);
+                }).join(',') + trail + '{' + body + '}';
+            }
+            i = close + 1;
+        }
+        return out;
+    }
+
+    /**
+     * One sample's CSS confined to its wrapper, so samples shown or pasted
+     * together never style each other: every selector gets the wrapper in
+     * front, and each @keyframes name gets the suffix, also where the
+     * sample's animation / animation-name declarations use it.
+     */
+    function scopeCss(css, scope, suffix) {
+        css = String(css || '');
+        var names = [];
+        css.replace(/@keyframes\s+([A-Za-z0-9_-]+)/g, function (all, name) {
+            if (names.indexOf(name) === -1) names.push(name);
+            return all;
+        });
+        var out = scopeRules(css, scope, suffix);
+        if (!names.length) return out;
+        return out.replace(/(^|[^\w-])(animation(?:-name)?\s*:)([^;}]*)/g, function (all, before, prop, value) {
+            return before + prop + value.replace(/[A-Za-z0-9_-]+/g, function (word) {
+                return names.indexOf(word) !== -1 ? word + suffix : word;
+            });
+        });
+    }
+
+    /**
+     * The syntax scopeCss() does not rewrite faithfully, as sorted codes ([] when none).
+     * It never changes scopeCss()'s output: samples are checked against it by the tests
+     * (tests/learn-composer), so an unsupported rule fails there instead of being passed
+     * through unscoped without a word. Mirrors omochix_learn_composer_scope_issues.
+     */
+    function scopeIssues(css) {
+        css = String(css || '');
+        var found = [];
+        function add(code) { if (found.indexOf(code) === -1) found.push(code); }
+        if (/\/\*/.test(css)) add('comment');
+        // Nesting (&) is not rewritten; Unicode spaces are \s in JS but not in PHP's PCRE.
+        if (/&/.test(css)) add('nesting');
+        var SPACES = /[\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]/g;
+        if (SPACES.test(css)) {
+            add('unicode-space');
+            css = css.replace(SPACES, ' '); // the remaining checks then see the same text as PHP
+        }
+        // Vendor-prefixed at-rules (@-webkit-keyframes ...) are reported too.
+        css.replace(/@(-?[A-Za-z][\w-]*)/g, function (all, name) {
+            if (name !== 'media' && name !== 'supports' && name !== 'keyframes') add('at-rule:' + name);
+            return all;
+        });
+        if (/"[^"]*[{}][^"]*"|'[^']*[{}][^']*'/.test(css)) add('brace-in-string');
+        if (css.split('{').length !== css.split('}').length) add('unbalanced-braces');
+        if (/(^|[{};,>+~\s])(html|body)(?=[\s,{.:\[#>+~]|$)/.test(css)) add('document-selector');
+        if (/:root[^\s{,]*\([^)]*\(/.test(css)) add('root-nested-parens');
+        var names = [];
+        css.replace(/@keyframes\s+([A-Za-z0-9_-]+)/g, function (all, name) { if (names.indexOf(name) === -1) names.push(name); return all; });
+        css.replace(/--[\w-]+\s*:[^;}]*/g, function (decl) {
+            decl.replace(/[A-Za-z0-9_-]+/g, function (word, offset) {
+                if (offset > 0 && names.indexOf(word) !== -1) add('keyframes-via-variable');
+                return word;
+            });
+            return decl;
+        });
+        return found.sort();
+    }
+
     var SLOT_SHIM = 'function omxSlot(n,p){var l=[];var r=document.querySelector(\'.omx-slot[data-slot="\'+n+\'"]\')||document;return{root:r,reduced:!!window.omx.reduced,animate:function(f){window.omx.animate(f)},param:function(k,d){return Object.prototype.hasOwnProperty.call(p,k)?p[k]:d},onParams:function(f){l.push(f)}}}';
     var FIT_SCRIPT = '(function(){var r=document.documentElement,w=parseInt(r.getAttribute("data-stage-w"),10)||320,h=parseInt(r.getAttribute("data-stage-h"),10)||180;function fit(){var s=document.querySelectorAll(".omx-slot");for(var i=0;i<s.length;i++){var k=s[i].clientWidth/w;s[i].style.height=Math.round(h*k)+"px";var g=s[i].querySelector(".omx-stage");if(g){g.style.setProperty("--omx-w",w+"px");g.style.setProperty("--omx-h",h+"px");g.style.setProperty("--omx-scale",String(k));}}}window.addEventListener("resize",fit);fit();}());';
     var COMBINED_CSS = 'html,body{height:auto;overflow:hidden}.omx-slot{position:relative;width:100%;max-width:640px;margin:0 auto;overflow:hidden}.omx-slot+.omx-slot{border-top:1px solid var(--line)}.omx-slot .omx-stage{transform-origin:top left;left:0;top:0;transform:scale(var(--omx-scale,1))}';
@@ -159,7 +288,7 @@
             var values = P.sanitize(defs, slot.params || {});
             var block = scopedBlock(P, defs, values, n);
             if (block) scoped.push(block);
-            if (item.css) css.push('<style>' + item.css + '</style>');
+            if (item.css) css.push('<style>' + scopeCss(item.css, '.omx-slot[data-slot="' + n + '"]', '-s' + n) + '</style>');
             html.push('<section class="omx-slot" data-slot="' + n + '"><div class="omx-stage">' + (item.html || '') + '</div></section>');
             if (item.js) js.push('<script>(function(omx){' + item.js + '}(omxSlot(' + n + ',' + jsParams(P, defs, values) + ')));</script>');
         });
@@ -274,7 +403,7 @@
         var parts = [];
         parts.push('<!-- ' + meta.name.ja + ' (' + meta.name.en + ') | OmochiX Learn 動く見本 #' + meta.id + (meta.url ? ' | ' + meta.url : '') + ' -->');
         var scoped = blocks.css ? '.omx-motion-' + n + '{' + blocks.css.slice(':root{'.length) + '\n' : '';
-        parts.push('<style>\n' + TOKEN_COMMENT + '\n' + tokenBlock(n) + '\n' + scoped + (item.css || '') + '\n</style>');
+        parts.push('<style>\n' + TOKEN_COMMENT + '\n' + tokenBlock(n) + '\n' + scoped + scopeCss(item.css, '.omx-motion-' + n, '-m' + n) + '\n</style>');
         parts.push('<div class="omx-motion omx-motion-' + n + '">\n' + briefHtml(P, item, defs, values) + '\n</div>');
         if (item.js) {
             parts.push('<script>\n' + shims.shim + '\n' + shims.slotShim + '\n(function(omx){\n' + item.js + '\n}(omxSlot(' + n + ',' + briefJsParams(P, item, defs, values) + ')));\n</script>');
@@ -338,6 +467,8 @@
         parseHash: parseHash,
         isEmpty: isEmpty,
         scopedBlock: scopedBlock,
+        scopeCss: scopeCss,
+        scopeIssues: scopeIssues,
         jsParams: jsParams,
         buildCombinedDoc: buildCombinedDoc,
         TOKENS: TOKENS,

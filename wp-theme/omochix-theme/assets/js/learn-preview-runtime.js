@@ -58,6 +58,20 @@
             root.setAttribute('data-paused', '');
             if (frame) { window.cancelAnimationFrame(frame); frame = 0; }
         }
+        markPlaying();
+    }
+
+    /*
+     * data-omx-playing marks a frame that is running. Samples pair it with
+     * @media (prefers-reduced-motion: reduce) to show a meaningful still
+     * state — ":root:not([data-omx-playing]) .x { … }" — that gives way to
+     * motion once the viewer presses play. Copied code has no runtime, so
+     * there the same rule simply applies whenever the visitor prefers
+     * reduced motion.
+     */
+    function markPlaying() {
+        if (playing) root.setAttribute('data-omx-playing', '');
+        else root.removeAttribute('data-omx-playing');
     }
 
     /*
@@ -124,7 +138,21 @@
     });
     window.addEventListener('resize', fit);
 
+    /*
+     * An Escape the sample did not handle (it calls preventDefault() when it
+     * does, e.g. closing its own palette) is reported to the parent, which
+     * closes the expanded view only when the message comes from the frame
+     * shown in it. Keyboard focus inside a frame never reaches the page.
+     * An Escape that cancels an IME conversion (isComposing, or keyCode 229
+     * in Safari) belongs to the text field and is never reported.
+     */
+    window.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+        if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'omx:escape' }, '*');
+    });
+
     fit();
+    markPlaying();
     if (reduced) {
         // Stay on the first frame until the viewer asks for motion.
         playing = true;

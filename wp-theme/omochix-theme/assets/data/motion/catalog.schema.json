@@ -64,6 +64,7 @@
         "tech": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "enum": ["css", "js"] } },
         "tags": { "type": "array", "maxItems": 12, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 30 } },
         "featured": { "type": "boolean" },
+        "interactive": { "type": "boolean", "description": "The sample answers real pointer / touch / keyboard input. On the detail page and in the expanded view its preview frame takes input (list cards stay links)." },
         "preview": {
           "type": "object",
           "required": ["html", "css"],

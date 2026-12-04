@@ -1,0 +1,66 @@
+{
+  "release": "Theme 1.33.3 (G14 PREVIEW wording and cache: D-9 option B removes the 22 \"自作\" wordings from the catalog so the AI-assisted credit reads consistently; B+1 sends Cache-Control no-cache on the Design Library HTML so a shared cache keeps no copy; publish gate stays closed, every work stays verified-local)",
+  "note": "Theme only, on production 1.33.2 (released from main, PR #91, deployed 2026-11-27 17:57 JST; K v3 installed in the root .htaccess on 2026-11-28, flag OFF). Baseline: the 1.33.2 release manifest (294 files, sha256 3a1b2f77..., identical to the deploy record). Core stays 1.10.0. 0 added and 3 replaced files, 3 steps: assets/data/design/catalog.json (22 text fields: materials names, two descriptions, one credits note; no id, slug, status, medium, verification, access or media change), then inc/design-library.php (omochix_design_send_cache_control(): Cache-Control 'no-cache, must-revalidate, max-age=0, no-store, private', the value of wp_get_nocache_headers(), on the top / list / detail responses only; an earlier Cache-Control is never replaced), then style.css last (version 1.33.3, switch file). No rewrite rule, no database change, no .htaccess change; the Design Library gate stays closed, so no intermediate state is visible. The result is 294 files. Rollback restores the 3 files of 1.33.2 (see after_rollback).",
+  "packages": {
+    "theme": {
+      "name": "omochix-theme",
+      "dir": "wp-theme/omochix-theme",
+      "target": "themes/omochix-theme",
+      "baseline": "tools/release/baseline/omochix-theme-1.33.2.sha256",
+      "baseline_version": "1.33.2"
+    }
+  },
+  "order": [
+    [
+      "theme",
+      "assets/data/design/catalog.json"
+    ],
+    [
+      "theme",
+      "inc/design-library.php"
+    ],
+    [
+      "theme",
+      "style.css"
+    ]
+  ],
+  "switches": [
+    [
+      "theme",
+      "style.css"
+    ]
+  ],
+  "gates": {
+    "B": {
+      "after": [
+        "theme",
+        "style.css"
+      ],
+      "check": "Existing 101 URLs unchanged from the 1.33.2 baseline taken twice right before the deploy (status, headers, canonical, robots, PHP errors); the sitemaps keep exactly the URLs of that baseline; /design/, /design/web/, /design/video/, a work detail, a demo URL and /design-sitemap.xml still answer 404 (gate closed; the demo 404 keeps its sandbox CSP, no-store and noindex); /design-library-terms/ answers 404; robots.txt unchanged; style.css?ver=1.33.3 in the rendered HTML (not only the file: the web PHP may serve cached code); the public static files match the manifest; assets/data/design/catalog.json and catalog.schema.json answer 403 or 404 (cache-busting query, and a second request); every assets/design/demos/<slug>/ demo.css, demo.js and demo.php answers 403 or 404 and the body is never the file; GA4 stays off (no gtag.js, no gtag config); the root .htaccess is still P0P1+K (441ea9bd...), K flag OFF (G1-1333). The Cache-Control no-cache of the Design Library HTML (B+1) cannot be seen while the gate is closed: it is checked right after G14a publishes the design page."
+    }
+  },
+  "rollback_order": [
+    [
+      "theme",
+      "style.css"
+    ],
+    [
+      "theme",
+      "inc/design-library.php"
+    ],
+    [
+      "theme",
+      "assets/data/design/catalog.json"
+    ]
+  ],
+  "after_apply": [
+    "Do not reset OPcache or purge caches unless separately approved.",
+    "Run gate B checks (public GETs), including the rendered version string.",
+    "Run the K-aware audit for 1.33.3 (G1-1333)."
+  ],
+  "after_rollback": [
+    "ROLLBACK PRECONDITION: if the Design Library gate is open (the design page is published, G14a), rolling back to 1.33.2 keeps the prompt and code hidden (1.33.2 is also PREVIEW) but brings back the 22 \"自作\" wordings and removes the no-cache header (a shared cache may then keep copies, about 10 minutes at the host). Decide with the operator whether to set the design page to draft first.",
+    "No rewrite rule, database or .htaccess change to undo. Cache purge and OPcache reset only with separate approval.",
+    "Check the 101 URLs, gate B, the rendered version 1.33.2 and the K-aware audit for 1.33.2 (G1 rev3)."
+  ]
+}
